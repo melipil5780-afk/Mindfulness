@@ -14,9 +14,12 @@
             --primary-dark: #3a6549;
             --secondary: #6d6875;
             --accent: #e5989b;
+            --accent-dark: #d87b7e;
             --light: #f8f9fa;
             --light-bg: #f8f5f2;
             --dark: #2d3748;
+            --success: #4caf50;
+            --warning: #ff9800;
             --shadow: 0 10px 30px rgba(0,0,0,0.08);
             --shadow-light: 0 5px 15px rgba(0,0,0,0.05);
             --radius: 16px;
@@ -71,6 +74,12 @@
         .logo-icon {
             font-size: 2.5rem;
             color: var(--primary);
+            animation: gentlePulse 3s infinite alternate;
+        }
+
+        @keyframes gentlePulse {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.05); }
         }
 
         .logo-text h1 {
@@ -234,6 +243,53 @@
         .card-header h3 {
             font-size: 1.3rem;
             color: var(--primary-dark);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* ===== MINDFULNESS INTRODUCTION ===== */
+        .intro-section {
+            background: white;
+            border-radius: var(--radius);
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow);
+        }
+
+        .intro-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .intro-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .intro-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .benefit-card {
+            background: rgba(74, 124, 89, 0.05);
+            padding: 1.5rem;
+            border-radius: var(--radius);
+            border-left: 4px solid var(--primary);
+        }
+
+        .benefit-card h4 {
+            color: var(--primary-dark);
+            margin-bottom: 0.75rem;
             display: flex;
             align-items: center;
             gap: 0.5rem;
@@ -437,7 +493,7 @@
             vertical-align: top;
         }
 
-        /* ===== INTERACTIVE WRITING AREAS ===== */
+        /* ===== INTERACTIVE WRITING AREAS WITH POINT TRACKING ===== */
         .reflection-box {
             background: white;
             border: 2px solid #e0e0e0;
@@ -453,6 +509,10 @@
             box-shadow: 0 0 0 3px rgba(74, 124, 89, 0.1);
         }
 
+        .reflection-box.has-content {
+            border-color: var(--primary-light);
+        }
+
         .writing-area {
             width: 100%;
             min-height: 120px;
@@ -466,17 +526,34 @@
             background: transparent;
         }
 
-        .writing-lines {
-            border-bottom: 1px solid #eee;
-            min-height: 1.5rem;
-            margin-bottom: 0.5rem;
-            padding: 0.25rem 0;
+        .character-count {
+            font-size: 0.85rem;
+            color: var(--secondary);
+            text-align: right;
+            margin-top: 0.5rem;
         }
 
-        .writing-lines.double {
-            min-height: 3rem;
+        .point-indicator {
+            position: absolute;
+            top: -10px;
+            right: 10px;
+            background: var(--accent);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            opacity: 0;
+            transform: translateY(-5px);
+            transition: var(--transition);
         }
 
+        .point-indicator.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ===== CHECKLISTS WITH DELAYED POINTS ===== */
         .interactive-checklist {
             margin: 1.5rem 0;
         }
@@ -491,6 +568,7 @@
             margin-bottom: 0.75rem;
             cursor: pointer;
             transition: var(--transition);
+            position: relative;
         }
 
         .checklist-item:hover {
@@ -519,6 +597,20 @@
         .checklist-item.completed .checklist-text {
             text-decoration: line-through;
             opacity: 0.7;
+        }
+
+        .checklist-timer {
+            position: absolute;
+            right: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 0.8rem;
+            color: var(--secondary);
+            display: none;
+        }
+
+        .checklist-item.processing .checklist-timer {
+            display: block;
         }
 
         /* ===== INTERACTIVE SCALES ===== */
@@ -651,7 +743,7 @@
         }
 
         .btn-accent:hover {
-            opacity: 0.9;
+            background: var(--accent-dark);
             transform: translateY(-2px);
         }
 
@@ -788,6 +880,18 @@
             50% { transform: translateY(-10px); }
         }
 
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes progressPulse {
+            0% { box-shadow: 0 0 0 0 rgba(74, 124, 89, 0.4); }
+            70% { box-shadow: 0 0 0 10px rgba(74, 124, 89, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(74, 124, 89, 0); }
+        }
+
         /* ===== RESPONSIVE ===== */
         @media (max-width: 1200px) {
             .app-container {
@@ -821,6 +925,10 @@
             .skills-grid {
                 grid-template-columns: 1fr;
             }
+            
+            .benefits-grid {
+                grid-template-columns: 1fr;
+            }
         }
 
         /* ===== UTILITY ===== */
@@ -838,7 +946,70 @@
         .mt-2 { margin-top: 2rem; }
 
         .points-animation {
-            animation: bounce 0.5s ease;
+            animation: pulse 0.5s ease 2;
+        }
+
+        .progress-pulse {
+            animation: progressPulse 1.5s infinite;
+        }
+
+        /* ===== EFFECTIVENESS SKILL SPECIFIC ===== */
+        .effectiveness-model {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .model-step {
+            background: white;
+            padding: 1.5rem;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-light);
+            border-top: 4px solid var(--primary);
+        }
+
+        .model-step h4 {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .exercise-duration {
+            display: flex;
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+
+        .duration-option {
+            flex: 1;
+            text-align: center;
+            padding: 1rem;
+            border: 2px solid #ddd;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .duration-option.selected {
+            border-color: var(--primary);
+            background: rgba(74, 124, 89, 0.1);
+        }
+
+        .activity-tracker {
+            background: #f9f9f9;
+            padding: 1.5rem;
+            border-radius: var(--radius);
+            margin: 1.5rem 0;
+        }
+
+        .tracker-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.75rem;
+            border-bottom: 1px solid #eee;
         }
     </style>
 </head>
@@ -848,17 +1019,17 @@
         <!-- Header -->
         <header class="site-header">
             <div class="logo">
-                <div class="logo-icon">🌿</div>
+                <div class="logo-icon">🧭</div>
                 <div class="logo-text">
                     <h1>The Mindful Compass</h1>
-                    <p>Interactive Mindfulness Toolkit</p>
+                    <p>Emotional Intelligence Through Practice</p>
                 </div>
             </div>
             
             <div class="user-menu">
                 <div class="points-display" id="pointsDisplay">
                     <i class="fas fa-star"></i>
-                    <span id="totalPoints">125</span> Points
+                    <span id="totalPoints">0</span> Points
                 </div>
                 <div class="user-profile" id="userProfile">
                     <div class="user-avatar">JS</div>
@@ -879,11 +1050,15 @@
                         <i class="fas fa-tachometer-alt"></i>
                         <span>Overview</span>
                     </a>
+                    <a href="#" class="nav-link" data-section="introduction">
+                        <i class="fas fa-graduation-cap"></i>
+                        <span>Mindfulness Intro</span>
+                    </a>
                 </div>
             </div>
 
             <div class="nav-section">
-                <h3><i class="fas fa-compass"></i> All Mindfulness Skills</h3>
+                <h3><i class="fas fa-compass"></i> Core Skills</h3>
                 <div class="nav-links">
                     <a href="#" class="nav-link" data-skill="observe">
                         <i class="fas fa-eye"></i>
@@ -896,6 +1071,10 @@
                     <a href="#" class="nav-link" data-skill="participate">
                         <i class="fas fa-hands"></i>
                         <span>🌿 Participate</span>
+                    </a>
+                    <a href="#" class="nav-link" data-skill="effectiveness">
+                        <i class="fas fa-bullseye"></i>
+                        <span>🎯 Effectiveness</span>
                     </a>
                     <a href="#" class="nav-link" data-skill="non-judgment">
                         <i class="fas fa-balance-scale"></i>
@@ -925,8 +1104,8 @@
             <!-- Dashboard Overview -->
             <section id="dashboard" class="content-section active">
                 <div class="content-header">
-                    <h2>Your Mindfulness Journey</h2>
-                    <p>Complete all 6 core mindfulness skills for emotional balance</p>
+                    <h2>Your Emotional Intelligence Journey</h2>
+                    <p>Develop 7 core skills for emotional balance and effectiveness</p>
                 </div>
 
                 <!-- Stats Overview -->
@@ -937,7 +1116,7 @@
                         </div>
                         <div class="text-center mb-2">
                             <div style="font-size: 2.5rem; font-weight: 700; color: var(--primary); margin-bottom: 0.5rem;">
-                                <span id="overallProgress">42</span>%
+                                <span id="overallProgress">0</span>%
                             </div>
                             <p>Overall completion</p>
                         </div>
@@ -949,7 +1128,7 @@
                         </div>
                         <div class="text-center mb-2">
                             <div style="font-size: 2.5rem; font-weight: 700; color: var(--primary); margin-bottom: 0.5rem;">
-                                <span id="completedSkills">2</span>/6
+                                <span id="completedSkills">0</span>/7
                             </div>
                             <p>Skills completed</p>
                         </div>
@@ -957,13 +1136,13 @@
 
                     <div class="dashboard-card">
                         <div class="card-header">
-                            <h3><i class="fas fa-trophy"></i> Achievements</h3>
+                            <h3><i class="fas fa-trophy"></i> Points Earned</h3>
                         </div>
                         <div class="text-center mb-2">
                             <div style="font-size: 2.5rem; font-weight: 700; color: var(--accent); margin-bottom: 0.5rem;">
-                                <span id="achievementCount">3</span>
+                                <span id="pointsCount">0</span>
                             </div>
-                            <p>Achievements unlocked</p>
+                            <p>Through mindful practice</p>
                         </div>
                     </div>
                 </div>
@@ -971,11 +1150,86 @@
                 <!-- Skills Overview -->
                 <div class="content-header mt-2">
                     <h2>All Mindfulness Skills</h2>
-                    <p>Click on any skill to start practicing</p>
+                    <p>Click on any skill to start practicing. Earn points by engaging deeply with the exercises.</p>
                 </div>
 
                 <div class="skills-grid" id="skillsGrid">
                     <!-- Skill cards will be dynamically generated -->
+                </div>
+            </section>
+
+            <!-- Mindfulness Introduction -->
+            <section id="introduction" class="content-section hidden">
+                <div class="intro-section">
+                    <div class="intro-header">
+                        <div class="intro-icon">🧠</div>
+                        <h2>Mindfulness: Your Brain's Reset Button</h2>
+                        <p class="module-subtitle">Learn why this simple practice transforms emotional experience</p>
+                    </div>
+                    
+                    <div class="intro-content">
+                        <div class="quote-box">
+                            "Between stimulus and response there is a space. In that space is our power to choose our response. In our response lies our growth and our freedom." - Viktor Frankl
+                        </div>
+                        
+                        <h3>What Mindfulness Actually Does for Emotions</h3>
+                        <p>When emotions hit, your brain's amygdala (emotional center) fires first. Without mindfulness, the prefrontal cortex (thinking center) gets hijacked. With mindfulness, you create a buffer zone where you can observe emotions without being controlled by them.</p>
+                        
+                        <div class="benefits-grid">
+                            <div class="benefit-card">
+                                <h4><i class="fas fa-brain"></i> Neurological Shift</h4>
+                                <p>Strengthens prefrontal cortex connections, reducing emotional reactivity by 40-50% with regular practice.</p>
+                            </div>
+                            <div class="benefit-card">
+                                <h4><i class="fas fa-heartbeat"></i> Emotional Regulation</h4>
+                                <p>Creates space between feeling and reaction, allowing choice rather than automatic responses.</p>
+                            </div>
+                            <div class="benefit-card">
+                                <h4><i class="fas fa-eye-slash"></i> Reduced Rumination</h4>
+                                <p>Breaks the cycle of repetitive negative thinking that fuels depression and anxiety.</p>
+                            </div>
+                            <div class="benefit-card">
+                                <h4><i class="fas fa-clock"></i> Present Focus</h4>
+                                <p>Anchors attention to current reality instead of past regrets or future worries.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="exercise">
+                            <div class="exercise-header">
+                                <div class="exercise-icon">⚡</div>
+                                <div class="exercise-title">
+                                    <h3>The 90-Second Rule of Emotions</h3>
+                                </div>
+                            </div>
+                            <p>Biochemically, emotions last only 90 seconds in your body unless you feed them with thoughts. Mindfulness helps you ride the wave without getting pulled under.</p>
+                            
+                            <div class="step-list">
+                                <div class="step">
+                                    <div class="step-number">1</div>
+                                    <div class="step-content"><strong>Notice:</strong> "I'm feeling anger" (not "I am angry")</div>
+                                </div>
+                                <div class="step">
+                                    <div class="step-number">2</div>
+                                    <div class="step-content"><strong>Locate:</strong> Where in your body do you feel it? Chest tightness? Heat in face?</div>
+                                </div>
+                                <div class="step">
+                                    <div class="step-number">3</div>
+                                    <div class="step-content"><strong>Observe:</strong> Watch sensations shift and change for 90 seconds without judging</div>
+                                </div>
+                                <div class="step">
+                                    <div class="step-number">4</div>
+                                    <div class="step-content"><strong>Choose:</strong> After the wave passes, decide on a response rather than react</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="text-center mt-2">
+                            <button class="btn btn-primary btn-large" onclick="startPractice()">
+                                <i class="fas fa-play-circle"></i>
+                                Start Your First Practice (Earn +10 Points)
+                            </button>
+                        </div>
+                    </div>
                 </div>
             </section>
 
@@ -1004,84 +1258,112 @@
         </div>
     </div>
 
+    <!-- Points Notification -->
+    <div id="pointsNotification" class="modal-overlay hidden" style="background: transparent; pointer-events: none;">
+        <div style="position: fixed; top: 100px; right: 20px; background: var(--accent); color: white; padding: 1rem 1.5rem; border-radius: var(--radius); box-shadow: var(--shadow); animation: slideUp 0.3s ease;">
+            <div style="display: flex; align-items: center; gap: 0.5rem; font-weight: 600;">
+                <i class="fas fa-star"></i>
+                <span id="notificationText">+10 Points Earned!</span>
+            </div>
+        </div>
+    </div>
+
     <script>
-        // ===== APP STATE WITH REAL PROGRESS TRACKING =====
+        // ===== APP STATE WITH ADVANCED GAMIFICATION =====
         const appState = {
-            points: 125,
+            points: 0,
             streak: 7,
-            achievements: 3,
+            lastPracticeDate: new Date().toISOString().split('T')[0],
             skills: {
                 observe: { 
                     name: "👁️ Observe", 
                     description: "Witness emotions without being swept away", 
-                    progress: 85, 
-                    completed: true,
+                    progress: 0, 
+                    completed: false,
                     reflections: [],
-                    ratings: { before: 0, after: 0 },
-                    checklists: { morning: false, afternoon: false, evening: false }
+                    emotionalAwareness: 0,
+                    practiceDays: 0,
+                    lastPracticed: null
                 },
                 describe: { 
                     name: "📝 Describe", 
-                    description: "Separate facts from stories", 
-                    progress: 60, 
-                    completed: true,
-                    facts: "",
-                    stories: "",
-                    insight: ""
+                    description: "Separate facts from emotional stories", 
+                    progress: 0, 
+                    completed: false,
+                    factExamples: [],
+                    storyExamples: [],
+                    clarityImprovement: 0
                 },
                 participate: { 
                     name: "🌿 Participate", 
                     description: "Full engagement with the present moment", 
-                    progress: 45, 
+                    progress: 0, 
                     completed: false,
-                    activity: "",
-                    observations: "",
-                    emotionalShift: "",
-                    participationLevel: 5,
-                    checklists: { timer: false, senses: false, return: false, details: false, goal: false }
+                    activities: [],
+                    flowStates: 0,
+                    mindfulnessMinutes: 0
+                },
+                effectiveness: { 
+                    name: "🎯 Effectiveness", 
+                    description: "Choosing actions that work toward your values", 
+                    progress: 0, 
+                    completed: false,
+                    values: [],
+                    effectiveChoices: [],
+                    ineffectivePatterns: [],
+                    successRate: 0
                 },
                 "non-judgment": { 
                     name: "⚖️ Non-Judgment", 
                     description: "Catch judgment and return to curiosity", 
-                    progress: 30, 
+                    progress: 0, 
                     completed: false,
-                    judgmentThought: "",
-                    reframe: "",
-                    judgmentIntensity: 0,
-                    reframeRelief: 0,
-                    tools: { curiosity: false, neutral: false, temporary: false, humanity: false }
+                    judgmentsCaught: 0,
+                    reframesCreated: 0,
+                    judgmentIntensity: 0
                 },
                 "one-mindfully": { 
                     name: "🎯 One-Mindfully", 
                     description: "The art of single-tasking", 
-                    progress: 20, 
+                    progress: 0, 
                     completed: false,
-                    timeCommitment: "",
-                    singleTask: "",
-                    distractions: { phone: false, email: false, tv: false, thoughts: false },
-                    focusQuality: "",
-                    mindWandering: 0,
-                    observations: "",
-                    emotionalEffect: ""
+                    focusedSessions: 0,
+                    distractionCount: 0,
+                    productivityGain: 0
                 },
                 "self-compassion": { 
                     name: "💝 Self-Compassion", 
                     description: "Treat yourself as a dear friend", 
-                    progress: 15, 
+                    progress: 0, 
                     completed: false,
-                    struggle: "",
-                    message: "",
-                    sense: "",
-                    admire: "",
-                    selfCriticalBefore: 0,
-                    selfCriticalAfter: 0,
-                    compassionateBefore: 0,
-                    compassionateAfter: 0,
-                    emotionalEaseBefore: 0,
-                    emotionalEaseAfter: 0,
-                    insight: ""
+                    compassionateResponses: 0,
+                    selfCriticalMoments: 0,
+                    kindnessRatio: 0
                 }
             }
+        };
+
+        // ===== GAMIFICATION SETTINGS =====
+        const pointSystem = {
+            // Writing activities (require minimum characters)
+            reflection: { base: 5, per50Chars: 2, max: 20 },
+            journalEntry: { base: 10, per100Chars: 5, max: 30 },
+            
+            // Practice activities (require time commitment)
+            shortPractice: { points: 5, minSeconds: 60 },
+            mediumPractice: { points: 10, minSeconds: 300 },
+            longPractice: { points: 20, minSeconds: 600 },
+            
+            // Skill completion
+            skillComplete: 50,
+            
+            // Daily bonuses
+            streakBonus: { 3: 5, 7: 15, 14: 30, 30: 50 },
+            
+            // Engagement depth
+            checklistComplete: 3,
+            scaleInteraction: 2,
+            exampleProvided: 5
         };
 
         // ===== DOM ELEMENTS =====
@@ -1089,26 +1371,166 @@
             skillsGrid: document.getElementById('skillsGrid'),
             practiceModule: document.getElementById('practice-module'),
             dashboard: document.getElementById('dashboard'),
+            introduction: document.getElementById('introduction'),
             saveProgressBtn: document.getElementById('saveProgressBtn'),
             totalPoints: document.getElementById('totalPoints'),
             streakCount: document.getElementById('streakCount'),
             overallProgress: document.getElementById('overallProgress'),
             completedSkills: document.getElementById('completedSkills'),
-            achievementCount: document.getElementById('achievementCount'),
+            pointsCount: document.getElementById('pointsCount'),
             completionModal: document.getElementById('completionModal'),
             closeModalBtn: document.getElementById('closeModalBtn'),
             pointsEarned: document.getElementById('pointsEarned'),
-            pointsDisplay: document.getElementById('pointsDisplay')
+            pointsDisplay: document.getElementById('pointsDisplay'),
+            pointsNotification: document.getElementById('pointsNotification'),
+            notificationText: document.getElementById('notificationText')
         };
 
         // ===== INITIALIZATION =====
         document.addEventListener('DOMContentLoaded', function() {
             loadSavedProgress();
+            updateStreak();
             renderSkills();
             updateDashboard();
             setupEventListeners();
             setupAutoSave();
+            setupWritingPointTracking();
         });
+
+        // ===== STREAK MANAGEMENT =====
+        function updateStreak() {
+            const today = new Date().toISOString().split('T')[0];
+            const lastDate = appState.lastPracticeDate;
+            
+            if (lastDate) {
+                const last = new Date(lastDate);
+                const current = new Date(today);
+                const diffDays = Math.floor((current - last) / (1000 * 60 * 60 * 24));
+                
+                if (diffDays === 1) {
+                    appState.streak++;
+                } else if (diffDays > 1) {
+                    appState.streak = 1;
+                }
+            }
+            
+            appState.lastPracticeDate = today;
+            elements.streakCount.textContent = appState.streak;
+        }
+
+        // ===== POINTS SYSTEM =====
+        function awardPoints(points, reason, showNotification = true) {
+            appState.points += points;
+            elements.totalPoints.textContent = appState.points;
+            elements.pointsCount.textContent = appState.points;
+            elements.pointsDisplay.classList.add('points-animation');
+            
+            if (showNotification) {
+                showPointsNotification(`+${points} Points!`, reason);
+            }
+            
+            setTimeout(() => {
+                elements.pointsDisplay.classList.remove('points-animation');
+            }, 1000);
+            
+            console.log(`Awarded ${points} points: ${reason}`);
+            saveProgress();
+            
+            // Check for streak bonuses
+            checkStreakBonus();
+        }
+
+        function showPointsNotification(points, reason) {
+            elements.notificationText.textContent = `${points} - ${reason}`;
+            elements.pointsNotification.classList.remove('hidden');
+            
+            setTimeout(() => {
+                elements.pointsNotification.classList.add('hidden');
+            }, 3000);
+        }
+
+        function checkStreakBonus() {
+            const bonuses = pointSystem.streakBonus;
+            const streak = appState.streak;
+            
+            if (bonuses[streak]) {
+                awardPoints(bonuses[streak], `${streak}-day streak bonus!`, true);
+            }
+        }
+
+        // ===== WRITING POINT TRACKING =====
+        function setupWritingPointTracking() {
+            let writingTimers = {};
+            
+            document.addEventListener('input', function(e) {
+                if (e.target.classList.contains('writing-area')) {
+                    const textarea = e.target;
+                    const id = textarea.id;
+                    const charCount = textarea.value.length;
+                    
+                    // Add visual feedback for content
+                    const reflectionBox = textarea.closest('.reflection-box');
+                    if (reflectionBox) {
+                        if (charCount > 0) {
+                            reflectionBox.classList.add('has-content');
+                        } else {
+                            reflectionBox.classList.remove('has-content');
+                        }
+                        
+                        // Show character count
+                        let counter = reflectionBox.querySelector('.character-count');
+                        if (!counter) {
+                            counter = document.createElement('div');
+                            counter.className = 'character-count';
+                            reflectionBox.appendChild(counter);
+                        }
+                        counter.textContent = `${charCount} characters`;
+                        
+                        // Show point potential
+                        let indicator = reflectionBox.querySelector('.point-indicator');
+                        if (!indicator) {
+                            indicator = document.createElement('div');
+                            indicator.className = 'point-indicator';
+                            reflectionBox.appendChild(indicator);
+                        }
+                        
+                        const points = calculateWritingPoints(charCount);
+                        indicator.textContent = `+${points} pts possible`;
+                        indicator.classList.toggle('show', charCount > 10);
+                    }
+                    
+                    // Clear existing timer
+                    if (writingTimers[id]) {
+                        clearTimeout(writingTimers[id]);
+                    }
+                    
+                    // Set new timer - award points after thoughtful writing (3 seconds of no typing)
+                    writingTimers[id] = setTimeout(() => {
+                        if (charCount >= 50) {
+                            const points = calculateWritingPoints(charCount);
+                            awardPoints(points, `Thoughtful reflection (${charCount} chars)`);
+                            
+                            // Update skill progress
+                            const skillId = document.querySelector('.practice-module')?.getAttribute('data-current-skill');
+                            if (skillId) {
+                                updateSkillProgress(skillId, 10);
+                            }
+                        }
+                    }, 3000);
+                }
+            });
+        }
+
+        function calculateWritingPoints(charCount) {
+            const config = pointSystem.reflection;
+            let points = config.base;
+            
+            if (charCount >= 50) {
+                points += Math.floor((charCount - 50) / 50) * config.per50Chars;
+            }
+            
+            return Math.min(points, config.max);
+        }
 
         // ===== SKILLS RENDERING =====
         function renderSkills() {
@@ -1132,6 +1554,9 @@
                             <span>${skill.progress}%</span>
                         </div>
                     </div>
+                    <div style="font-size: 0.85rem; color: var(--secondary); margin-top: 0.5rem;">
+                        <i class="fas fa-star"></i> Earn up to 50 points
+                    </div>
                 `;
                 
                 skillCard.addEventListener('click', () => openPracticeModule(skillId));
@@ -1139,312 +1564,394 @@
             });
         }
 
-        // ===== INTERACTIVE WORKSHEET SYSTEM =====
-        function createInteractiveScale(initialValue = 5, min = 1, max = 10) {
-            const scaleId = 'scale-' + Math.random().toString(36).substr(2, 9);
-            
-            return `
-                <div class="scale-container">
-                    <div class="scale-labels">
-                        <span>${min}</span>
-                        <span>${Math.round((max - min) / 2) + min}</span>
-                        <span>${max}</span>
-                    </div>
-                    <div class="scale-track" id="${scaleId}-track">
-                        <div class="scale-fill" id="${scaleId}-fill" style="width: ${((initialValue - min) / (max - min)) * 100}%"></div>
-                        <div class="scale-handle" id="${scaleId}-handle" style="left: ${((initialValue - min) / (max - min)) * 100}%"></div>
-                    </div>
-                    <div class="scale-value-display">
-                        <span id="${scaleId}-value">${initialValue}</span> / ${max}
-                    </div>
-                </div>
-                <script>
-                    (function() {
-                        const track = document.getElementById('${scaleId}-track');
-                        const fill = document.getElementById('${scaleId}-fill');
-                        const handle = document.getElementById('${scaleId}-handle');
-                        const valueDisplay = document.getElementById('${scaleId}-value');
-                        
-                        let isDragging = false;
-                        
-                        function updateValue(clientX) {
-                            const rect = track.getBoundingClientRect();
-                            let percentage = (clientX - rect.left) / rect.width;
-                            percentage = Math.max(0, Math.min(1, percentage));
-                            
-                            const value = ${min} + Math.round(percentage * (${max} - ${min}));
-                            const fillPercentage = ((value - ${min}) / (${max} - ${min})) * 100;
-                            
-                            fill.style.width = fillPercentage + '%';
-                            handle.style.left = fillPercentage + '%';
-                            valueDisplay.textContent = value;
-                            
-                            return value;
-                        }
-                        
-                        track.addEventListener('mousedown', (e) => {
-                            isDragging = true;
-                            updateValue(e.clientX);
-                        });
-                        
-                        document.addEventListener('mousemove', (e) => {
-                            if (!isDragging) return;
-                            updateValue(e.clientX);
-                        });
-                        
-                        document.addEventListener('mouseup', () => {
-                            isDragging = false;
-                        });
-                        
-                        track.addEventListener('touchstart', (e) => {
-                            isDragging = true;
-                            updateValue(e.touches[0].clientX);
-                        });
-                        
-                        document.addEventListener('touchmove', (e) => {
-                            if (!isDragging) return;
-                            updateValue(e.touches[0].clientX);
-                        });
-                        
-                        document.addEventListener('touchend', () => {
-                            isDragging = false;
-                        });
-                    })();
-                <\/script>
-            `;
-        }
-
-        function createCircleScale(initialValue = 5, min = 1, max = 10) {
-            const scaleId = 'circle-scale-' + Math.random().toString(36).substr(2, 9);
-            let circles = '';
-            
-            for (let i = min; i <= max; i++) {
-                circles += `
-                    <div class="circle-scale ${i === initialValue ? 'selected' : ''}" 
-                         data-value="${i}" 
-                         onclick="selectCircleScale('${scaleId}', ${i})">
-                        ${i}
-                    </div>
-                `;
-            }
-            
-            return `
-                <div class="circle-scale-container" id="${scaleId}">
-                    ${circles}
-                </div>
-                <div class="scale-value-display" id="${scaleId}-value">
-                    Selected: ${initialValue}
-                </div>
-            `;
-        }
-
-        function selectCircleScale(scaleId, value) {
-            const container = document.getElementById(scaleId);
-            const circles = container.querySelectorAll('.circle-scale');
-            circles.forEach(circle => {
-                circle.classList.toggle('selected', parseInt(circle.dataset.value) === value);
-            });
-            document.getElementById(scaleId + '-value').textContent = `Selected: ${value}`;
-            return value;
-        }
-
-        function createWritingArea(placeholder = '', defaultValue = '', rows = 4) {
-            const areaId = 'writing-' + Math.random().toString(36).substr(2, 9);
-            
-            return `
-                <div class="reflection-box">
-                    <textarea class="writing-area" 
-                              id="${areaId}" 
-                              placeholder="${placeholder}"
-                              rows="${rows}"
-                              oninput="saveWritingArea('${areaId}')">${defaultValue}</textarea>
-                </div>
-            `;
-        }
-
-        function createChecklist(items, checkedItems = []) {
-            const checklistId = 'checklist-' + Math.random().toString(36).substr(2, 9);
-            let checklistHTML = '';
-            
-            items.forEach((item, index) => {
-                const isChecked = checkedItems.includes(index);
-                checklistHTML += `
-                    <div class="checklist-item ${isChecked ? 'completed' : ''}" 
-                         onclick="toggleChecklistItem('${checklistId}', ${index})">
-                        <div class="checklist-checkbox">${isChecked ? '✓' : ''}</div>
-                        <div class="checklist-text">${item}</div>
-                    </div>
-                `;
-            });
-            
-            return `
-                <div class="interactive-checklist" id="${checklistId}">
-                    ${checklistHTML}
-                </div>
-            `;
-        }
-
-        // ===== EVENT HANDLERS =====
-        function saveWritingArea(areaId) {
-            const textarea = document.getElementById(areaId);
-            const skillId = document.querySelector('.practice-module')?.getAttribute('data-current-skill');
-            const value = textarea.value;
-            
-            if (skillId && appState.skills[skillId]) {
-                // Find which field this corresponds to based on context
-                const module = document.querySelector('.practice-module');
-                if (module) {
-                    const textareas = module.querySelectorAll('textarea');
-                    const index = Array.from(textareas).indexOf(textarea);
-                    
-                    // Update skill progress when user writes something
-                    if (value.trim().length > 0 && appState.skills[skillId].progress < 100) {
-                        appState.skills[skillId].progress = Math.min(appState.skills[skillId].progress + 5, 100);
-                        updateSkillProgress(skillId);
-                    }
-                }
-            }
-            
-            saveProgress();
-        }
-
-        function toggleChecklistItem(checklistId, index) {
-            const checklist = document.getElementById(checklistId);
-            const items = checklist.querySelectorAll('.checklist-item');
-            const item = items[index];
-            
-            item.classList.toggle('completed');
-            const checkbox = item.querySelector('.checklist-checkbox');
-            checkbox.innerHTML = item.classList.contains('completed') ? '✓' : '';
-            
-            const skillId = document.querySelector('.practice-module')?.getAttribute('data-current-skill');
-            if (skillId && appState.skills[skillId]) {
-                // Update skill progress when checking items
-                const completedCount = checklist.querySelectorAll('.checklist-item.completed').length;
-                const totalCount = items.length;
-                const newProgress = Math.min(Math.round((completedCount / totalCount) * 100), 100);
-                
-                if (newProgress > appState.skills[skillId].progress) {
-                    appState.skills[skillId].progress = newProgress;
-                    updateSkillProgress(skillId);
-                    
-                    // Add points for completing checklist items
-                    if (newProgress === 100 && !appState.skills[skillId].completed) {
-                        awardPoints(25, "Completed checklist");
-                    }
-                }
-            }
-            
-            saveProgress();
-        }
-
-        // ===== PROGRESS MANAGEMENT =====
-        function updateSkillProgress(skillId) {
+        function updateSkillProgress(skillId, increment = 5) {
             const skill = appState.skills[skillId];
-            const skillCard = document.querySelector(`.skill-card[data-skill="${skillId}"]`);
+            if (!skill) return;
             
+            const oldProgress = skill.progress;
+            skill.progress = Math.min(skill.progress + increment, 100);
+            
+            // Update UI
+            const skillCard = document.querySelector(`.skill-card[data-skill="${skillId}"]`);
             if (skillCard) {
                 const progressFill = skillCard.querySelector('.progress-fill');
                 const progressText = skillCard.querySelector('.progress-text span:last-child');
                 
-                if (progressFill) progressFill.style.width = `${skill.progress}%`;
+                if (progressFill) {
+                    progressFill.style.width = `${skill.progress}%`;
+                    if (skill.progress > oldProgress) {
+                        progressFill.classList.add('progress-pulse');
+                        setTimeout(() => progressFill.classList.remove('progress-pulse'), 1500);
+                    }
+                }
                 if (progressText) progressText.textContent = `${skill.progress}%`;
                 
-                // Add completed class if 100%
-                if (skill.progress === 100 && !skillCard.classList.contains('completed')) {
-                    skillCard.classList.add('completed');
+                // Check for completion
+                if (skill.progress >= 100 && !skill.completed) {
                     skill.completed = true;
-                    awardPoints(50, `Completed ${skill.name} skill`);
+                    skillCard.classList.add('completed');
+                    awardPoints(pointSystem.skillComplete, `Completed ${skill.name} skill`);
                     showCompletionModal();
                 }
             }
             
             updateDashboard();
-        }
-
-        function awardPoints(points, reason) {
-            appState.points += points;
-            elements.totalPoints.textContent = appState.points;
-            elements.pointsDisplay.classList.add('points-animation');
-            
-            // Show points earned in modal
-            elements.pointsEarned.textContent = `+${points} Points!`;
-            
-            setTimeout(() => {
-                elements.pointsDisplay.classList.remove('points-animation');
-            }, 500);
-            
-            console.log(`Awarded ${points} points: ${reason}`);
             saveProgress();
         }
 
-        function updateDashboard() {
-            // Calculate overall progress
-            const skills = Object.values(appState.skills);
-            const totalProgress = skills.reduce((sum, skill) => sum + skill.progress, 0);
-            const averageProgress = Math.round(totalProgress / skills.length);
+        // ===== INTERACTIVE COMPONENTS =====
+        function createInteractiveWritingArea(placeholder, skillField, minCharsForPoints = 50) {
+            const areaId = 'write-' + Math.random().toString(36).substr(2, 9);
+            const skillId = document.querySelector('.practice-module')?.getAttribute('data-current-skill');
+            const currentValue = skillId && appState.skills[skillId] ? appState.skills[skillId][skillField] || '' : '';
             
-            elements.overallProgress.textContent = averageProgress;
-            
-            // Count completed skills
-            const completedCount = skills.filter(skill => skill.completed).length;
-            elements.completedSkills.textContent = completedCount;
-            
-            // Update streak
-            elements.streakCount.textContent = appState.streak;
-            
-            // Update achievements
-            elements.achievementCount.textContent = appState.achievements;
+            return `
+                <div class="reflection-box">
+                    <textarea class="writing-area" 
+                              id="${areaId}"
+                              data-skill-field="${skillField}"
+                              placeholder="${placeholder}"
+                              rows="4">${currentValue}</textarea>
+                </div>
+            `;
         }
 
-        function showCompletionModal() {
-            elements.completionModal.classList.remove('hidden');
+        function createPracticeTimer(durationMinutes = 5) {
+            const timerId = 'timer-' + Math.random().toString(36).substr(2, 9);
+            
+            return `
+                <div class="activity-tracker">
+                    <h4>Practice Timer</h4>
+                    <p>Set a timer and practice mindfulness without interruption</p>
+                    <div class="exercise-duration">
+                        <div class="duration-option" onclick="startPracticeTimer(1, '${timerId}')">
+                            <div style="font-size: 1.5rem;">⏱️</div>
+                            <div>1 min</div>
+                            <div style="font-size: 0.8rem;">+5 points</div>
+                        </div>
+                        <div class="duration-option" onclick="startPracticeTimer(5, '${timerId}')">
+                            <div style="font-size: 1.5rem;">🧘</div>
+                            <div>5 min</div>
+                            <div style="font-size: 0.8rem;">+10 points</div>
+                        </div>
+                        <div class="duration-option" onclick="startPracticeTimer(10, '${timerId}')">
+                            <div style="font-size: 1.5rem;">🌅</div>
+                            <div>10 min</div>
+                            <div style="font-size: 0.8rem;">+20 points</div>
+                        </div>
+                    </div>
+                    <div id="${timerId}" style="text-align: center; margin-top: 1rem; display: none;">
+                        <div style="font-size: 2rem; margin: 1rem 0;" id="${timerId}-display">05:00</div>
+                        <button class="btn btn-secondary" onclick="completePracticeTimer('${timerId}')">
+                            <i class="fas fa-check"></i> I Completed My Practice
+                        </button>
+                    </div>
+                </div>
+            `;
         }
 
-        // ===== SAVE/LOAD PROGRESS =====
-        function saveProgress() {
-            localStorage.setItem('mindfulCompassProgress', JSON.stringify(appState));
-            console.log('Progress saved!');
-        }
-
-        function loadSavedProgress() {
-            const saved = localStorage.getItem('mindfulCompassProgress');
-            if (saved) {
-                try {
-                    const savedState = JSON.parse(saved);
-                    Object.keys(appState).forEach(key => {
-                        if (savedState[key] !== undefined) {
-                            if (key === 'skills') {
-                                Object.keys(appState.skills).forEach(skillKey => {
-                                    if (savedState.skills[skillKey]) {
-                                        appState.skills[skillKey] = { 
-                                            ...appState.skills[skillKey], 
-                                            ...savedState.skills[skillKey] 
-                                        };
-                                    }
-                                });
-                            } else {
-                                appState[key] = savedState[key];
-                            }
-                        }
-                    });
-                    console.log('Progress loaded!');
-                } catch (e) {
-                    console.error('Error loading saved progress:', e);
+        function startPracticeTimer(minutes, timerId) {
+            // Update UI
+            document.querySelectorAll('.duration-option').forEach(opt => opt.classList.remove('selected'));
+            event.target.closest('.duration-option').classList.add('selected');
+            
+            // Show timer
+            const timerDiv = document.getElementById(timerId);
+            timerDiv.style.display = 'block';
+            
+            // Store timer info
+            timerDiv.dataset.minutes = minutes;
+            timerDiv.dataset.startTime = Date.now();
+            
+            // Update display
+            const display = document.getElementById(`${timerId}-display`);
+            let seconds = minutes * 60;
+            
+            const interval = setInterval(() => {
+                seconds--;
+                const mins = Math.floor(seconds / 60);
+                const secs = seconds % 60;
+                display.textContent = `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+                
+                if (seconds <= 0) {
+                    clearInterval(interval);
+                    display.innerHTML = '<span style="color: var(--success);">✓ Practice Complete!</span>';
+                    awardPoints(minutes === 1 ? 5 : minutes === 5 ? 10 : 20, `${minutes}-minute mindfulness practice`);
                 }
-            }
+            }, 1000);
+            
+            timerDiv.dataset.interval = interval;
         }
 
-        function setupAutoSave() {
-            // Auto-save every 30 seconds
-            setInterval(saveProgress, 30000);
+        function completePracticeTimer(timerId) {
+            const timerDiv = document.getElementById(timerId);
+            const minutes = parseInt(timerDiv.dataset.minutes);
+            const startTime = parseInt(timerDiv.dataset.startTime);
+            const elapsed = Math.floor((Date.now() - startTime) / 1000 / 60);
             
-            // Save on page unload
-            window.addEventListener('beforeunload', saveProgress);
+            if (elapsed >= minutes * 0.5) { // At least 50% completion
+                awardPoints(
+                    minutes === 1 ? 5 : minutes === 5 ? 10 : 20,
+                    `${minutes}-minute mindfulness practice`
+                );
+                updateSkillProgress(getCurrentSkillId(), 15);
+            }
+            
+            timerDiv.style.display = 'none';
+            clearInterval(timerDiv.dataset.interval);
+        }
+
+        function createEffectivenessMatrix() {
+            return `
+                <div class="effectiveness-model">
+                    <div class="model-step">
+                        <h4><i class="fas fa-bullseye"></i> 1. Identify Values</h4>
+                        <p>What truly matters to you? (Relationships, growth, contribution)</p>
+                        ${createInteractiveWritingArea("What are your 3 core values?", "values")}
+                    </div>
+                    
+                    <div class="model-step">
+                        <h4><i class="fas fa-crosshairs"></i> 2. Current Situation</h4>
+                        <p>What are you trying to change or improve?</p>
+                        ${createInteractiveWritingArea("Describe the situation...", "currentSituation")}
+                    </div>
+                    
+                    <div class="model-step">
+                        <h4><i class="fas fa-route"></i> 3. Available Actions</h4>
+                        <p>List all possible responses (effective and ineffective)</p>
+                        ${createInteractiveWritingArea("What could you do?", "possibleActions")}
+                    </div>
+                    
+                    <div class="model-step">
+                        <h4><i class="fas fa-check-circle"></i> 4. Effectiveness Test</h4>
+                        <p>Which action aligns with your values AND works?</p>
+                        ${createInteractiveWritingArea("The most effective choice is...", "effectiveChoice")}
+                    </div>
+                </div>
+            `;
+        }
+
+        // ===== WORKSHEET MODULES =====
+        function getEffectivenessModule() {
+            return `
+                <div class="worksheet-content">
+                    <span class="skill-badge">Skill 4 of 7</span>
+                    <h1>🎯 Effectiveness: Doing What Works</h1>
+                    <p class="subtitle">The art of choosing actions that align with your values AND get results</p>
+                    
+                    <div class="divider"></div>
+                    
+                    <div class="quote-box">
+                        "Effectiveness is doing the right things. Efficiency is doing things right. Mindfulness helps you know the difference."
+                    </div>
+                    
+                    <h2>The Effectiveness Model</h2>
+                    <p>Many smart actions aren't effective because they don't align with what truly matters to you. Effectiveness = Values Alignment × Practical Results.</p>
+                    
+                    ${createEffectivenessMatrix()}
+                    
+                    <h3>Real-World Application</h3>
+                    
+                    <div class="exercise">
+                        <div class="exercise-header">
+                            <div class="exercise-icon">💼</div>
+                            <div class="exercise-title">
+                                <h3>Scenario: Difficult Conversation</h3>
+                            </div>
+                        </div>
+                        
+                        <p>Your colleague repeatedly interrupts you in meetings. You value respect and collaboration.</p>
+                        
+                        <div class="step-list">
+                            <div class="step">
+                                <div class="step-number">1</div>
+                                <div class="step-content">
+                                    <strong>Ineffective Options:</strong> Complain to others, retaliate, avoid meetings
+                                    ${createInteractiveWritingArea("Why wouldn't these work long-term?", "ineffectiveAnalysis")}
+                                </div>
+                            </div>
+                            <div class="step">
+                                <div class="step-number">2</div>
+                                <div class="step-content">
+                                    <strong>Effective Options:</strong> Private conversation using "I" statements, suggest meeting guidelines
+                                    ${createInteractiveWritingArea("How do these align with your values?", "effectiveAnalysis")}
+                                </div>
+                            </div>
+                            <div class="step">
+                                <div class="step-number">3</div>
+                                <div class="step-content">
+                                    <strong>Implementation Plan:</strong> Schedule conversation, prepare key points, focus on collaboration
+                                    ${createInteractiveWritingArea("Your specific action plan:", "actionPlan")}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <h3>Daily Effectiveness Tracker</h3>
+                    <div class="activity-tracker">
+                        <div class="tracker-row">
+                            <span>Today's Values Check-in</span>
+                            <button class="btn btn-secondary btn-small" onclick="completeDailyCheckin()">
+                                Complete (+5 points)
+                            </button>
+                        </div>
+                        <div class="tracker-row">
+                            <span>One Effective Choice Made</span>
+                            <button class="btn btn-secondary btn-small" onclick="logEffectiveChoice()">
+                                Log Choice (+3 points)
+                            </button>
+                        </div>
+                        <div class="tracker-row">
+                            <span>Effectiveness Reflection</span>
+                            <button class="btn btn-secondary btn-small" onclick="startEffectivenessReflection()">
+                                Start Reflection
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <h3>Learning Insights</h3>
+                    ${createInteractiveWritingArea("What patterns make you effective or ineffective?", "effectivenessPatterns", 100)}
+                    ${createInteractiveWritingArea("How can you build on what works?", "improvementPlan", 100)}
+                </div>
+            `;
+        }
+
+        function getObserveModule() {
+            return `
+                <div class="worksheet-content">
+                    <span class="skill-badge">Skill 1 of 7</span>
+                    <h1>👁️ Observe: The Emotion Scientist</h1>
+                    <p class="subtitle">Become a curious observer of your internal experience</p>
+                    
+                    <div class="divider"></div>
+                    
+                    <h2>The Laboratory of Your Mind</h2>
+                    <p>Imagine you're a scientist studying your own emotional ecosystem. Your job isn't to change what you find, but to document it with precision and curiosity.</p>
+                    
+                    ${createPracticeTimer()}
+                    
+                    <h3>The 4-Step Observation Protocol</h3>
+                    <div class="step-list">
+                        <div class="step">
+                            <div class="step-number">1</div>
+                            <div class="step-content">
+                                <strong>Name the Weather:</strong> "There's anxiety here" or "I notice sadness"
+                                ${createInteractiveWritingArea("Current emotional weather:", "emotionalWeather")}
+                            </div>
+                        </div>
+                        <div class="step">
+                            <div class="step-number">2</div>
+                            <div class="step-content">
+                                <strong>Body Scan:</strong> Where do you feel it physically? (chest, throat, stomach)
+                                ${createInteractiveWritingArea("Physical sensations:", "bodySensations")}
+                            </div>
+                        </div>
+                        <div class="step">
+                            <div class="step-number">3</div>
+                            <div class="step-content">
+                                <strong>Thought Traffic:</strong> Watch thoughts pass like cars without jumping in
+                                ${createInteractiveWritingArea("Thoughts observed:", "thoughtTraffic")}
+                            </div>
+                        </div>
+                        <div class="step">
+                            <div class="step-number">4</div>
+                            <div class="step-content">
+                                <strong>Stay Curious:</strong> Ask "What's this like?" instead of "Why is this here?"
+                                ${createInteractiveWritingArea("Curious questions:", "curiousQuestions")}
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <h3>Practice: The 3-Minute Breathing Space</h3>
+                    <div class="exercise">
+                        <div class="exercise-header">
+                            <div class="exercise-icon">🌬️</div>
+                            <div class="exercise-title">
+                                <h3>Step-by-Step Guided Practice</h3>
+                            </div>
+                        </div>
+                        
+                        <div style="background: #f0f7f0; padding: 1.5rem; border-radius: var(--radius); margin: 1rem 0;">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 1rem;">
+                                <button class="btn btn-secondary" onclick="startGuidedPractice(60)">
+                                    <i class="fas fa-play"></i> 1 min
+                                </button>
+                                <button class="btn btn-primary" onclick="startGuidedPractice(180)">
+                                    <i class="fas fa-play-circle"></i> 3 min
+                                </button>
+                                <button class="btn btn-secondary" onclick="startGuidedPractice(300)">
+                                    <i class="fas fa-hourglass-start"></i> 5 min
+                                </button>
+                            </div>
+                            <div id="guidedPracticeDisplay" style="text-align: center; font-size: 1.2rem; margin: 1rem 0;">
+                                Click above to start practice
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function getDescribeModule() {
+            return `
+                <div class="worksheet-content">
+                    <span class="skill-badge">Skill 2 of 7</span>
+                    <h1>📝 Describe: The Fact-Finder</h1>
+                    <p class="subtitle">Separating observable reality from emotional interpretation</p>
+                    
+                    <div class="divider"></div>
+                    
+                    <h2>The Courtroom Exercise</h2>
+                    <p>Imagine you're presenting evidence in court. What would stand up as factual evidence vs. emotional interpretation?</p>
+                    
+                    <div class="comparison-table">
+                        <table>
+                            <tr>
+                                <th>Fact (Video Camera Evidence)</th>
+                                <th>Story (Emotional Interpretation)</th>
+                            </tr>
+                            <tr>
+                                <td>"She arrived 15 minutes late"</td>
+                                <td>"She doesn't respect my time"</td>
+                            </tr>
+                            <tr>
+                                <td>"He said 'I need to think about it'"</td>
+                                <td>"He's rejecting me"</td>
+                            </tr>
+                        </table>
+                    </div>
+                    
+                    <h3>Your Turn: Fact vs. Story Analysis</h3>
+                    ${createInteractiveWritingArea("Describe a recent emotional situation...", "emotionalSituation")}
+                    
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin: 1.5rem 0;">
+                        <div class="reflection-box">
+                            <h4>Just the Facts</h4>
+                            <p>What would a video camera record?</p>
+                            ${createInteractiveWritingArea("Observable facts only:", "factsOnly")}
+                        </div>
+                        
+                        <div class="reflection-box">
+                            <h4>The Stories I Added</h4>
+                            <p>What meanings did I attach?</p>
+                            ${createInteractiveWritingArea("My interpretations:", "myStories")}
+                        </div>
+                    </div>
+                    
+                    <h3>The Power of "And" Instead of "But"</h3>
+                    <p>Try: "I'm feeling anxious <strong>and</strong> I can still do what matters" instead of "I'm anxious <strong>but</strong> I should..."</p>
+                    
+                    ${createInteractiveWritingArea("Practice using 'and' statements:", "andStatements")}
+                </div>
+            `;
         }
 
         // ===== MODULE MANAGEMENT =====
         function openPracticeModule(skillId) {
+            // Update navigation
+            document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+            document.querySelector(`.nav-link[data-skill="${skillId}"]`).classList.add('active');
+            
             // Hide all sections
             document.querySelectorAll('.content-section').forEach(s => s.classList.add('hidden'));
             
@@ -1470,6 +1977,9 @@
                 case 'participate':
                     moduleContent = getParticipateModule();
                     break;
+                case 'effectiveness':
+                    moduleContent = getEffectivenessModule();
+                    break;
                 case 'non-judgment':
                     moduleContent = getNonJudgmentModule();
                     break;
@@ -1493,12 +2003,18 @@
                     <div class="module-content">
                         ${moduleContent}
                         <div class="text-center mt-2">
-                            <button class="btn btn-primary btn-large" onclick="completeModule('${skillId}')">
-                                <i class="fas fa-check-circle"></i>
-                                Complete & Save
-                            </button>
+                            <div style="display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap;">
+                                <button class="btn btn-primary btn-large" onclick="completeModule('${skillId}')">
+                                    <i class="fas fa-check-circle"></i>
+                                    Complete & Save
+                                </button>
+                                <button class="btn btn-secondary" onclick="saveModuleProgress('${skillId}')">
+                                    <i class="fas fa-save"></i>
+                                    Save Progress
+                                </button>
+                            </div>
                             <div class="mt-1" style="font-size: 0.9rem; color: #666;">
-                                <i class="fas fa-info-circle"></i> Your progress auto-saves as you work
+                                <i class="fas fa-info-circle"></i> Points are awarded as you engage with exercises
                             </div>
                         </div>
                     </div>
@@ -1509,174 +2025,76 @@
             initializeInteractiveElements();
         }
 
-        function getObserveModule() {
-            const skill = appState.skills.observe;
-            
-            return `
-                <div class="worksheet-content">
-                    <span class="skill-badge">Skill 1 of 6</span>
-                    <h1>👁️ Observe: The Emotion Wave Watcher</h1>
-                    <p class="subtitle">Learn to witness emotions without being swept away</p>
-                    
-                    <div class="divider"></div>
-                    
-                    <h2>Why This Helps</h2>
-                    <p>Observation creates distance. When you watch emotions as temporary events in your body—like clouds passing—they lose their power to control you.</p>
-                    
-                    <div class="exercise">
-                        <div class="exercise-header">
-                            <div class="exercise-icon">🌊</div>
-                            <div class="exercise-title">
-                                <h3>Practice: The Body-Scan Wave</h3>
-                            </div>
-                        </div>
-                        
-                        <h4>Instructions:</h4>
-                        <div class="step-list">
-                            <div class="step">
-                                <div class="step-number">1</div>
-                                <div class="step-content">Find a comfortable position and close your eyes</div>
-                            </div>
-                            <div class="step">
-                                <div class="step-number">2</div>
-                                <div class="step-content">Starting at your feet, notice any physical sensations</div>
-                            </div>
-                            <div class="step">
-                                <div class="step-number">3</div>
-                                <div class="step-content">Slowly move attention upward through your body</div>
-                            </div>
-                            <div class="step">
-                                <div class="step-number">4</div>
-                                <div class="step-content">When you find tension or emotion, simply label it: "Ah, tension here"</div>
-                            </div>
-                            <div class="step">
-                                <div class="step-number">5</div>
-                                <div class="step-content">Continue to the top of your head, then take three conscious breaths</div>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <h2>Your Observations</h2>
-                    
-                    ${createWritingArea('What sensations did you notice?', skill.reflections[0] || '', 3)}
-                    
-                    ${createWritingArea('Where in your body did you feel emotions?', skill.reflections[1] || '', 2)}
-                    
-                    <h3>Rate Your Experience</h3>
-                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1.5rem 0;">
-                        <div>
-                            <h4>Emotional Intensity Before:</h4>
-                            ${createCircleScale(skill.ratings.before || 3, 1, 5)}
-                        </div>
-                        
-                        <div>
-                            <h4>Emotional Intensity After:</h4>
-                            ${createCircleScale(skill.ratings.after || 2, 1, 5)}
-                        </div>
-                    </div>
-                    
-                    <div class="reflection-box">
-                        <h4>🌅 Daily Challenge</h4>
-                        <p>Practice observing three emotional moments today without trying to change them.</p>
-                        ${createChecklist(
-                            ['Morning observation completed', 'Afternoon observation completed', 'Evening observation completed'],
-                            [
-                                skill.checklists.morning ? 0 : -1,
-                                skill.checklists.afternoon ? 1 : -1,
-                                skill.checklists.evening ? 2 : -1
-                            ].filter(i => i >= 0)
-                        )}
-                    </div>
-                </div>
-            `;
+        function getCurrentSkillId() {
+            return document.querySelector('.practice-module')?.getAttribute('data-current-skill');
         }
 
-        function getDescribeModule() {
-            const skill = appState.skills.describe;
+        function completeModule(skillId) {
+            const skill = appState.skills[skillId];
+            skill.progress = 100;
+            skill.completed = true;
             
-            return `
-                <div class="worksheet-content">
-                    <span class="skill-badge">Skill 2 of 6</span>
-                    <h1>📝 Describe: Facts vs. Stories</h1>
-                    <p class="subtitle">Separate what's happening from what your mind says about it</p>
-                    
-                    <div class="divider"></div>
-                    
-                    <h2>Why This Helps</h2>
-                    <p>Our minds constantly weave stories around experiences. Description helps return to bare facts, reducing emotional intensity and increasing clarity.</p>
-                    
-                    ${createWritingArea('Describe a recent emotionally charged situation...', skill.facts || '', 3)}
-                    
-                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin: 1.5rem 0;">
-                        <div class="reflection-box">
-                            <h4>Just the Facts</h4>
-                            <p>What are the observable facts?</p>
-                            ${createWritingArea('What could a video camera record?', skill.facts || '', 4)}
-                        </div>
-                        
-                        <div class="reflection-box">
-                            <h4>The Stories I Added</h4>
-                            <p>What meanings, predictions, or judgments did I add?</p>
-                            ${createWritingArea('What assumptions did I make?', skill.stories || '', 4)}
-                        </div>
-                    </div>
-                    
-                    ${createWritingArea('What changes when I separate facts from stories?', skill.insight || '', 4)}
-                </div>
-            `;
+            awardPoints(pointSystem.skillComplete, `Completed ${skill.name} skill`);
+            showCompletionModal();
+            saveProgress();
+            
+            // Return to dashboard after 2 seconds
+            setTimeout(() => {
+                document.querySelector('.nav-link[data-section="dashboard"]').click();
+            }, 2000);
         }
 
-        // Note: Other modules would follow the same pattern...
-        // For brevity, I'll show one more example:
-
-        function getParticipateModule() {
-            const skill = appState.skills.participate;
+        function saveModuleProgress(skillId) {
+            // Save all writing areas
+            document.querySelectorAll('.writing-area').forEach(textarea => {
+                const skillField = textarea.getAttribute('data-skill-field');
+                if (skillField && appState.skills[skillId]) {
+                    appState.skills[skillId][skillField] = textarea.value;
+                }
+            });
             
-            return `
-                <div class="worksheet-content">
-                    <span class="skill-badge">Skill 3 of 6</span>
-                    <h1>🌿 Participate: The 5-Minute Flow</h1>
-                    <p class="subtitle">Full engagement with the present moment</p>
-                    
-                    <div class="divider"></div>
-                    
-                    <h2>Choose Your Activity</h2>
-                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1rem 0;">
-                        <div style="text-align: center; border: 2px solid #ddd; padding: 1rem; border-radius: 6px; cursor: pointer;"
-                             onclick="selectActivity('mindful-beverage')">
-                            <div style="font-size: 1.5rem; margin-bottom: 0.5rem;">☕</div>
-                            <h4>Mindful Beverage</h4>
-                            <p style="font-size: 0.9rem;">Drink tea/coffee with full attention</p>
-                        </div>
-                        
-                        <div style="text-align: center; border: 2px solid #ddd; padding: 1rem; border-radius: 6px; cursor: pointer;"
-                             onclick="selectActivity('creative-doodle')">
-                            <div style="font-size: 1.5rem; margin-bottom: 0.5rem;">🎨</div>
-                            <h4>Creative Doodle</h4>
-                            <p style="font-size: 0.9rem;">Draw without purpose or judgment</p>
-                        </div>
-                    </div>
-                    
-                    <h3>Participation Guidelines</h3>
-                    ${createChecklist(
-                        [
-                            'Set a timer for 5 minutes',
-                            'Engage all your senses',
-                            'When mind wanders, gently return to activity',
-                            'Notice details you normally miss',
-                            'Let go of any goal except participation'
-                        ],
-                        Object.values(skill.checklists).map((val, idx) => val ? idx : -1).filter(i => i >= 0)
-                    )}
-                    
-                    <h3>After Your Practice</h3>
-                    ${createWritingArea('What did you notice during the 5 minutes?', skill.observations || '', 4)}
-                    ${createWritingArea('How did your emotional state shift?', skill.emotionalShift || '', 4)}
-                    
-                    <h4>Participation Level:</h4>
-                    ${createInteractiveScale(skill.participationLevel || 5, 1, 10)}
-                </div>
-            `;
+            updateSkillProgress(skillId, 5);
+            showPointsNotification("Progress Saved!", "Your work has been saved");
+            saveProgress();
+        }
+
+        // ===== GUIDED PRACTICE =====
+        function startGuidedPractice(seconds) {
+            const display = document.getElementById('guidedPracticeDisplay');
+            let remaining = seconds;
+            
+            const steps = [
+                { time: Math.floor(seconds * 0.25), text: "Awareness: Notice what's here" },
+                { time: Math.floor(seconds * 0.5), text: "Gathering: Focus on the breath" },
+                { time: Math.floor(seconds * 0.75), text: "Expanding: Include the whole body" },
+                { time: seconds, text: "Complete! ✓" }
+            ];
+            
+            display.innerHTML = `<div style="color: var(--primary);">${steps[0].text}</div>`;
+            
+            const interval = setInterval(() => {
+                remaining--;
+                
+                // Update step if needed
+                const currentStep = steps.find(step => remaining <= step.time);
+                if (currentStep && currentStep.text !== display.textContent) {
+                    display.innerHTML = `<div style="color: var(--primary);">${currentStep.text}</div>`;
+                }
+                
+                if (remaining <= 0) {
+                    clearInterval(interval);
+                    awardPoints(
+                        seconds === 60 ? 5 : seconds === 180 ? 10 : 15,
+                        `${seconds} second guided practice`
+                    );
+                    updateSkillProgress(getCurrentSkillId(), 10);
+                }
+            }, 1000);
+        }
+
+        function startPractice() {
+            awardPoints(10, "Starting mindfulness practice");
+            openPracticeModule('observe');
         }
 
         // ===== EVENT LISTENERS SETUP =====
@@ -1700,10 +2118,6 @@
                 link.addEventListener('click', function(e) {
                     e.preventDefault();
                     const skill = this.getAttribute('data-skill');
-                    
-                    document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
-                    this.classList.add('active');
-                    
                     openPracticeModule(skill);
                 });
             });
@@ -1712,6 +2126,7 @@
             elements.saveProgressBtn.addEventListener('click', function() {
                 saveProgress();
                 this.innerHTML = '<i class="fas fa-check"></i><span>Progress Saved!</span>';
+                awardPoints(2, "Manual save");
                 setTimeout(() => {
                     this.innerHTML = '<i class="fas fa-save"></i><span>Save All Progress</span>';
                 }, 2000);
@@ -1722,96 +2137,99 @@
                 elements.completionModal.classList.add('hidden');
                 document.querySelector('.nav-link[data-section="dashboard"]').click();
             });
-
-            // Global click handlers for interactive elements
-            document.addEventListener('click', function(e) {
-                // Handle checklist items
-                if (e.target.closest('.checklist-item')) {
-                    const item = e.target.closest('.checklist-item');
-                    const checklist = item.closest('.interactive-checklist');
-                    const index = Array.from(checklist.children).indexOf(item);
-                    
-                    item.classList.toggle('completed');
-                    const checkbox = item.querySelector('.checklist-checkbox');
-                    checkbox.innerHTML = item.classList.contains('completed') ? '✓' : '';
-                    
-                    // Award points for completing items
-                    if (item.classList.contains('completed')) {
-                        awardPoints(5, 'Completed checklist item');
-                    }
-                }
-                
-                // Handle writing area focus
-                if (e.target.classList.contains('writing-area')) {
-                    const reflectionBox = e.target.closest('.reflection-box');
-                    if (reflectionBox) {
-                        document.querySelectorAll('.reflection-box').forEach(box => {
-                            box.classList.remove('focused');
-                        });
-                        reflectionBox.classList.add('focused');
-                    }
-                }
-            });
-
-            // Handle text input in writing areas
-            document.addEventListener('input', function(e) {
-                if (e.target.classList.contains('writing-area')) {
-                    // Award points for writing
-                    if (e.target.value.trim().length > 10) {
-                        const skillId = document.querySelector('.practice-module')?.getAttribute('data-current-skill');
-                        if (skillId && !appState.skills[skillId].completed) {
-                            awardPoints(2, 'Added reflection');
-                        }
-                    }
-                }
-            });
         }
 
         function initializeInteractiveElements() {
-            // Re-attach event listeners to newly created elements
-            document.querySelectorAll('.writing-area').forEach(textarea => {
-                textarea.addEventListener('focus', function() {
-                    this.closest('.reflection-box')?.classList.add('focused');
-                });
-                
-                textarea.addEventListener('blur', function() {
-                    this.closest('.reflection-box')?.classList.remove('focused');
-                });
-            });
+            // Writing areas get automatic point tracking via setupWritingPointTracking
         }
 
-        function completeModule(skillId) {
-            const skill = appState.skills[skillId];
-            skill.progress = 100;
-            skill.completed = true;
+        // ===== PROGRESS MANAGEMENT =====
+        function updateDashboard() {
+            // Calculate overall progress
+            const skills = Object.values(appState.skills);
+            const totalProgress = skills.reduce((sum, skill) => sum + skill.progress, 0);
+            const averageProgress = Math.round(totalProgress / skills.length);
             
-            awardPoints(50, `Completed ${skill.name} module`);
-            updateSkillProgress(skillId);
-            showCompletionModal();
-            saveProgress();
+            elements.overallProgress.textContent = averageProgress;
+            
+            // Count completed skills
+            const completedCount = skills.filter(skill => skill.completed).length;
+            elements.completedSkills.textContent = completedCount;
         }
 
-        function selectActivity(activity) {
-            const skill = appState.skills.participate;
-            skill.activity = activity;
-            awardPoints(10, 'Selected activity');
-            saveProgress();
+        function showCompletionModal() {
+            elements.completionModal.classList.remove('hidden');
+        }
+
+        // ===== SAVE/LOAD PROGRESS =====
+        function saveProgress() {
+            // Save all writing areas
+            const skillId = getCurrentSkillId();
+            if (skillId) {
+                document.querySelectorAll('.writing-area').forEach(textarea => {
+                    const field = textarea.getAttribute('data-skill-field');
+                    if (field) {
+                        appState.skills[skillId][field] = textarea.value;
+                    }
+                });
+            }
             
-            // Update UI to show selected activity
-            document.querySelectorAll('[onclick^="selectActivity"]').forEach(el => {
-                el.style.borderColor = '#ddd';
-                el.style.backgroundColor = 'white';
-            });
-            event.target.closest('[onclick^="selectActivity"]').style.borderColor = 'var(--primary)';
-            event.target.closest('[onclick^="selectActivity"]').style.backgroundColor = 'rgba(74, 124, 89, 0.1)';
+            localStorage.setItem('mindfulCompassAdvanced', JSON.stringify(appState));
+        }
+
+        function loadSavedProgress() {
+            const saved = localStorage.getItem('mindfulCompassAdvanced');
+            if (saved) {
+                try {
+                    const savedState = JSON.parse(saved);
+                    Object.assign(appState, savedState);
+                    
+                    // Update points display
+                    elements.totalPoints.textContent = appState.points;
+                    elements.pointsCount.textContent = appState.points;
+                    elements.streakCount.textContent = appState.streak;
+                    
+                    console.log('Advanced progress loaded!');
+                } catch (e) {
+                    console.error('Error loading saved progress:', e);
+                }
+            }
+        }
+
+        function setupAutoSave() {
+            // Auto-save every 30 seconds
+            setInterval(saveProgress, 30000);
+            
+            // Save on page unload
+            window.addEventListener('beforeunload', saveProgress);
+        }
+
+        // ===== EFFECTIVENESS SPECIFIC FUNCTIONS =====
+        function completeDailyCheckin() {
+            awardPoints(5, "Daily values check-in");
+            updateSkillProgress('effectiveness', 5);
+        }
+
+        function logEffectiveChoice() {
+            awardPoints(3, "Effective choice logged");
+            updateSkillProgress('effectiveness', 3);
+        }
+
+        function startEffectivenessReflection() {
+            awardPoints(5, "Started effectiveness reflection");
+            updateSkillProgress('effectiveness', 5);
         }
 
         // Make functions available globally
-        window.saveWritingArea = saveWritingArea;
-        window.toggleChecklistItem = toggleChecklistItem;
-        window.selectCircleScale = selectCircleScale;
-        window.selectActivity = selectActivity;
+        window.startPractice = startPractice;
+        window.startPracticeTimer = startPracticeTimer;
+        window.completePracticeTimer = completePracticeTimer;
+        window.startGuidedPractice = startGuidedPractice;
         window.completeModule = completeModule;
+        window.saveModuleProgress = saveModuleProgress;
+        window.completeDailyCheckin = completeDailyCheckin;
+        window.logEffectiveChoice = logEffectiveChoice;
+        window.startEffectivenessReflection = startEffectivenessReflection;
     </script>
 </body>
 </html>
