@@ -1,1083 +1,1619 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
-  <meta name="theme-color" content="#0b0f19"/>
-  <meta name="apple-mobile-web-app-capable" content="yes"/>
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
-  <title>Mindfulness Mastery</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+  <title>MindPath – Mindfulness Journey</title>
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+          animation: {
+            'coin-burst': 'coinPop 0.7s ease-out',
+            'float-slow': 'float 6s ease-in-out infinite',
+          },
+          keyframes: {
+            coinPop: {
+              '0%':   { transform: 'scale(0.3) translateY(40px)', opacity: '0' },
+              '50%':  { transform: 'scale(1.25)' },
+              '100%': { transform: 'scale(1) translateY(0)', opacity: '1' }
+            },
+            float: {
+              '0%,100%': { transform: 'translateY(0)' },
+              '50%':     { transform: 'translateY(-12px)' }
+            }
+          }
+        }
+      }
+    }
+  </script>
 
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
   <style>
     :root {
-      --bg: #0b0f19;
-      --bg-card: #141b2b;
-      --bg-light: #1e293b;
-      --surface: #253549;
-      --primary: #6d5dfc;
-      --primary-soft: #a099ff;
-      --accent: #ff6bcb;
-      --success: #34d399;
-      --gold: #facc15;
-      --text: #e2e8f0;
-      --text-soft: #94a3b8;
-      --border: #334155;
-      --shadow-sm: 0 4px 12px rgba(0,0,0,0.3);
-      --shadow-md: 0 12px 32px rgba(109,93,252,0.18);
-      --glow: 0 0 20px rgba(109,93,252,0.35);
+      --bg: theme('colors.gray.50');
+      --text: theme('colors.gray.900');
+      --card: white;
     }
-
-    * { margin:0; padding:0; box-sizing:border-box; }
-
+    [data-theme="dark"] {
+      --bg: #0f172a;
+      --text: #f1f5f9;
+      --card: rgba(30,41,59,0.7);
+    }
     body {
-      font-family: system-ui, sans-serif;
       background: var(--bg);
       color: var(--text);
-      min-height: 100vh;
-      -webkit-tap-highlight-color: transparent;
     }
-
-    header {
-      background: rgba(11,15,25,0.94);
+    .glass {
+      background: rgba(255,255,255,0.75);
       backdrop-filter: blur(16px);
-      position: sticky;
-      top: 0;
-      z-index: 1000;
-      padding: 14px 0;
-      border-bottom: 1px solid var(--border);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255,255,255,0.2);
     }
-
-    .header-inner {
-      max-width: 960px;
-      margin: 0 auto;
-      padding: 0 16px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+    [data-theme="dark"] .glass {
+      background: rgba(15,23,42,0.65);
+      border-color: rgba(255,255,255,0.08);
     }
-
-    .logo {
-      font-size: 1.6rem;
-      font-weight: 800;
-      background: linear-gradient(90deg, var(--primary), var(--primary-soft));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+    .theme-gradient { background: linear-gradient(135deg, #4F46E5 0%, #7C3AED 50%, #EC4899 100%); }
+    .theme-ocean { background: linear-gradient(135deg, #0369A1 0%, #0EA5E9 50%, #22D3EE 100%); }
+    .theme-sunset { background: linear-gradient(135deg, #EA580C 0%, #F97316 50%, #F59E0B 100%); }
+    .theme-forest { background: linear-gradient(135deg, #047857 0%, #10B981 50%, #34D399 100%); }
+    .theme-midnight { background: linear-gradient(135deg, #1E1B4B 0%, #3730A3 50%, #6366F1 100%); }
+    .theme-rose { background: linear-gradient(135deg, #BE185D 0%, #DB2777 50%, #F472B6 100%); }
+    .step-indicator {
+      @apply h-1.5 rounded-full transition-all duration-500;
     }
-
-    .coin-badge {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      background: rgba(250,204,21,0.12);
-      padding: 8px 16px;
-      border-radius: 999px;
-      border: 1px solid rgba(250,204,21,0.3);
-      color: var(--gold);
-      font-weight: 700;
+    .glow-hover:hover {
+      box-shadow: 0 0 20px rgba(139, 92, 246, 0.2);
     }
-
-    .coin-icon { font-size: 1.3rem; animation: gentle-spin 6s infinite linear; }
-    @keyframes gentle-spin { to { transform: rotate(360deg); } }
-
-    main { padding-bottom: 80px; }
-
-    .nav-tabs {
-      display: flex;
-      justify-content: center;
-      gap: 8px;
-      margin: 16px 0 24px;
-      overflow-x: auto;
-      padding: 0 16px 12px;
-      background: var(--bg);
-      position: sticky;
-      top: 58px;
-      z-index: 900;
+    .badge-shine {
+      background: linear-gradient(45deg, transparent 0%, rgba(255,255,255,0.4) 50%, transparent 100%);
+      animation: shine 2s infinite;
     }
-
-    .nav-tab {
-      padding: 10px 20px;
-      background: var(--bg-card);
-      border-radius: 999px;
-      font-weight: 600;
-      font-size: 0.92rem;
-      white-space: nowrap;
-      cursor: pointer;
-      transition: all 0.3s;
-      border: 1px solid var(--border);
-      color: var(--text-soft);
+    @keyframes shine {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(100%); }
     }
-
-    .nav-tab.active {
-      background: linear-gradient(135deg, var(--primary), #5b4aff);
-      color: white;
-      border: none;
-      box-shadow: var(--glow);
+    ::-webkit-scrollbar {
+      width: 6px;
     }
-
-    .card {
-      background: var(--bg-card);
-      border-radius: 20px;
-      padding: 24px;
-      margin: 16px;
-      border: 1px solid var(--border);
-      box-shadow: var(--shadow-sm);
+    ::-webkit-scrollbar-track {
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 3px;
     }
-
-    .btn-primary {
-      background: linear-gradient(135deg, var(--primary), #5b4aff);
-      color: white;
-      border: none;
-      padding: 14px 32px;
-      border-radius: 16px;
-      font-size: 1.05rem;
-      font-weight: 600;
-      cursor: pointer;
-      width: 100%;
-      max-width: 360px;
-      margin: 20px auto;
-      display: block;
-      box-shadow: var(--glow);
-      transition: all 0.3s;
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(135deg, #4F46E5 0%, #7C3AED 100%);
+      border-radius: 3px;
     }
-
-    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 16px 40px rgba(109,93,252,0.4); }
-
-    .timer-display {
-      font-size: 4rem;
-      font-weight: 800;
-      text-align: center;
-      color: var(--primary);
-      margin: 32px 0;
-    }
-
-    .breathing-circle {
-      width: 200px;
-      height: 200px;
-      margin: 40px auto;
-      border-radius: 50%;
-      background: linear-gradient(135deg, var(--primary), #5b4aff);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.5rem;
-      font-weight: 700;
-      color: white;
-      box-shadow: 0 0 60px rgba(109,93,252,0.5);
-      animation: breathe 6.5s infinite ease-in-out;
-    }
-
-    @keyframes breathe { 0%,100% { transform:scale(1); opacity:0.85; } 50% { transform:scale(1.28); opacity:1; } }
-
-    input, textarea, select {
-      width: 100%;
-      padding: 14px;
-      margin: 10px 0 20px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      color: var(--text);
-    }
-
-    .reward-flash {
-      position: fixed;
-      inset: 0;
-      background: rgba(0,0,0,0.7);
-      z-index: 9999;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.4s;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .reward-flash.show { opacity: 1; }
-
-    .reward-content {
-      background: linear-gradient(135deg, var(--success), #059669);
-      padding: 40px;
-      border-radius: 24px;
-      text-align: center;
-      box-shadow: 0 20px 60px rgba(0,0,0,0.6);
-    }
-
-    .bottom-nav {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      background: rgba(11,15,25,0.94);
-      backdrop-filter: blur(16px);
-      border-top: 1px solid var(--border);
-      display: flex;
-      justify-content: space-around;
-      padding: 12px 0;
-      z-index: 1000;
-    }
-
-    .bottom-nav-item {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      color: var(--text-soft);
-      font-size: 0.8rem;
-      gap: 4px;
-    }
-
-    .bottom-nav-item.active, .bottom-nav-item:hover { color: var(--primary); }
-
-    .bottom-nav i { font-size: 1.4rem; }
-
-    .activity-modal {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(0,0,0,0.8);
-      z-index: 2000;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-    }
-
-    .activity-modal.active { display: flex; }
-
-    .modal-content {
-      background: var(--bg-card);
-      border-radius: 24px;
-      padding: 24px;
-      width: 90%;
-      max-width: 600px;
-      max-height: 90vh;
-      overflow-y: auto;
-      position: relative;
-    }
-
-    .close-modal {
-      position: absolute;
-      top: 16px;
-      right: 16px;
-      font-size: 2rem;
-      color: var(--text-soft);
-      cursor: pointer;
-    }
-
-    .locked { opacity: 0.5; pointer-events: none; filter: grayscale(80%); }
-
-    .unlock-notice {
-      text-align: center;
-      color: var(--gold);
-      font-weight: 600;
-      margin: 16px 0;
-    }
-
-    .skills-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 16px;
-    }
-
-    .skill-card {
-      text-align: center;
-      cursor: pointer;
-    }
-
-    .skill-icon { font-size: 3.5rem; margin-bottom: 12px; }
-
-    .tip {
-      margin-top: 16px;
-      padding: 12px;
-      background: rgba(52,211,153,0.08);
-      border-radius: 12px;
-      color: var(--success);
-      font-style: italic;
+    textarea, input {
+      background: white !important;
+      color: #1F2937 !important;
     }
   </style>
 </head>
-<body>
+<body class="min-h-screen antialiased selection:bg-purple-200 selection:text-purple-900">
 
-  <header>
-    <div class="header-inner">
-      <div class="logo">🧘 Mindfulness Mastery</div>
-      <div class="coin-badge">
-        <i class="fas fa-gem coin-icon"></i>
-        <span id="coinCount">0</span>
-        <span>Lv <span id="userLevel">1</span></span>
-      </div>
-    </div>
-  </header>
+<div id="app" class="min-h-screen pb-24"></div>
 
-  <main class="container">
+<script>
+// State management with localStorage persistence
+let state = {
+  coins: 100,
+  darkMode: window.matchMedia('(prefers-color-scheme: dark)').matches,
+  user: { avatar: '😊', theme: 'gradient', level: 1, xp: 0, streak: 0, totalPractices: 0, name: 'Mindful Explorer' },
+  activeSkill: null,
+  currentStep: 'intro',
+  worksheetData: {},
+  showReward: null,  // {amount: 50, type: "coins"}
+  screen: 'home',
+  completedSkills: [],
+  inventory: { themes: ['gradient'], avatars: ['😊'], badges: [] }
+};
 
-    <nav class="nav-tabs">
-      <div class="nav-tab active" data-tab="home">Home</div>
-      <div class="nav-tab" data-tab="practice">Practice</div>
-      <div class="nav-tab" data-tab="progress">Progress</div>
-    </nav>
+// Load from localStorage
+function loadState() {
+  try {
+    const saved = localStorage.getItem('mindpath_state');
+    if (saved) {
+      const parsed = JSON.parse(saved);
+      state = {
+        ...state,
+        ...parsed,
+        user: { ...state.user, ...parsed.user },
+        inventory: { ...state.inventory, ...parsed.inventory },
+        completedSkills: parsed.completedSkills || [],
+        inventory: {
+          ...state.inventory,
+          ...parsed.inventory,
+          badges: parsed.inventory?.badges || []
+        }
+      };
+    }
+  } catch (e) {
+    console.log('No saved state found or error loading');
+  }
+  document.documentElement.dataset.theme = state.darkMode ? "dark" : "";
+  render();
+}
 
-    <div id="home" class="content-section active">
-      <div class="card" style="text-align:center; padding:40px 24px;">
-        <h1 style="font-size:2.4rem; background:linear-gradient(90deg,var(--primary),var(--accent)); -webkit-background-clip:text; -webkit-text-fill-color:transparent;">
-          Welcome Home 🌿
-        </h1>
-        <p style="color:var(--text-soft); margin:16px 0;">Your peaceful space to grow calmer every day. Start with Observe — new skills unlock as you practice.</p>
-      </div>
+// Save to localStorage
+function saveState() {
+  try {
+    localStorage.setItem('mindpath_state', JSON.stringify(state));
+  } catch (e) {
+    console.error('Error saving state:', e);
+  }
+}
 
-      <div class="card">
-        <h3 style="color:var(--accent);">Today's Adventure</h3>
-        <p>Dive into a 5-min breathing boost.</p>
-        <div id="challengeTimer">--:--:--</div>
-        <button class="btn-primary" onclick="startDailyChallenge()">Start Now</button>
-      </div>
+// Initialize
+loadState();
 
-      <div class="card" style="text-align:center;">
-        <div style="font-size:3.5rem; color:var(--gold);" id="streakCount">0</div>
-        <p>Day Streak 🔥</p>
-      </div>
-
-      <h2 style="text-align:center; color:var(--primary); margin:32px 0 16px;">Your Skills Journey</h2>
-      <div id="skillsList" class="skills-grid"></div>
-    </div>
-
-    <div id="practice" class="content-section">
-      <h2 style="text-align:center; color:var(--primary);">Practice Area</h2>
-      <div id="practiceContent"></div>
-    </div>
-
-    <div id="progress" class="content-section">
-      <h2 style="text-align:center; color:var(--primary);">Your Progress</h2>
-      <div class="card">
-        <div style="font-size:2.5rem; color:var(--primary);" id="totalPractices">0</div>
-        <p>Practices Completed</p>
-      </div>
-      <div class="card">
-        <div style="font-size:2.5rem; color:var(--primary);" id="skillsMastered">0/7</div>
-        <p>Skills Unlocked</p>
-      </div>
-    </div>
-
-  </main>
-
-  <nav class="bottom-nav">
-    <div class="bottom-nav-item active" data-tab="home"><i class="fas fa-home"></i><span>Home</span></div>
-    <div class="bottom-nav-item" data-tab="practice"><i class="fas fa-dumbbell"></i><span>Practice</span></div>
-    <div class="bottom-nav-item" data-tab="progress"><i class="fas fa-chart-line"></i><span>Progress</span></div>
-  </nav>
-
-  <div class="activity-modal" id="activityModal">
-    <div class="modal-content">
-      <span class="close-modal" onclick="closeModal()">×</span>
-      <div id="modalContent"></div>
-    </div>
-  </div>
-
-  <div class="reward-flash" id="rewardPopup">
-    <div class="reward-content">
-      <h2>🎉 Well Done!</h2>
-      <div>+<span id="rewardAmount">0</span> 💎</div>
-      <p>You're growing beautifully.</p>
-    </div>
-  </div>
-
-  <script>
-    // ────────────────────────────────────────────────
-    // STATE & CONFIG
-    // ────────────────────────────────────────────────
-
-    const state = {
-      coins: 0,
-      level: 1,
-      streak: 0,
-      lastVisit: null,
-      completedPractices: 0,
-      unlockedSkills: ['observe'], // Start with Observe only
-      stats: { totalPractices: 0, skillsMastered: 0 }
-    };
-
-    const skillOrder = ['observe', 'describe', 'participate', 'nonjudgment', 'onemind', 'effectiveness', 'wisemind'];
-
-    const skillsData = {
-      observe: {
-        title: "Observe",
-        icon: "📷",
-        practices: [
-          { id: 'body-scan', name: 'Body Sensation Map', coins: 15 },
-          { id: 'thought-watch', name: 'Thought Observation', coins: 15 },
-          { id: 'sense-notice', name: '5 Senses Practice', coins: 10 }
-        ]
+// All 7 skills - complete set
+const skills = [
+  {
+    id: 'observe',
+    name: 'Observe',
+    icon: '👁️',
+    color: 'from-purple-500 to-pink-500',
+    tagline: 'Watch your mind like a movie',
+    simpleExplain: 'Notice thoughts without fighting them',
+    unlockCost: 0,
+    
+    experienceFirst: {
+      title: '🧪 Quick Experiment',
+      subtitle: 'Try this for 30 seconds',
+      instructions: [
+        '👁️ Close your eyes',
+        '💪 Try REALLY HARD to stop all thoughts',
+        '🛑 Force your mind to go completely blank',
+        '⏱️ Keep trying for 30 seconds...'
+      ],
+      prompt: '🤔 What happened? Could you stop your thoughts?'
+    },
+    
+    revelation: {
+      title: '💡 Here\'s What Just Happened',
+      insight: 'You just discovered something huge:\n\nFighting thoughts = More thoughts\n\nIt\'s like quicksand. The harder you struggle, the worse it gets.\n\nYour brain isn\'t broken - this happens to EVERYONE.',
+      analogy: {
+        title: '🎬 Think of it like this:',
+        text: 'Imagine watching a movie. You don\'t jump on screen to fight the characters, right? You just watch.\n\nObserving is like being the audience member, not the actor fighting on stage.'
       },
-      describe: {
-        title: "Describe",
-        icon: "🎤",
-        practices: [
-          { id: 'fact-check', name: 'Fact vs Fiction Log', coins: 15 },
-          { id: 'narrator', name: 'Be The Narrator', coins: 10 },
-          { id: 'emotion-describe', name: 'Emotion Description Practice', coins: 15 }
-        ]
+      skillExplained: 'The skill of Observing means becoming a camera, not a fighter. You don\'t try to stop thoughts - you just notice them passing by.'
+    },
+    
+    modeA: {
+      title: '❌ Fighter Mode',
+      emoji: '🥊',
+      steps: [
+        'Try to control your thoughts',
+        'Feel them push back harder', 
+        'Get frustrated and exhausted',
+        'Think something is wrong with you'
+      ],
+      feeling: '😫 Exhausting, frustrating'
+    },
+    
+    modeB: {
+      title: '✅ Camera Mode',
+      emoji: '📹',
+      steps: [
+        'Imagine you\'re a security camera',
+        'Just notice: "Oh, there\'s a thought"',
+        'Let it float by like a cloud',
+        'Don\'t judge it - just watch it'
+      ],
+      feeling: '😌 Lighter, calmer'
+    },
+    
+    worksheet: [
+      { 
+        q: 'What thoughts came up in Fighter Mode?', 
+        type: 'textarea'
       },
-      participate: {
-        title: "Participate",
-        icon: "🌊",
-        practices: [
-          { id: 'flow-activity', name: 'Flow State Practice', coins: 20 },
-          { id: 'mindful-movement', name: 'Mindful Movement', coins: 15 },
-          { id: 'present-moment', name: 'Present Moment Immersion', coins: 15 }
-        ]
+      { 
+        q: 'How stressful was it?',
+        type: 'slider',
+        min: 1,
+        max: 10
       },
-      nonjudgment: {
-        title: "Non-Judgment",
-        icon: "🚫",
-        practices: [
-          { id: 'judgment-reframe', name: 'Judgment Awareness', coins: 15 },
-          { id: 'acceptance-practice', name: 'Acceptance Exercise', coins: 15 },
-          { id: 'neutral-observation', name: 'Neutral Observation', coins: 10 }
-        ]
+      { 
+        q: 'What was different in Camera Mode?', 
+        type: 'textarea'
       },
-      onemind: {
-        title: "One-Mindfully",
-        icon: "🔦",
-        practices: [
-          { id: 'single-task', name: 'Single-Task Challenge', coins: 15 },
-          { id: 'mindful-eating', name: 'Mindful Eating', coins: 20 },
-          { id: 'focused-breathing', name: 'Focused Breathing', coins: 10 }
-        ]
-      },
-      effectiveness: {
-        title: "Effectiveness",
-        icon: "🔑",
-        practices: [
-          { id: 'goal-mapping', name: 'Goal Effectiveness Map', coins: 20 },
-          { id: 'pause-practice', name: 'The Strategic Pause', coins: 15 },
-          { id: 'wise-action', name: 'Wise Action Planning', coins: 20 }
-        ]
-      },
-      wisemind: {
-        title: "Wise Mind",
-        icon: "🦉",
-        practices: [
-          { id: 'three-voices', name: 'Three Voices Exercise', coins: 20 },
-          { id: 'wise-breathing', name: 'Wise Mind Breathing', coins: 15 },
-          { id: 'decision-balance', name: 'Balanced Decision Making', coins: 20 }
-        ]
+      { 
+        q: 'How calm did it feel?',
+        type: 'slider',
+        min: 1,
+        max: 10
       }
-    };
-
-    // ────────────────────────────────────────────────
-    // CORE FUNCTIONS
-    // ────────────────────────────────────────────────
-
-    function loadState() {
-      const saved = localStorage.getItem('mindfulnessState');
-      if (saved) Object.assign(state, JSON.parse(saved));
-      checkStreak();
-      renderSkills();
-      updateDisplay();
+    ],
+    
+    realWorld: {
+      title: '🌎 Practice in Real Life',
+      mission: 'For 2 hours, every time you feel an emotion, say: "I\'m noticing [emotion]"',
+      examples: [
+        '😤 Annoyed → "I\'m noticing annoyance"',
+        '😰 Worried → "I\'m noticing worry"',
+        '😊 Happy → "I\'m noticing happiness"'
+      ]
+    },
+    
+    reward: 100,
+    badge: {
+      emoji: '👁️',
+      name: 'Observer',
+      color: 'purple'
     }
-
-    function saveState() {
-      localStorage.setItem('mindfulnessState', JSON.stringify(state));
-    }
-
-    function checkStreak() {
-      const today = new Date().toDateString();
-      const yesterday = new Date(Date.now() - 86400000).toDateString();
-
-      if (state.lastVisit === today) return;
-      if (state.lastVisit === yesterday) state.streak++;
-      else state.streak = 1;
-
-      state.lastVisit = today;
-      saveState();
-      updateDisplay();
-    }
-
-    function updateDisplay() {
-      document.getElementById('coinCount').textContent = state.coins;
-      document.getElementById('userLevel').textContent = state.level;
-      document.getElementById('streakCount').textContent = state.streak;
-      document.getElementById('totalPractices').textContent = state.stats.totalPractices;
-      document.getElementById('skillsMastered').textContent = `${state.unlockedSkills.length}/7`;
-    }
-
-    function addCoins(amount) {
-      state.coins += amount;
-      state.stats.totalPractices++;
-      state.completedPractices++;
-
-      // Unlock next skill after every 3 practices
-      if (state.completedPractices % 3 === 0 && state.unlockedSkills.length < skillOrder.length) {
-        const nextSkill = skillOrder[state.unlockedSkills.length];
-        state.unlockedSkills.push(nextSkill);
-        showReward(50, `New Skill Unlocked: ${skillsData[nextSkill].title}! 🌟`);
+  },
+  {
+    id: 'describe',
+    name: 'Describe',
+    icon: '📝',
+    color: 'from-blue-500 to-cyan-500',
+    tagline: 'Facts vs Stories',
+    simpleExplain: 'Remove drama words, just state what happened',
+    unlockCost: 0,
+    
+    experienceFirst: {
+      title: '🧪 Quick Experiment',
+      subtitle: 'Notice your words',
+      instructions: [
+        '🤔 Think of something frustrating',
+        '👂 Listen to words you use',
+        '🎭 Notice: "disaster," "always," "terrible"',
+        '💢 Feel your body tense up'
+      ],
+      prompt: '❓ How does your body feel?'
+    },
+    
+    revelation: {
+      title: '💡 Here\'s What Just Happened',
+      insight: 'You added extra pain with your words.\n\n"This is a DISASTER" → Body tenses\n"This happened" → Body stays calm',
+      analogy: {
+        title: '📺 Think of it like this:',
+        text: 'News vs drama show. News reports facts. Drama adds music, suspense.\n\nYour mind adds the dramatic soundtrack.'
+      },
+      skillExplained: 'Describing means being a news reporter - just the facts, no drama.'
+    },
+    
+    modeA: {
+      title: '❌ Drama Mode',
+      emoji: '🎭',
+      steps: [
+        'Use "disaster," "always," "terrible"',
+        'Add extreme adjectives',
+        'Feel body tension increase',
+        'Spiral into worse feelings'
+      ],
+      feeling: '😰 Heavy, overwhelming'
+    },
+    
+    modeB: {
+      title: '✅ Reporter Mode',
+      emoji: '📰',
+      steps: [
+        'State ONLY what happened',
+        'No opinions, just data',
+        'Remove dramatic adjectives',
+        'Notice body relax'
+      ],
+      feeling: '😊 Clear, manageable'
+    },
+    
+    worksheet: [
+      { 
+        q: 'Write the DRAMA version', 
+        type: 'textarea'
+      },
+      { 
+        q: 'How tense did you feel?',
+        type: 'slider',
+        min: 1,
+        max: 10
+      },
+      { 
+        q: 'Write ONLY the facts', 
+        type: 'textarea'
+      },
+      { 
+        q: 'How calm do you feel now?',
+        type: 'slider',
+        min: 1,
+        max: 10
       }
-
-      const newLevel = Math.floor(state.coins / 100) + 1;
-      if (newLevel > state.level) {
-        state.level = newLevel;
-        showReward(50, 'Level Up! 🎉');
+    ],
+    
+    realWorld: {
+      title: '🌎 Practice in Real Life',
+      mission: 'Catch yourself using "always" or "never." Rephrase with facts.',
+      examples: [
+        '❌ "I ALWAYS mess up" → ✅ "I made a mistake today"',
+        '❌ "They NEVER listen" → ✅ "They didn\'t respond to my text"'
+      ]
+    },
+    
+    reward: 100,
+    badge: {
+      emoji: '📰',
+      name: 'Truth Teller',
+      color: 'blue'
+    }
+  },
+  {
+    id: 'participate',
+    name: 'Participate',
+    icon: '🌿',
+    color: 'from-green-500 to-emerald-500',
+    tagline: 'Be where your feet are',
+    simpleExplain: 'Bring your mind to where your body is',
+    unlockCost: 0,
+    
+    experienceFirst: {
+      title: '🧪 Quick Experiment',
+      subtitle: 'Ghost mode vs Real mode',
+      instructions: [
+        '🚶 Walk across the room',
+        '🧠 Think about your to-do list',
+        '💭 Mind wanders to dinner plans',
+        '📱 Think about that text...'
+      ],
+      prompt: '❓ Did you notice your feet? Breath? Temperature?'
+    },
+    
+    revelation: {
+      title: '💡 Here\'s What Just Happened',
+      insight: 'You were a ghost.\n\nBody: Walking\nMind: Somewhere else\n\nYou missed the experience!',
+      analogy: {
+        title: '👻 Think of it like this:',
+        text: 'Playing a video game but looking at your phone.\nYou\'d miss everything!'
+      },
+      skillExplained: 'Participating means bringing your mind to your body. Actually FEEL what you\'re doing.'
+    },
+    
+    modeA: {
+      title: '❌ Ghost Mode',
+      emoji: '👻',
+      steps: [
+        'Do tasks on autopilot',
+        'Think about past or future',
+        'Miss what\'s happening',
+        'Life feels like a blur'
+      ],
+      feeling: '😶‍🌫️ Disconnected'
+    },
+    
+    modeB: {
+      title: '✅ Present Mode',
+      emoji: '🎯',
+      steps: [
+        'Notice temperature, texture',
+        'Feel your feet on ground',
+        'When mind wanders, bring it back',
+        'One thing at a time, fully'
+      ],
+      feeling: '✨ Alive, grounded'
+    },
+    
+    worksheet: [
+      { 
+        q: 'What were you thinking during ghost walk?', 
+        type: 'textarea'
+      },
+      { 
+        q: 'How "real" did it feel?',
+        type: 'slider',
+        min: 1,
+        max: 10
+      },
+      { 
+        q: 'Do it again - notice sensations', 
+        type: 'textarea'
+      },
+      { 
+        q: 'How present do you feel?',
+        type: 'slider',
+        min: 1,
+        max: 10
       }
-
-      saveState();
-      updateDisplay();
-      renderSkills();
-      showReward(amount);
+    ],
+    
+    realWorld: {
+      title: '🌎 Practice in Real Life',
+      mission: 'Pick ONE "boring" chore. Do it with 100% focus.',
+      examples: [
+        '🍽️ Washing dishes → Feel water, soap',
+        '🚿 Showering → Notice water, steam',
+        '🍴 Eating → Taste, texture, temperature'
+      ]
+    },
+    
+    reward: 100,
+    badge: {
+      emoji: '⚡',
+      name: 'Fully Alive',
+      color: 'green'
     }
-
-    function showReward(amount, msg = 'Great Job!') {
-      const popup = document.getElementById('rewardPopup');
-      document.getElementById('rewardAmount').textContent = amount;
-      popup.querySelector('h2').textContent = `🎉 ${msg}`;
-      popup.classList.add('show');
-      setTimeout(() => popup.classList.remove('show'), 2500);
+  },
+  {
+    id: 'nonjudgment',
+    name: 'Non-Judgment',
+    icon: '⚖️',
+    color: 'from-orange-500 to-red-500',
+    tagline: 'It happened. That\'s all.',
+    simpleExplain: 'Stop calling things "good" or "bad" - just see what actually happened',
+    unlockCost: 0,
+    
+    experienceFirst: {
+      title: '🧪 Quick Experiment',
+      subtitle: 'Feel the poison',
+      instructions: [
+        '💭 Think of a recent mistake',
+        '🏷️ Notice labels: "stupid," "bad"',
+        '⚡ Lean into how "terrible" it was',
+        '🎯 Call yourself names...'
+      ],
+      prompt: '❓ Where do you feel this? Chest? Stomach?'
+    },
+    
+    revelation: {
+      title: '💡 Here\'s What Just Happened',
+      insight: 'You just added extra pain on top of the situation.\n\nThe mistake happened once.\nYour judgment is happening right now.\n\nJudgment is like pouring salt on a wound.',
+      analogy: {
+        title: '📝 Think of it like this:',
+        text: 'Imagine spilling coffee.\n\nJudgment: "I\'m so clumsy and stupid!" (Adds pain)\nNon-judgment: "Coffee spilled. I\'ll clean it." (Just facts)'
+      },
+      skillExplained: 'Non-judgment means looking at events like a weather reporter - just reporting "It\'s raining," not saying "This terrible rain ruined my day!"'
+    },
+    
+    modeA: {
+      title: '❌ Judge Mode',
+      emoji: '😠',
+      steps: [
+        'Add labels: "stupid," "failure"',
+        'Add shame on top of what happened',
+        'Feel worse and worse',
+        'Get stuck in self-criticism'
+      ],
+      feeling: '😞 Shame, stuck'
+    },
+    
+    modeB: {
+      title: '✅ Weather Reporter Mode',
+      emoji: '📡',
+      steps: [
+        'State what happened - no labels',
+        'Just facts: "This happened"',
+        'No good/bad, just "it is what it is"',
+        'Respond instead of reacting'
+      ],
+      feeling: '😌 Neutral, free'
+    },
+    
+    worksheet: [
+      { 
+        q: 'Write the JUDGMENTAL version (with labels like "stupid")', 
+        type: 'textarea'
+      },
+      { 
+        q: 'How much does this judgment hurt?',
+        type: 'slider',
+        min: 1,
+        max: 10
+      },
+      { 
+        q: 'Write what happened with NO labels - just facts', 
+        type: 'textarea'
+      },
+      { 
+        q: 'How much lighter does this feel?',
+        type: 'slider',
+        min: 1,
+        max: 10
+      }
+    ],
+    
+    realWorld: {
+      title: '🌎 Practice in Real Life',
+      mission: 'When you judge yourself today, say "Judgment" then state ONE simple fact.',
+      examples: [
+        '❌ "I\'m so lazy" → 🗣️ "Judgment" → ✅ "I rested today"',
+        '❌ "I\'m a bad friend" → 🗣️ "Judgment" → ✅ "I forgot to call"',
+        '❌ "This is terrible" → 🗣️ "Judgment" → ✅ "This happened"'
+      ]
+    },
+    
+    reward: 100,
+    badge: {
+      emoji: '📡',
+      name: 'Clear Observer',
+      color: 'orange'
     }
+  },
+  {
+    id: 'onemindfully',
+    name: 'One-Mindfully',
+    icon: '🎯',
+    color: 'from-indigo-500 to-purple-500',
+    tagline: 'One thing at a time',
+    simpleExplain: 'Do one thing fully instead of many things poorly',
+    unlockCost: 0,
+    
+    experienceFirst: {
+      title: '🧪 Quick Experiment',
+      subtitle: 'Try to multitask',
+      instructions: [
+        '📱 Try to check your phone',
+        '💻 Look at your computer screen',
+        '📝 Write your name on paper',
+        '🎧 Listen to music - ALL at the same time'
+      ],
+      prompt: '❓ Could you do all these well? How did it feel?'
+    },
+    
+    revelation: {
+      title: '💡 Here\'s What Just Happened',
+      insight: 'Your brain can\'t truly multitask.\n\nIt just switches rapidly between tasks.\n\nEach switch costs energy and creates mistakes.\n\nDoing one thing at a time is actually faster.',
+      analogy: {
+        title: '🍽️ Think of it like this:',
+        text: 'Imagine trying to eat 5 meals at once.\n\nYou\'d choke!\n\nEating one meal at a time = Enjoy it, digest it, feel satisfied.'
+      },
+      skillExplained: 'One-mindfully means choosing ONE thing and giving it your full attention. This actually saves time and reduces stress.'
+    },
+    
+    modeA: {
+      title: '❌ Scattered Mode',
+      emoji: '🌀',
+      steps: [
+        'Try to do everything at once',
+        'Switch rapidly between tasks',
+        'Make mistakes, forget things',
+        'Feel frazzled and stressed'
+      ],
+      feeling: '😵‍💫 Overwhelmed, stressed'
+    },
+    
+    modeB: {
+      title: '✅ Focused Mode',
+      emoji: '🎯',
+      steps: [
+        'Choose ONE thing to do right now',
+        'Put everything else away',
+        'Give it your full attention',
+        'Finish it completely'
+      ],
+      feeling: '😌 Calm, accomplished'
+    },
+    
+    worksheet: [
+      { 
+        q: 'What tasks were you trying to juggle?', 
+        type: 'textarea'
+      },
+      { 
+        q: 'How scattered did your mind feel?',
+        type: 'slider',
+        min: 1,
+        max: 10
+      },
+      { 
+        q: 'Now choose ONE thing. What will you focus on?', 
+        type: 'text'
+      },
+      { 
+        q: 'How clear and calm does focusing feel?',
+        type: 'slider',
+        min: 1,
+        max: 10
+      }
+    ],
+    
+    realWorld: {
+      title: '🌎 Practice in Real Life',
+      mission: 'Pick ONE activity today. Do it with no phone, no distractions.',
+      examples: [
+        '☕ Drinking coffee - just taste it',
+        '📖 Reading - no checking phone',
+        '💬 Talking to someone - really listen'
+      ]
+    },
+    
+    reward: 100,
+    badge: {
+      emoji: '🎯',
+      name: 'Focused',
+      color: 'indigo'
+    }
+  },
+  {
+    id: 'effectively',
+    name: 'Effectively',
+    icon: '✅',
+    color: 'from-pink-500 to-rose-500',
+    tagline: 'Do what works',
+    simpleExplain: 'Focus on results, not being right',
+    unlockCost: 0,
+    
+    experienceFirst: {
+      title: '🧪 Quick Experiment',
+      subtitle: 'The need to be right',
+      instructions: [
+        '🤔 Think of a recent argument',
+        '🎯 Notice your need to be "right"',
+        '🛡️ Feel the urge to defend yourself',
+        '💢 Feel tension building...'
+      ],
+      prompt: '❓ Did being "right" actually help?'
+    },
+    
+    revelation: {
+      title: '💡 Here\'s What Just Happened',
+      insight: 'Being "right" cost you peace.\n\nYou won the argument but lost the relationship.\n\nFocusing on being right often works against you.',
+      analogy: {
+        title: '🎯 Think of it like this:',
+        text: 'Imagine trying to win a chess game by arguing about the rules.\nYou might "win" the argument but lose the game.\nPlay the game effectively instead.'
+      },
+      skillExplained: 'Effectiveness means asking: "What\'s my goal?" Do what works, not what feels fair or "right."'
+    },
+    
+    modeA: {
+      title: '❌ Ego Mode',
+      emoji: '👑',
+      steps: [
+        'Focus on being right',
+        'Defend your position',
+        'Escalate the conflict',
+        'Prove your point'
+      ],
+      feeling: '😤 Frustrated, stuck'
+    },
+    
+    modeB: {
+      title: '✅ Strategy Mode',
+      emoji: '♟️',
+      steps: [
+        'Ask: "What\'s my goal?"',
+        'Choose actions that achieve it',
+        'Let go of being right',
+        'Focus on results'
+      ],
+      feeling: '😊 Peaceful, free'
+    },
+    
+    worksheet: [
+      { 
+        q: 'Describe the conflict and your need to be right', 
+        type: 'textarea'
+      },
+      { 
+        q: 'How stressful was this?',
+        type: 'slider',
+        min: 1,
+        max: 10
+      },
+      { 
+        q: 'What was your actual goal?', 
+        type: 'text'
+      },
+      { 
+        q: 'What action would achieve that goal?',
+        type: 'textarea'
+      }
+    ],
+    
+    realWorld: {
+      title: '🌎 Practice in Real Life',
+      mission: 'Next disagreement: Don\'t defend. Ask "What\'s most effective?"',
+      examples: [
+        '❌ Defend your point → ✅ Ask "What will move us forward?"',
+        '❌ Prove you\'re right → ✅ Ask "What do we both want?"',
+        '❌ Win the argument → ✅ Create understanding'
+      ]
+    },
+    
+    reward: 100,
+    badge: {
+      emoji: '♟️',
+      name: 'Strategist',
+      color: 'pink'
+    }
+  },
+  {
+    id: 'checkin',
+    name: 'Check-In',
+    icon: '🧠',
+    color: 'from-teal-500 to-cyan-500',
+    tagline: 'Pause and check',
+    simpleExplain: 'Take 10 seconds to see how you really are',
+    unlockCost: 0,
+    
+    experienceFirst: {
+      title: '🧪 Quick Experiment',
+      subtitle: 'The automatic response',
+      instructions: [
+        '⏩ WITHOUT pausing, answer: "I\'m fine"',
+        '🚫 Don\'t check your body or emotions',
+        '🤖 Give an automatic answer',
+        '🔁 Do this right now...'
+      ],
+      prompt: '❓ Was that actually true?'
+    },
+    
+    revelation: {
+      title: '💡 Here\'s What Just Happened',
+      insight: 'You lied on autopilot.\n\nMost people respond without checking.\n\nThis is why you react in ways you regret - you don\'t know your actual state.',
+      analogy: {
+        title: '🎮 Think of it like this:',
+        text: 'Imagine driving a car without checking the dashboard.\nYou wouldn\'t know if you\'re out of gas, overheating, or low on oil.\nCheck your internal dashboard first.'
+      },
+      skillExplained: 'Checking in means taking 10 seconds to scan: Mood? Tension? Energy? This prevents reactive behavior.'
+    },
+    
+    modeA: {
+      title: '❌ Autopilot Mode',
+      emoji: '🤖',
+      steps: [
+        'React without checking',
+        'Miss warning signs',
+        'Regret actions later',
+        'Feel out of control'
+      ],
+      feeling: '😬 Reactive, regretful'
+    },
+    
+    modeB: {
+      title: '✅ Aware Mode',
+      emoji: '🧭',
+      steps: [
+        'Pause for 10 seconds',
+        'Scan: Mood? Tension? Energy?',
+        'Respond based on data',
+        'Be intentional'
+      ],
+      feeling: '🎯 Grounded, in control'
+    },
+    
+    worksheet: [
+      { 
+        q: 'What did you automatically say?', 
+        type: 'text'
+      },
+      { 
+        q: 'Now check: What\'s your ACTUAL mood?',
+        type: 'slider',
+        min: 1,
+        max: 10
+      },
+      { 
+        q: 'Where is tension in your body?', 
+        type: 'textarea'
+      },
+      { 
+        q: 'What\'s your energy level?',
+        type: 'slider',
+        min: 1,
+        max: 10
+      }
+    ],
+    
+    realWorld: {
+      title: '🌎 Practice in Real Life',
+      mission: 'Take 3 "micro check-ins" today before responding to stress.',
+      examples: [
+        '📱 Before answering a text → 10-second check',
+        '💬 Before responding in a meeting → Quick scan',
+        '🚪 Before walking into a situation → Body check'
+      ]
+    },
+    
+    reward: 100,
+    badge: {
+      emoji: '🧭',
+      name: 'Self-Aware',
+      color: 'teal'
+    }
+  }
+];
 
-    function renderSkills() {
-      const container = document.getElementById('skillsList');
-      container.innerHTML = skillOrder.map(key => {
-        const skill = skillsData[key];
-        const isUnlocked = state.unlockedSkills.includes(key);
-        return `
-          <div class="card skill-card ${!isUnlocked ? 'locked' : ''}" 
-               onclick="${isUnlocked ? `openSkill('${key}')` : ''}"
-               role="button" tabindex="${isUnlocked ? '0' : '-1'}">
-            <span class="skill-icon">${skill.icon}</span>
-            <h3>${skill.title}</h3>
-            ${!isUnlocked ? '<p class="unlock-notice">Complete more practices to unlock</p>' : ''}
+const shopItems = [
+  { id: 'theme_ocean', name: '🌊 Ocean', cost: 150, type: 'theme', value: 'ocean' },
+  { id: 'theme_sunset', name: '🌅 Sunset', cost: 150, type: 'theme', value: 'sunset' },
+  { id: 'theme_forest', name: '🌲 Forest', cost: 150, type: 'theme', value: 'forest' },
+  { id: 'theme_midnight', name: '🌙 Midnight', cost: 200, type: 'theme', value: 'midnight' },
+  { id: 'theme_rose', name: '🌹 Rose', cost: 200, type: 'theme', value: 'rose' },
+  
+  { id: 'avatar_zen', name: '🧘 Zen', cost: 75, type: 'avatar', value: '🧘' },
+  { id: 'avatar_star', name: '⭐ Star', cost: 75, type: 'avatar', value: '⭐' },
+  { id: 'avatar_fire', name: '🔥 Fire', cost: 100, type: 'avatar', value: '🔥' },
+  { id: 'avatar_brain', name: '🧠 Brain', cost: 100, type: 'avatar', value: '🧠' },
+  { id: 'avatar_heart', name: '💖 Heart', cost: 100, type: 'avatar', value: '💖' },
+  { id: 'avatar_lightning', name: '⚡ Lightning', cost: 125, type: 'avatar', value: '⚡' },
+  { id: 'avatar_crown', name: '👑 Royal', cost: 150, type: 'avatar', value: '👑' }
+];
+
+// Earn coins or other rewards
+function earn(amount, type = "coins") {
+  if (type === "coins") {
+    state.coins += amount;
+    state.user.xp += amount * 2;
+  }
+  state.showReward = { amount, type };
+  setTimeout(() => { state.showReward = null; render(); }, 1800);
+  saveState();
+  render();
+}
+
+// Toggle dark mode
+function toggleDark() {
+  state.darkMode = !state.darkMode;
+  document.documentElement.dataset.theme = state.darkMode ? "dark" : "";
+  saveState();
+  render();
+}
+
+// Check if item is owned
+function isOwned(item) {
+  if (item.type === 'theme') return state.inventory.themes.includes(item.value);
+  if (item.type === 'avatar') return state.inventory.avatars.includes(item.value);
+  return false;
+}
+
+// Buy or equip item
+function buyItem(itemId) {
+  const item = shopItems.find(i => i.id === itemId);
+  if (!item) return;
+  if (isOwned(item)) {
+    if (item.type === 'theme') state.user.theme = item.value;
+    if (item.type === 'avatar') state.user.avatar = item.value;
+  } else if (state.coins >= item.cost) {
+    state.coins -= item.cost;
+    if (item.type === 'theme') {
+      state.inventory.themes.push(item.value);
+      state.user.theme = item.value;
+    } else if (item.type === 'avatar') {
+      state.inventory.avatars.push(item.value);
+      state.user.avatar = item.value;
+    }
+    state.showReward = { amount: item.cost, type: 'purchase' }; // Custom for purchase
+    setTimeout(() => { state.showReward = null; render(); }, 1800);
+  } else {
+    alert(`❌ Need ${item.cost - state.coins} more coins!`);
+  }
+  saveState();
+  render();
+}
+
+// Main render function
+function render() {
+  const app = document.getElementById('app');
+  let html = '';
+  switch (state.screen) {
+    case 'skill':
+      html = renderSkillScreen();
+      break;
+    case 'shop':
+      html = renderShopScreen();
+      break;
+    case 'profile':
+      html = renderProfileScreen();
+      break;
+    default:
+      html = renderHomeScreen();
+  }
+  app.innerHTML = html;
+
+  // Append shared elements
+  app.innerHTML += renderBottomNav();
+  if (state.showReward) app.innerHTML += renderRewardPopup();
+}
+
+// Render home screen
+function renderHomeScreen() {
+  const themeClass = `theme-${state.user.theme}`;
+  const completedCount = state.completedSkills.length;
+  const progress = Math.round((completedCount / skills.length) * 100);
+  
+  return `
+    <div class="min-h-screen ${themeClass} pb-20">
+      <div class="max-w-md mx-auto p-6">
+        <!-- Header -->
+        <div class="flex items-center justify-between mb-8">
+          <div class="flex items-center gap-3">
+            <div class="w-14 h-14 rounded-full bg-white/20 flex items-center justify-center text-3xl animate-float">
+              ${state.user.avatar}
+            </div>
+            <div>
+              <h2 class="font-bold text-white text-lg">Level ${state.user.level}</h2>
+              <p class="text-white/80 text-sm">${state.user.xp} XP</p>
+            </div>
           </div>
-        `;
-      }).join('');
-    }
+          <div class="flex items-center gap-2 bg-white/20 px-4 py-2 rounded-full">
+            <span class="text-xl">🪙</span>
+            <span class="font-bold text-white text-xl">${state.coins}</span>
+          </div>
+        </div>
 
-    function openSkill(key) {
-      if (!state.unlockedSkills.includes(key)) return;
-      document.querySelectorAll('.content-section').forEach(s => s.classList.remove('active'));
-      document.getElementById('practice').classList.add('active');
-      document.querySelectorAll('.nav-tab, .bottom-nav-item').forEach(t => t.classList.remove('active'));
-      document.querySelectorAll(`[data-tab="practice"]`).forEach(t => t.classList.add('active'));
+        <!-- Stats -->
+        <div class="grid grid-cols-2 gap-3 mb-8">
+          <div class="bg-white/20 rounded-2xl p-4 text-center">
+            <div class="text-3xl font-bold text-white mb-1">${completedCount}/7</div>
+            <p class="text-white/80 text-xs">Skills</p>
+          </div>
+          <div class="bg-white/20 rounded-2xl p-4 text-center">
+            <div class="text-3xl font-bold text-white mb-1">${state.user.streak}</div>
+            <p class="text-white/80 text-xs">Day Streak</p>
+          </div>
+        </div>
 
-      const skill = skillsData[key];
-      document.getElementById('practiceContent').innerHTML = `
-        <div class="card">
-          <h2>${skill.icon} ${skill.title}</h2>
-          <div style="display:flex; flex-direction:column; gap:12px; margin-top:20px;">
-            ${skill.practices.map(p => `
-              <button class="btn-primary" onclick="startPractice('${key}', '${p.id}', ${p.coins})">
-                ${p.name} (+${p.coins} 💎)
+        <!-- Progress -->
+        <div class="bg-white/20 rounded-2xl p-5 mb-8 animate-progress-glow">
+          <div class="flex justify-between items-center mb-3">
+            <h3 class="text-white font-bold">Your Progress</h3>
+            <span class="text-white font-bold">${progress}%</span>
+          </div>
+          <div class="h-2 bg-white/30 rounded-full overflow-hidden">
+            <div class="h-full bg-gradient-to-r from-green-400 to-emerald-500 rounded-full transition-all duration-1000" style="width: ${progress}%"></div>
+          </div>
+        </div>
+
+        <!-- Skills Grid -->
+        <div class="space-y-4">
+          <h3 class="text-white font-bold text-2xl mb-4">7 Mindfulness Skills</h3>
+          ${skills.map(skill => {
+            const completed = state.completedSkills.includes(skill.id);
+            return `
+              <button 
+                onclick="startSkill(${JSON.stringify(skill).replace(/"/g, '&quot;')})"
+                class="w-full skill-card rounded-2xl p-5 text-left hover:shadow-xl transition-smooth ${completed ? 'border-2 border-green-400' : 'border border-gray-100'}"
+              >
+                <div class="flex items-center gap-4">
+                  <div class="w-16 h-16 rounded-2xl bg-gradient-to-br ${skill.color} flex items-center justify-center text-2xl text-white">
+                    ${skill.icon}
+                  </div>
+                  <div class="flex-1">
+                    <div class="flex items-center gap-2 mb-1">
+                      <h4 class="font-bold text-gray-800 text-lg">${skill.name}</h4>
+                      ${completed ? `
+                        <span class="bg-green-100 text-green-600 px-2 py-0.5 rounded-full text-xs font-bold">
+                          ✓ Done
+                        </span>
+                      ` : ''}
+                    </div>
+                    <p class="text-gray-600 text-sm mb-2">${skill.tagline}</p>
+                    <p class="text-gray-500 text-xs">${skill.simpleExplain}</p>
+                  </div>
+                  <div class="text-gray-400">
+                    ${completed ? '🎉' : '▶️'}
+                  </div>
+                </div>
               </button>
+            `;
+          }).join('')}
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+// Render skill screen with all steps
+function renderSkillScreen() {
+  if (!state.activeSkill) return renderHomeScreen();
+  
+  const skill = state.activeSkill;
+  const themeClass = `theme-${state.user.theme}`;
+  const steps = ['intro', 'experience', 'revelation', 'modeA', 'modeB', 'worksheet', 'mission', 'complete'];
+  const currentIndex = steps.indexOf(state.currentStep);
+  
+  let content = '';
+  
+  if (state.currentStep === 'intro') {
+    content = `
+      <div class="space-y-6">
+        <div class="bg-gradient-to-r ${skill.color} p-8 rounded-2xl text-white text-center">
+          <div class="text-5xl mb-4">${skill.icon}</div>
+          <h2 class="text-3xl font-bold mb-3">${skill.name}</h2>
+          <p class="text-xl opacity-90 mb-4">${skill.tagline}</p>
+          <div class="bg-white/20 rounded-xl p-4 mt-4">
+            <p class="text-lg">${skill.simpleExplain}</p>
+          </div>
+        </div>
+
+        <div class="bg-gradient-to-br from-yellow-50 to-orange-50 border-2 border-yellow-300 rounded-xl p-6">
+          <div class="flex items-start gap-3">
+            <div class="text-2xl">💡</div>
+            <div>
+              <h3 class="font-bold text-yellow-900 mb-2 text-lg">How This Works:</h3>
+              <p class="text-yellow-800">First, you'll TRY something. Then we'll explain what happened. Learning by doing works way better than just reading!</p>
+            </div>
+          </div>
+        </div>
+
+        <button 
+          onclick="completeStep()"
+          class="w-full bg-gradient-to-r from-purple-500 to-pink-500 text-white py-5 rounded-xl font-bold text-xl hover:shadow-xl transition-smooth flex items-center justify-center gap-2"
+        >
+          <span>▶️</span>
+          Start Experience → Get 10 Coins
+        </button>
+      </div>
+    `;
+  } else if (state.currentStep === 'experience') {
+    content = `
+      <div class="space-y-6">
+        <div class="bg-gradient-to-r ${skill.color} p-6 rounded-2xl text-white">
+          <div class="text-4xl mb-3">🧪</div>
+          <h2 class="text-2xl font-bold mb-2">${skill.experienceFirst.title}</h2>
+          <p class="text-lg opacity-90">${skill.experienceFirst.subtitle}</p>
+        </div>
+
+        <div class="glass rounded-xl p-6 space-y-4">
+          ${skill.experienceFirst.instructions.map((inst, i) => `
+            <div class="flex items-start gap-4">
+              <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-purple-500 to-pink-500 text-white flex items-center justify-center font-bold flex-shrink-0 text-lg">
+                ${i + 1}
+              </div>
+              <p class="text-gray-700 text-lg pt-2">${inst}</p>
+            </div>
+          `).join('')}
+        </div>
+
+        <div class="bg-gradient-to-br from-amber-50 to-orange-50 border-2 border-amber-300 rounded-xl p-6">
+          <p class="text-amber-900 font-bold text-xl mb-4">${skill.experienceFirst.prompt}</p>
+          <textarea 
+            class="w-full p-4 rounded-xl border-2 border-amber-300 focus:border-amber-500 outline-none text-lg bg-white"
+            rows="4"
+            placeholder="Be honest - what actually happened?"
+            oninput="updateWorksheetData('experience', this.value)"
+            value="${state.worksheetData.experience || ''}"
+          ></textarea>
+        </div>
+
+        <button 
+          onclick="completeStep()"
+          class="w-full bg-gradient-to-r from-purple-500 to-pink-500 text-white py-5 rounded-xl font-bold text-xl hover:shadow-xl transition-smooth"
+        >
+          Continue → Get 15 Coins
+        </button>
+      </div>
+    `;
+  } else if (state.currentStep === 'revelation') {
+    content = `
+      <div class="space-y-6">
+        <div class="bg-gradient-to-r from-yellow-400 to-orange-500 p-6 rounded-2xl text-white">
+          <div class="text-4xl mb-3">💡</div>
+          <h2 class="text-3xl font-bold mb-2">${skill.revelation.title}</h2>
+        </div>
+
+        <div class="glass rounded-xl p-6 space-y-4">
+          <p class="text-lg text-gray-700 leading-relaxed whitespace-pre-line">
+            ${skill.revelation.insight}
+          </p>
+        </div>
+
+        <div class="bg-gradient-to-br from-blue-50 to-cyan-50 border-2 border-blue-300 rounded-xl p-6">
+          <h3 class="font-bold text-blue-900 mb-3 text-xl">${skill.revelation.analogy.title}</h3>
+          <p class="text-blue-800">${skill.revelation.analogy.text}</p>
+        </div>
+
+        <button 
+          onclick="completeStep()"
+          class="w-full bg-gradient-to-r from-purple-500 to-pink-500 text-white py-5 rounded-xl font-bold text-xl hover:shadow-xl transition-smooth"
+        >
+          I Get It! Continue → Get 20 Coins
+        </button>
+      </div>
+    `;
+  } else if (state.currentStep === 'modeA') {
+    content = `
+      <div class="space-y-6">
+        <div class="bg-gradient-to-r from-red-500 to-orange-500 p-6 rounded-2xl text-white">
+          <div class="text-4xl mb-3">${skill.modeA.emoji}</div>
+          <h2 class="text-2xl font-bold mb-2">${skill.modeA.title}</h2>
+          <p class="text-lg opacity-90">The habitual, stressful way</p>
+        </div>
+
+        <div class="glass rounded-xl p-6 space-y-4">
+          ${skill.modeA.steps.map((step, i) => `
+            <div class="flex items-center gap-3 p-4 bg-red-50 rounded-xl">
+              <div class="w-8 h-8 rounded-full bg-red-100 text-red-600 flex items-center justify-center font-bold flex-shrink-0">
+                ${i + 1}
+              </div>
+              <p class="text-gray-700">${step}</p>
+            </div>
+          `).join('')}
+        </div>
+
+        <div class="bg-gradient-to-br from-red-50 to-orange-50 border-2 border-red-300 rounded-xl p-5">
+          <p class="text-red-900 font-bold text-lg mb-2">How it feels:</p>
+          <p class="text-red-700 text-lg">${skill.modeA.feeling}</p>
+        </div>
+
+        <button 
+          onclick="completeStep()"
+          class="w-full bg-gradient-to-r from-purple-500 to-pink-500 text-white py-5 rounded-xl font-bold text-xl hover:shadow-xl transition-smooth"
+        >
+          Now Show Me The Better Way → Get 10 Coins
+        </button>
+      </div>
+    `;
+  } else if (state.currentStep === 'modeB') {
+    content = `
+      <div class="space-y-6">
+        <div class="bg-gradient-to-r ${skill.color} p-6 rounded-2xl text-white">
+          <div class="text-4xl mb-3">${skill.modeB.emoji}</div>
+          <h2 class="text-2xl font-bold mb-2">${skill.modeB.title}</h2>
+          <p class="text-lg opacity-90">The mindful, effective way</p>
+        </div>
+
+        <div class="glass rounded-xl p-6 space-y-4">
+          ${skill.modeB.steps.map((step, i) => `
+            <div class="flex items-center gap-3 p-4 bg-green-50 rounded-xl">
+              <div class="w-8 h-8 rounded-full bg-green-100 text-green-600 flex items-center justify-center font-bold flex-shrink-0">
+                ${i + 1}
+              </div>
+              <p class="text-gray-700">${step}</p>
+            </div>
+          `).join('')}
+        </div>
+
+        <div class="bg-gradient-to-br from-green-50 to-emerald-50 border-2 border-green-300 rounded-xl p-5">
+          <p class="text-green-900 font-bold text-lg mb-2">How it feels:</p>
+          <p class="text-green-700 text-lg">${skill.modeB.feeling}</p>
+        </div>
+
+        <button 
+          onclick="completeStep()"
+          class="w-full bg-gradient-to-r from-purple-500 to-pink-500 text-white py-5 rounded-xl font-bold text-xl hover:shadow-xl transition-smooth"
+        >
+          Try It Now → Get 25 Coins
+        </button>
+      </div>
+    `;
+  } else if (state.currentStep === 'worksheet') {
+    content = `
+      <div class="space-y-6">
+        <div class="bg-gradient-to-r from-indigo-500 to-purple-500 p-6 rounded-2xl text-white">
+          <div class="text-4xl mb-3">📝</div>
+          <h2 class="text-2xl font-bold mb-2">Process Your Experience</h2>
+          <p class="text-lg opacity-90">Deep reflection = deep learning</p>
+        </div>
+
+        <div class="glass rounded-xl p-6 space-y-6">
+          ${skill.worksheet.map((q, i) => {
+            const valueKey = `q${i}`;
+            const value = state.worksheetData[valueKey] || '';
+            return `
+              <div class="space-y-3">
+                <label class="font-bold text-gray-800 text-lg block">${q.q}</label>
+                
+                ${q.type === 'textarea' ? `
+                  <textarea 
+                    class="w-full p-4 rounded-xl border-2 border-gray-200 focus:border-purple-400 outline-none text-lg bg-white text-gray-800"
+                    rows="3"
+                    placeholder="Your thoughts..."
+                    oninput="updateWorksheetData('${valueKey}', this.value)"
+                  >${value}</textarea>
+                ` : q.type === 'text' ? `
+                  <input 
+                    type="text"
+                    class="w-full p-4 rounded-xl border-2 border-gray-200 focus:border-purple-400 outline-none text-lg bg-white text-gray-800"
+                    placeholder="Your answer..."
+                    value="${value}"
+                    oninput="updateWorksheetData('${valueKey}', this.value)"
+                  />
+                ` : q.type === 'slider' ? `
+                  <div>
+                    <input 
+                      type="range"
+                      min="${q.min}"
+                      max="${q.max}"
+                      class="w-full h-3 bg-gray-200 rounded-lg appearance-none cursor-pointer"
+                      value="${value || 5}"
+                      oninput="updateWorksheetData('${valueKey}', this.value)"
+                    />
+                    <div class="flex justify-between text-sm text-gray-500 mt-2">
+                      <span>${q.min}</span>
+                      <span class="font-bold text-purple-600 text-lg">${value || 5}</span>
+                      <span>${q.max}</span>
+                    </div>
+                  </div>
+                ` : ''}
+              </div>
+            `;
+          }).join('')}
+        </div>
+
+        <button 
+          onclick="completeStep()"
+          class="w-full bg-gradient-to-r from-purple-500 to-pink-500 text-white py-5 rounded-xl font-bold text-xl hover:shadow-xl transition-smooth"
+        >
+          Submit Worksheet → Get 40 Coins
+        </button>
+      </div>
+    `;
+  } else if (state.currentStep === 'mission') {
+    content = `
+      <div class="space-y-6">
+        <div class="bg-gradient-to-r from-green-500 to-emerald-500 p-6 rounded-2xl text-white">
+          <div class="text-4xl mb-3">🌎</div>
+          <h2 class="text-2xl font-bold mb-2">Your Real-Life Mission</h2>
+          <p class="text-lg opacity-90">Take this skill into the world</p>
+        </div>
+
+        <div class="glass rounded-xl p-6">
+          <div class="bg-gradient-to-r from-amber-50 to-orange-50 border-2 border-amber-300 rounded-xl p-5 mb-6">
+            <p class="text-lg text-gray-800 font-bold">${skill.realWorld.mission}</p>
+          </div>
+
+          <div class="space-y-4 mb-6">
+            <h3 class="font-bold text-gray-800 text-lg">Examples:</h3>
+            ${skill.realWorld.examples.map(example => `
+              <div class="flex items-start gap-2 p-3 bg-gray-50 rounded-lg">
+                <div class="text-red-500 font-medium">${example.split('→')[0].trim()}</div>
+                <div class="text-green-600 font-bold">${example.split('→')[1].trim()}</div>
+              </div>
             `).join('')}
           </div>
         </div>
-      `;
-    }
 
-    function startPractice(skillKey, practiceId, coins) {
-      const modal = document.getElementById('activityModal');
-      const content = document.getElementById('modalContent');
-
-      const exercises = {
-        // ────────────────────────────────────────────────
-        // OBSERVE (3 exercises)
-        // ────────────────────────────────────────────────
-        'body-scan': () => `
-          <h2>Body Sensation Map</h2>
-          <p>Let’s gently explore your body right now — like a curious friend checking in. No need to fix anything, just notice.</p>
-          <div class="step">
-            <div class="step-title">Step 1 — Settle</div>
-            <p>Find a comfortable position. Take 3 slow breaths. Let your attention rest inside your body.</p>
-          </div>
-          <div class="step">
-            <div class="step-title">Step 2 — Scan & Tap</div>
-            <div class="emotion-selector">
-              <div class="emotion-btn" onclick="this.classList.toggle('selected')">Head</div>
-              <div class="emotion-btn" onclick="this.classList.toggle('selected')">Chest</div>
-              <div class="emotion-btn" onclick="this.classList.toggle('selected')">Stomach</div>
-              <div class="emotion-btn" onclick="this.classList.toggle('selected')">Arms</div>
-              <div class="emotion-btn" onclick="this.classList.toggle('selected')">Legs</div>
-              <div class="emotion-btn" onclick="this.classList.toggle('selected')">Shoulders</div>
-              <div class="emotion-btn" onclick="this.classList.toggle('selected')">Throat</div>
-              <div class="emotion-btn" onclick="this.classList.toggle('selected')">Hands</div>
+        <button 
+          onclick="completeStep()"
+          class="w-full bg-gradient-to-r from-green-500 to-emerald-500 text-white py-5 rounded-xl font-bold text-xl hover:shadow-xl transition-smooth flex items-center justify-center gap-2"
+        >
+          <span>🏆</span>
+          Complete Mission → Get 100 Coins!
+        </button>
+      </div>
+    `;
+  } else if (state.currentStep === 'complete') {
+    content = `
+      <div class="space-y-6">
+        <div class="bg-gradient-to-r from-yellow-400 via-orange-500 to-pink-500 p-8 rounded-2xl text-white text-center">
+          <div class="text-6xl mb-4">🏆</div>
+          <h2 class="text-3xl font-bold mb-2">Skill Mastered!</h2>
+          <p class="text-xl opacity-90">You earned 100 coins total</p>
+          <div class="mt-4">
+            <div class="inline-block bg-white/20 px-4 py-2 rounded-full">
+              <span class="text-2xl">${skill.badge.emoji}</span>
+              <span class="ml-2 font-bold">${skill.badge.name} Badge</span>
             </div>
           </div>
-          <div class="step">
-            <div class="step-title">Step 3 — Describe</div>
-            <textarea id="bodyScanInput" placeholder="What did you notice? Warmth? Tightness? Tingling? Stillness?"></textarea>
-          </div>
-          <div class="tip">Tip: No need to change anything — just meeting your body with kindness.</div>
-          <button class="btn-primary" onclick="if(document.getElementById('bodyScanInput').value.trim().length > 10) { addCoins(${coins}); closeModal(); } else alert('Share a little about what you noticed!')">Finish & Claim ${coins} Gems</button>
-        `,
+        </div>
 
-        'thought-watch': () => `
-          <h2>Thought Observation</h2>
-          <p>Thoughts are like clouds drifting across the sky — let's watch them for 3 minutes without grabbing any. Tap every time one appears.</p>
-          <div class="step">
-            <div class="step-title">Step 1 — Get Ready</div>
-            <p>Sit comfortably. Soften your gaze or close your eyes. Let your mind be open sky.</p>
+        <div class="glass rounded-xl p-6 space-y-4">
+          <h3 class="font-bold text-gray-800 text-lg mb-3">🎉 What You Learned:</h3>
+          <div class="space-y-3 text-gray-700">
+            <p>✅ Experienced both habitual and skillful ways</p>
+            <p>✅ Understood the science behind the skill</p>
+            <p>✅ Completed deep reflection worksheet</p>
+            <p>✅ Got a real-life mission to practice</p>
+            <p>✅ Earned the ${skill.badge.emoji} ${skill.badge.name} badge!</p>
           </div>
-          <div class="step">
-            <div class="step-title">Step 2 — Watch & Tap</div>
-            <div style="text-align:center; margin:24px 0;">
-              <button class="btn-primary" id="thoughtBtn">I noticed a thought</button>
-              <div style="margin-top:16px; font-size:1.3rem;">Thoughts spotted: <span id="thoughtCount">0</span></div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <button
+            onclick="updateState({ screen: 'home', activeSkill: null, currentStep: 'intro' })"
+            class="py-4 px-6 rounded-xl border-2 border-purple-500 text-purple-600 font-bold hover:bg-purple-50 transition-smooth"
+          >
+            ← Home
+          </button>
+          <button
+            onclick="updateState({ screen: 'shop' })"
+            class="py-4 px-6 rounded-xl bg-gradient-to-r from-purple-500 to-pink-500 text-white font-bold hover:shadow-lg transition-smooth"
+          >
+            Shop →
+          </button>
+        </div>
+      </div>
+    `;
+  }
+  
+  return `
+    <div class="min-h-screen ${themeClass} p-4 pb-24">
+      <div class="max-w-md mx-auto">
+        <!-- Header -->
+        <div class="glass rounded-t-3xl p-6 sticky top-0 z-10 mb-2">
+          <div class="flex items-center justify-between mb-4">
+            <button onclick="updateState({ screen: 'home', activeSkill: null })" class="p-2">
+              <span class="text-2xl text-white">←</span>
+            </button>
+            <h1 class="text-xl font-bold text-white">${skill.name}</h1>
+            <div class="flex items-center gap-2 bg-white/20 px-4 py-2 rounded-full">
+              <span class="text-xl">🪙</span>
+              <span class="font-bold text-white">${state.coins}</span>
             </div>
           </div>
-          <div class="timer-display" id="thoughtTimer">3:00</div>
-          <div class="tip">Tip: Every time you notice you've wandered, that's a moment of mindfulness — celebrate it!</div>
-          <script>
-            let thoughtSecs = 180, thoughtCount = 0;
-            document.getElementById('thoughtBtn').onclick = () => {
-              thoughtCount++;
-              document.getElementById('thoughtCount').textContent = thoughtCount;
-            };
-            const thoughtTimer = setInterval(() => {
-              thoughtSecs--;
-              let m = Math.floor(thoughtSecs/60), s = thoughtSecs%60;
-              document.getElementById('thoughtTimer').textContent = m + ':' + (s<10?'0':'') + s;
-              if (thoughtSecs <= 0) {
-                clearInterval(thoughtTimer);
-                document.getElementById('thoughtBtn').disabled = true;
-              }
-            }, 1000);
-          <\/script>
-          <button class="btn-primary" onclick="addCoins(${coins}); closeModal();">Done — Claim ${coins} Gems</button>
-        `,
+          
+          <!-- Progress Bar -->
+          <div class="flex gap-1 mb-2">
+            ${steps.map((step, i) => `
+              <div 
+                class="flex-1 h-2 rounded-full transition-all duration-500 ${
+                  i <= currentIndex 
+                    ? 'bg-gradient-to-r from-purple-500 to-pink-500' 
+                    : 'bg-white/20'
+                }"
+              ></div>
+            `).join('')}
+          </div>
+          <div class="flex justify-between text-xs text-white/60">
+            <span>Step ${currentIndex + 1} of ${steps.length}</span>
+            <span>${Math.round((currentIndex + 1) / steps.length * 100)}%</span>
+          </div>
+        </div>
 
-        'sense-notice': () => `
-          <h2>5 Senses Grounding</h2>
-          <p>Let's anchor right here, right now using your five senses — a quick way to return to the present moment.</p>
-          <div class="step">
-            <div class="step-title">1. Sight 👁️ — 5 things you can see</div>
-            <textarea placeholder="A blue wall, my hand, a window..."></textarea>
-          </div>
-          <div class="step">
-            <div class="step-title">2. Touch 🖐️ — 4 things you can feel</div>
-            <textarea placeholder="Clothes on skin, chair under me..."></textarea>
-          </div>
-          <div class="step">
-            <div class="step-title">3. Sound 👂 — 3 things you can hear</div>
-            <textarea placeholder="My breath, distant cars..."></textarea>
-          </div>
-          <div class="step">
-            <div class="step-title">4. Smell 👃 — 2 things you can smell</div>
-            <textarea placeholder="Coffee, fresh air..."></textarea>
-          </div>
-          <div class="step">
-            <div class="step-title">5. Taste 👅 — 1 thing you can taste</div>
-            <textarea placeholder="Mint from gum, nothing right now..."></textarea>
-          </div>
-          <div class="tip">Tip: Use this anytime anxiety or overwhelm shows up — it brings you back fast.</div>
-          <button class="btn-primary" onclick="addCoins(${coins}); closeModal();">Complete & Claim ${coins} Gems</button>
-        `,
+        <!-- Content -->
+        <div class="glass rounded-b-3xl p-6 mb-6">
+          ${content}
+        </div>
+      </div>
 
-        // ────────────────────────────────────────────────
-        // DESCRIBE (3 exercises)
-        // ────────────────────────────────────────────────
-        'fact-check': () => `
-          <h2>Fact vs Fiction Log</h2>
-          <p>Let's gently turn a judgmental story into simple facts — this is where clarity begins.</p>
-          <div class="step">
-            <div class="step-title">Step 1 — Catch the Judgment</div>
-            <textarea id="judgment" placeholder="Example: 'I'm such a failure for missing that deadline...'"></textarea>
+      ${state.showCoinAnimation ? `
+        <div class="fixed inset-0 pointer-events-none flex items-center justify-center z-50">
+          <div class="animate-coin-pop text-center">
+            <div class="text-8xl">🪙</div>
+            <div class="text-4xl font-bold text-yellow-300 text-center mt-4">
+              +${state.coinAmount}
+            </div>
+            <div class="text-white text-lg mt-2 font-medium">Coins Earned!</div>
           </div>
-          <div class="step">
-            <div class="step-title">Step 2 — Facts Only</div>
-            <textarea id="facts" placeholder="Example: 'I missed the deadline by 2 days...'"></textarea>
-          </div>
-          <div class="step">
-            <div class="step-title">Step 3 — Notice the Shift</div>
-            <textarea id="reflection" placeholder="How does your body/mind feel after dropping the judgment?"></textarea>
-          </div>
-          <div class="tip">Tip: Facts don't hurt the way stories do — you're learning to protect your peace.</div>
-          <button class="btn-primary" onclick="if(document.getElementById('judgment').value && document.getElementById('facts').value) { addCoins(${coins}); closeModal(); } else alert('Fill in the steps to complete!')">Finish & Claim ${coins} Gems</button>
-        `,
+        </div>
+      ` : ''}
+    </div>
+  `;
+}
 
-        'narrator': () => `
-          <h2>Be The Narrator</h2>
-          <p>For 2 minutes, narrate everything you do out loud as if you're a sports commentator — facts only, no judgments!</p>
-          <div class="step">
-            <div class="step-title">Step 1 — Prepare</div>
-            <p>Pick a simple activity (walking, drinking water, stretching). Speak aloud what you're doing.</p>
+// Render shop screen
+function renderShopScreen() {
+  const themeClass = `theme-${state.user.theme}`;
+  
+  return `
+    <div class="min-h-screen ${themeClass} p-4 pb-24">
+      <div class="max-w-md mx-auto">
+        <!-- Header -->
+        <div class="glass-dark rounded-t-3xl p-6 sticky top-0 z-10 border-b border-white/20">
+          <div class="flex items-center justify-between mb-4">
+            <button onclick="updateState({ screen: 'home' })" class="p-2">
+              <span class="text-2xl text-white">←</span>
+            </button>
+            <h1 class="text-2xl font-bold text-white">Shop</h1>
+            <div class="flex items-center gap-2 bg-white/20 px-4 py-2 rounded-full">
+              <span class="text-xl">🪙</span>
+              <span class="font-bold text-white">${state.coins}</span>
+            </div>
           </div>
-          <div class="step">
-            <div class="step-title">Step 2 — Narrate Factually</div>
-            <p>Example: "My hand is reaching for the glass. Water is touching my lips." Avoid "This is boring."</p>
-          </div>
-          <div class="timer-display" id="narratorTimer">2:00</div>
-          <button class="btn-primary" onclick="startNarratorTimer(${coins})">Start Narration</button>
-          <div class="tip">Tip: This helps you stay present and separate from inner criticism.</div>
-          <script>
-            let narratorSecs = 120;
-            const narratorTimer = setInterval(() => {
-              narratorSecs--;
-              let m = Math.floor(narratorSecs/60), s = narratorSecs%60;
-              document.getElementById('narratorTimer').textContent = m + ':' + (s<10?'0':'') + s;
-              if (narratorSecs <= 0) {
-                clearInterval(narratorTimer);
-                document.getElementById('narratorTimer').innerHTML = '<button class="btn-primary" onclick="addCoins(' + coins + '); closeModal();">Done — Claim ' + coins + ' Gems</button>';
-              }
-            }, 1000);
-          <\/script>
-        `,
+        </div>
 
-        'emotion-describe': () => `
-          <h2>Emotion Description Practice</h2>
-          <p>Let's name and describe an emotion using only observable facts — body, thoughts, urges. This brings understanding without overwhelm.</p>
-          <div class="step">
-            <div class="step-title">Step 1 — Name the Emotion</div>
-            <input type="text" id="emotionName" placeholder="Anxiety, Anger, Sadness...">
+        <div class="glass-dark rounded-b-3xl p-6 space-y-8">
+          <!-- Themes -->
+          <div>
+            <h2 class="text-xl font-bold text-white mb-4">🎨 Themes</h2>
+            <div class="grid grid-cols-2 gap-3">
+              ${shopItems.filter(item => item.type === 'theme').map(item => {
+                const owned = isOwned(item);
+                const selected = state.user.theme === item.value;
+                return `
+                  <button
+                    onclick="buyItem(${JSON.stringify(item)})"
+                    class="p-4 rounded-xl border-2 transition-smooth ${
+                      selected 
+                        ? 'border-yellow-400 bg-yellow-400/20' 
+                        : owned 
+                          ? 'border-green-400 bg-green-400/10' 
+                          : state.coins >= item.cost
+                            ? 'border-white/20 hover:border-purple-400 hover:bg-white/10'
+                            : 'border-white/20 opacity-50'
+                    }"
+                  >
+                    <div class="h-16 rounded-lg theme-${item.value} mb-3"></div>
+                    <p class="font-bold text-sm text-white mb-1">${item.name}</p>
+                    ${owned ? `
+                      <p class="text-green-400 text-sm font-bold">✓ Owned</p>
+                    ` : `
+                      <div class="flex items-center justify-center gap-1">
+                        <span class="text-yellow-400">${item.cost}</span>
+                        <span class="text-yellow-400">🪙</span>
+                      </div>
+                    `}
+                  </button>
+                `;
+              }).join('')}
+            </div>
           </div>
-          <div class="step">
-            <div class="step-title">Step 2 — Body Sensations</div>
-            <textarea placeholder="Heart racing, tight chest, cold hands..."></textarea>
-          </div>
-          <div class="step">
-            <div class="step-title">Step 3 — Thoughts & Urges</div>
-            <textarea placeholder="Thoughts: 'What if I fail?' Urges: 'I want to hide...'"></textarea>
-          </div>
-          <div class="tip">Tip: Naming emotions reduces their intensity — you're becoming the wise observer.</div>
-          <button class="btn-primary" onclick="if(document.getElementById('emotionName').value) { addCoins(${coins}); closeModal(); } else alert('Name the emotion to complete!')">Finish & Claim ${coins} Gems</button>
-        `,
 
-        // ────────────────────────────────────────────────
-        // PARTICIPATE (3 exercises)
-        // ────────────────────────────────────────────────
-        'flow-activity': () => `
-          <h2>Flow State Practice</h2>
-          <p>Choose something enjoyable and lose yourself in it for 10 minutes — no phone, no multitasking, just pure flow.</p>
-          <div class="step">
-            <div class="step-title">Step 1 — Choose Your Activity</div>
-            <select id="flowActivity">
-              <option>Drawing or coloring</option>
-              <option>Playing music</option>
-              <option>Dancing</option>
-              <option>Cooking</option>
-              <option>Writing</option>
-              <option>Other creative flow</option>
-            </select>
+          <!-- Avatars -->
+          <div>
+            <h2 class="text-xl font-bold text-white mb-4">👤 Avatars</h2>
+            <div class="grid grid-cols-3 gap-3">
+              ${shopItems.filter(item => item.type === 'avatar').map(item => {
+                const owned = isOwned(item);
+                const selected = state.user.avatar === item.value;
+                return `
+                  <button
+                    onclick="buyItem(${JSON.stringify(item)})"
+                    class="p-4 rounded-xl border-2 transition-smooth ${
+                      selected 
+                        ? 'border-yellow-400 bg-yellow-400/20' 
+                        : owned 
+                          ? 'border-green-400 bg-green-400/10' 
+                          : state.coins >= item.cost
+                            ? 'border-white/20 hover:border-purple-400 hover:bg-white/10'
+                            : 'border-white/20 opacity-50'
+                    }"
+                  >
+                    <div class="text-4xl mb-2">${item.value}</div>
+                    <p class="font-bold text-xs text-white mb-1">${item.name.split(' ')[1]}</p>
+                    ${owned ? `
+                      <p class="text-green-400 text-xs font-bold">✓</p>
+                    ` : `
+                      <div class="flex items-center justify-center gap-1">
+                        <span class="text-yellow-400 text-xs">${item.cost}</span>
+                      </div>
+                    `}
+                  </button>
+                `;
+              }).join('')}
+            </div>
           </div>
-          <div class="timer-display" id="flowTimer">10:00</div>
-          <button class="btn-primary" onclick="startFlowTimer(${coins})">Dive In</button>
-          <div class="tip">Tip: When you're fully absorbed, time vanishes — that's the gift of presence.</div>
-        `,
+        </div>
+      </div>
+    </div>
+  `;
+}
 
-        'mindful-movement': () => `
-          <h2>Mindful Movement</h2>
-          <p>Move your body with full awareness for 5 minutes — stretching, walking, gentle dance. Feel every sensation.</p>
-          <div class="step">
-            <div class="step-title">Step 1 — Begin Slowly</div>
-            <p>Start with small movements. Notice how muscles respond, how breath changes.</p>
+// Render profile screen
+function renderProfileScreen() {
+  const themeClass = `theme-${state.user.theme}`;
+  const completedCount = state.completedSkills.length;
+  
+  return `
+    <div class="min-h-screen ${themeClass} p-4 pb-24">
+      <div class="max-w-md mx-auto">
+        <!-- Header -->
+        <div class="glass-dark rounded-t-3xl p-6 sticky top-0 z-10 border-b border-white/20">
+          <div class="flex items-center justify-between">
+            <button onclick="updateState({ screen: 'home' })" class="p-2">
+              <span class="text-2xl text-white">←</span>
+            </button>
+            <h1 class="text-2xl font-bold text-white">Profile</h1>
+            <div class="w-10"></div>
           </div>
-          <div class="timer-display" id="movementTimer">5:00</div>
-          <button class="btn-primary" onclick="startMovementTimer(${coins})">Start Moving</button>
-          <div class="tip">Tip: No goal, no performance — just being with the movement as it is.</div>
-        `,
+        </div>
 
-        'present-moment': () => `
-          <h2>Present Moment Immersion</h2>
-          <p>Spend 3 minutes fully here, now — whatever is happening in your body, breath, surroundings.</p>
-          <div class="breathing-circle">Here & Now</div>
-          <div class="timer-display" id="presentTimer">3:00</div>
-          <button class="btn-primary" onclick="startPresentTimer(${coins})">Begin</button>
-          <div class="step" id="presentReflection" style="display:none;">
-            <textarea placeholder="What did you notice? How did it feel to just be?"></textarea>
-            <button class="btn-primary" onclick="addCoins(${coins}); closeModal();">Finish & Claim ${coins} Gems</button>
+        <div class="glass-dark rounded-b-3xl p-6 space-y-6">
+          <!-- Profile -->
+          <div class="text-center">
+            <div class="w-32 h-32 rounded-full bg-white/20 mx-auto mb-4 flex items-center justify-center text-6xl">
+              ${state.user.avatar}
+            </div>
+            <h2 class="text-2xl font-bold text-white mb-2">${state.user.name}</h2>
+            <div class="inline-flex items-center gap-2 bg-white/20 px-4 py-1 rounded-full">
+              <span class="text-yellow-400">★</span>
+              <span class="text-white">Level ${state.user.level}</span>
+            </div>
           </div>
-          <div class="tip">Tip: The present is the only place life actually happens — welcome home.</div>
-        `,
 
-        // ────────────────────────────────────────────────
-        // NON-JUDGMENT (3 exercises)
-        // ────────────────────────────────────────────────
-        'judgment-reframe': () => `
-          <h2>Judgment Awareness</h2>
-          <p>Catch a judgment today and gently reframe it into neutral facts — watch how the heaviness lifts.</p>
-          <div class="step">
-            <div class="step-title">Step 1 — Name the Judgment</div>
-            <textarea id="judgmentText" placeholder="Example: 'I'm so lazy for sleeping in...'"></textarea>
+          <!-- Stats -->
+          <div class="grid grid-cols-2 gap-3">
+            <div class="bg-white/20 rounded-xl p-4 text-center">
+              <div class="text-2xl text-white font-bold mb-1">${completedCount}/7</div>
+              <div class="text-white/60 text-xs">Skills</div>
+            </div>
+            <div class="bg-white/20 rounded-xl p-4 text-center">
+              <div class="text-2xl text-white font-bold mb-1">${state.coins}</div>
+              <div class="text-white/60 text-xs">Coins</div>
+            </div>
+            <div class="bg-white/20 rounded-xl p-4 text-center">
+              <div class="text-2xl text-white font-bold mb-1">${state.user.xp}</div>
+              <div class="text-white/60 text-xs">XP</div>
+            </div>
+            <div class="bg-white/20 rounded-xl p-4 text-center">
+              <div class="text-2xl text-white font-bold mb-1">${state.user.streak}</div>
+              <div class="text-white/60 text-xs">Streak</div>
+            </div>
           </div>
-          <div class="step">
-            <div class="step-title">Step 2 — Rewrite Neutrally</div>
-            <textarea id="noJudgment" placeholder="Example: 'I slept until 9am instead of 7am...'"></textarea>
-          </div>
-          <div class="step">
-            <div class="step-title">Step 3 — Notice the Difference</div>
-            <textarea id="reflection" placeholder="How does your body feel now? Lighter?"></textarea>
-          </div>
-          <div class="tip">Tip: Dropping judgment frees up so much energy for what really matters.</div>
-          <button class="btn-primary" onclick="if(document.getElementById('judgmentText').value && document.getElementById('noJudgment').value) { addCoins(${coins}); closeModal(); } else alert('Complete both reframes!')">Finish & Claim ${coins} Gems</button>
-        `,
 
-        'acceptance-practice': () => `
-          <h2>Acceptance Exercise</h2>
-          <p>Instead of fighting something difficult, try welcoming it — acceptance creates space for peace.</p>
-          <div class="step">
-            <div class="step-title">Step 1 — Name What's Hard</div>
-            <textarea id="resisting" placeholder="Example: My anxiety about tomorrow's meeting..."></textarea>
+          <!-- Badges -->
+          <div>
+            <h3 class="text-white font-bold text-lg mb-4">🏆 Badges</h3>
+            <div class="grid grid-cols-3 gap-3">
+              ${state.inventory.badges && state.inventory.badges.length > 0 
+                ? state.inventory.badges.map(badge => `
+                  <div class="bg-white/20 rounded-xl p-3 text-center">
+                    <div class="text-3xl mb-2">${badge.emoji}</div>
+                    <p class="text-white text-sm font-medium">${badge.name}</p>
+                  </div>
+                `).join('') 
+                : `
+                  <div class="col-span-3 text-center py-8">
+                    <p class="text-white/60">Complete skills to earn badges!</p>
+                  </div>
+                `}
+            </div>
           </div>
-          <div class="step">
-            <div class="step-title">Step 2 — Practice Acceptance</div>
-            <textarea id="acceptance" placeholder="Complete: 'I accept that... it's okay to feel this way...'"></textarea>
-          </div>
-          <div class="step">
-            <div class="step-title">Step 3 — Notice What Changes</div>
-            <textarea id="changeNoticed" placeholder="Does the intensity shift? Does space open up?"></textarea>
-          </div>
-          <div class="tip">Tip: Acceptance isn't agreement — it's allowing reality to be as it is, so you can respond wisely.</div>
-          <button class="btn-primary" onclick="if(document.getElementById('resisting').value && document.getElementById('acceptance').value) { addCoins(${coins}); closeModal(); } else alert('Complete the steps!')">Finish & Claim ${coins} Gems</button>
-        `,
+        </div>
+      </div>
+    </div>
+  `;
+}
 
-        'neutral-observation': () => `
-          <h2>Neutral Observation</h2>
-          <p>Pick an object and describe it without any good/bad/pretty/ugly labels — just the facts.</p>
-          <div class="step">
-            <div class="step-title">Step 1 — Choose an Object</div>
-            <input type="text" id="object" placeholder="A plant, a mug, a chair...">
-          </div>
-          <div class="step">
-            <div class="step-title">Step 2 — Neutral Description</div>
-            <textarea id="description" placeholder="Color, shape, texture, size... no opinions"></textarea>
-          </div>
-          <div class="step">
-            <div class="step-title">Step 3 — Notice Judgments That Arise</div>
-            <textarea id="judgments" placeholder="What labels tried to sneak in?"></textarea>
-          </div>
-          <div class="tip">Tip: Seeing neutrally helps quiet the inner critic and opens clear seeing.</div>
-          <button class="btn-primary" onclick="if(document.getElementById('object').value && document.getElementById('description').value) { addCoins(${coins}); closeModal(); } else alert('Complete the observation!')">Finish & Claim ${coins} Gems</button>
-        `,
+// Render bottom navigation
+function renderBottomNav() {
+  return `
+    <div class="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-300">
+      <div class="max-w-md mx-auto flex items-center justify-around py-3">
+        <button onclick="updateState({ screen: 'home' })" class="flex flex-col items-center gap-1 px-6 py-2">
+          <div class="text-2xl ${state.screen === 'home' ? 'text-purple-600' : 'text-gray-400'}">🧠</div>
+          <span class="text-xs ${state.screen === 'home' ? 'font-bold text-purple-600' : 'text-gray-600'}">Skills</span>
+        </button>
+        <button onclick="updateState({ screen: 'shop' })" class="flex flex-col items-center gap-1 px-6 py-2">
+          <div class="text-2xl ${state.screen === 'shop' ? 'text-purple-600' : 'text-gray-400'}">🛍️</div>
+          <span class="text-xs ${state.screen === 'shop' ? 'font-bold text-purple-600' : 'text-gray-600'}">Shop</span>
+        </button>
+        <button onclick="updateState({ screen: 'profile' })" class="flex flex-col items-center gap-1 px-6 py-2">
+          <div class="text-2xl ${state.screen === 'profile' ? 'text-purple-600' : 'text-gray-400'}">👤</div>
+          <span class="text-xs ${state.screen === 'profile' ? 'font-bold text-purple-600' : 'text-gray-600'}">Profile</span>
+        </button>
+      </div>
+    </div>
+  `;
+}
 
-        // ────────────────────────────────────────────────
-        // ONE-MINDFULLY (3 exercises)
-        // ────────────────────────────────────────────────
-        'single-task': () => `
-          <h2>Single-Task Challenge</h2>
-          <p>Choose one simple task and do only that for 3 minutes — no phone, no multitasking, full attention.</p>
-          <div class="step">
-            <div class="step-title">Step 1 — Pick Your Task</div>
-            <select id="task">
-              <option>Brushing teeth</option>
-              <option>Washing dishes</option>
-              <option>Folding laundry</option>
-              <option>Drinking water slowly</option>
-              <option>Stretching</option>
-            </select>
-          </div>
-          <div class="timer-display" id="singleTaskTimer">3:00</div>
-          <button class="btn-primary" onclick="startSingleTaskTimer(${coins})">Begin Single Focus</button>
-          <div id="reflectionSection" style="display:none;">
-            <textarea placeholder="How many times did your mind wander? What did you notice?"></textarea>
-            <button class="btn-primary" onclick="addCoins(${coins}); closeModal();">Finish & Claim ${coins} Gems</button>
-          </div>
-          <div class="tip">Tip: Single-tasking trains the mind to stay present — small moments become powerful.</div>
-        `,
+// Render reward animation
+function renderRewardPopup() {
+  if (!state.showReward) return '';
+  return `
+    <div class="fixed inset-0 pointer-events-none flex items-center justify-center z-50">
+      <div class="animate-coin-pop text-center">
+        <div class="text-8xl">🪙</div>
+        <div class="text-4xl font-bold text-yellow-300 text-center mt-4">
+          +${state.coinAmount}
+        </div>
+        <div class="text-white text-lg mt-2 font-medium">Coins Earned!</div>
+      </div>
+    </div>
+  `;
+}
 
-        'mindful-eating': () => `
-          <h2>Mindful Eating</h2>
-          <p>Eat one small bite with complete attention — no distractions, just you and the food.</p>
-          <div class="step">
-            <div class="step-title">Step 1 — Choose & Observe</div>
-            <input type="text" id="foodChoice" placeholder="What food? (e.g., a raisin, a piece of chocolate)">
-          </div>
-          <div class="step">
-            <div class="step-title">Step 2 — Engage All Senses</div>
-            <textarea id="eatingExperience" placeholder="Look, smell, touch, taste slowly... what do you notice?"></textarea>
-          </div>
-          <div class="tip">Tip: Eating mindfully turns ordinary moments into deep pleasure and presence.</div>
-          <button class="btn-primary" onclick="if(document.getElementById('foodChoice').value && document.getElementById('eatingExperience').value) { addCoins(${coins}); closeModal(); } else alert('Describe your experience!')">Finish & Claim ${coins} Gems</button>
-        `,
+// Update state function
+function updateState(newState) {
+  state = { ...state, ...newState };
+  if (newState.user) {
+    state.user = { ...state.user, ...newState.user };
+  }
+  if (newState.inventory) {
+    state.inventory = { ...state.inventory, ...newState.inventory };
+  }
+  saveState();
+  render();
+}
 
-        'focused-breathing': () => `
-          <h2>Focused Breathing</h2>
-          <p>Just 2 minutes to anchor in your breath. When your mind wanders, gently return — that's the whole practice.</p>
-          <div class="breathing-circle">Breathe</div>
-          <div class="timer-display" id="breathTimer">2:00</div>
-          <button class="btn-primary" onclick="startBreathTimer(${coins})">Begin Breathing</button>
-          <div class="tip">Tip: Each gentle return is a victory — you're strengthening the muscle of presence.</div>
-        `,
+// Start skill
+function startSkill(skill) {
+  updateState({ 
+    activeSkill: skill,
+    currentStep: 'intro',
+    worksheetData: {},
+    screen: 'skill'
+  });
+}
 
-        // ────────────────────────────────────────────────
-        // EFFECTIVENESS (3 exercises)
-        // ────────────────────────────────────────────────
-        'goal-mapping': () => `
-          <h2>Goal Effectiveness Map</h2>
-          <p>Check if your action is actually moving you toward what you want — let's get strategic.</p>
-          <div class="step">
-            <div class="step-title">Step 1 — Name Your Goal</div>
-            <input type="text" id="goal" placeholder="Example: Feel calm tonight">
-          </div>
-          <div class="step">
-            <div class="step-title">Step 2 — Current Action</div>
-            <textarea id="action" placeholder="Example: Scrolling social media for hours..."></textarea>
-          </div>
-          <div class="step">
-            <div class="step-title">Step 3 — Does it help?</div>
-            <select id="effectiveness">
-              <option>Yes — moves me closer</option>
-              <option>No — moves me away</option>
-              <option>Unclear</option>
-            </select>
-          </div>
-          <div class="step">
-            <div class="step-title">Step 4 — More Effective Option?</div>
-            <textarea id="alternative" placeholder="A better action would be..."></textarea>
-          </div>
-          <div class="tip">Tip: Effectiveness isn't about being right — it's about creating the life you want.</div>
-          <button class="btn-primary" onclick="if(document.getElementById('goal').value && document.getElementById('effectiveness').value) { addCoins(${coins}); closeModal(); } else alert('Complete the map!')">Finish & Claim ${coins} Gems</button>
-        `,
-
-        'pause-practice': () => `
-          <h2>The Strategic Pause</h2>
-          <p>When emotion is strong, pause before acting — create space for what really works.</p>
-          <div class="step">
-            <div class="step-title">Step 1 — Name the Trigger</div>
-            <textarea id="situation" placeholder="Example: Coworker took credit for my idea..."></textarea>
-          </div>
-          <div class="step">
-            <div class="step-title">Step 2 — Notice the Urge</div>
-            <textarea id="urge" placeholder="Example: Send an angry email..."></textarea>
-          </div>
-          <div class="step">
-            <div class="step-title">Step 3 — Take a 2-Minute Pause</div>
-            <div class="timer-display" id="pauseTimer">2:00</div>
-            <button class="btn-primary" onclick="startPauseTimer(${coins})">Pause Now</button>
-          </div>
-          <div id="afterPause" style="display:none;">
-            <textarea placeholder="After pausing, what would be more effective?"></textarea>
-            <button class="btn-primary" onclick="addCoins(${coins}); closeModal();">Finish & Claim ${coins} Gems</button>
-          </div>
-          <div class="tip">Tip: The pause is power — it lets wisdom choose instead of impulse.</div>
-        `,
-
-        'wise-action': () => `
-          <h2>Wise Action Planning</h2>
-          <p>Blend what feels right with what actually works — plan your next move from both heart and head.</p>
-          <div class="step">
-            <div class="step-title">Step 1 — The Challenge</div>
-            <textarea id="challenge" placeholder="Example: Asking for a raise..."></textarea>
-          </div>
-          <div class="step">
-            <div class="step-title">Step 2 — What Feels Fair/Right</div>
-            <textarea id="right" placeholder="I feel I deserve..."></textarea>
-          </div>
-          <div class="step">
-            <div class="step-title">Step 3 — What Actually Works</div>
-            <textarea id="works" placeholder="The most effective way is..."></textarea>
-          </div>
-          <div class="step">
-            <div class="step-title">Step 4 — Your Wise Plan</div>
-            <textarea id="wisePlan" placeholder="Combining both, I will..."></textarea>
-          </div>
-          <div class="tip">Tip: Wise action honors your values and gets results — that's real power.</div>
-          <button class="btn-primary" onclick="if(document.getElementById('challenge').value && document.getElementById('wisePlan').value) { addCoins(${coins}); closeModal(); } else alert('Complete your wise plan!')">Finish & Claim ${coins} Gems</button>
-        `,
-
-        // ────────────────────────────────────────────────
-        // WISE MIND (3 exercises)
-        // ────────────────────────────────────────────────
-        'three-voices': () => `
-          <h2>Three Voices Exercise</h2>
-          <p>Listen to your Emotion Mind, Reasonable Mind, and Wise Mind — find the balanced path.</p>
-          <div class="step">
-            <div class="step-title">Step 1 — The Situation</div>
-            <textarea id="decision" placeholder="Example: Should I quit my job?"></textarea>
-          </div>
-          <div class="step">
-            <div class="step-title">❤️ Emotion Mind (pure feeling)</div>
-            <textarea id="emotionMind" placeholder="I hate it here! Quit now!"></textarea>
-          </div>
-          <div class="step">
-            <div class="step-title">🧠 Reasonable Mind (pure logic)</div>
-            <textarea id="reasonableMind" placeholder="You need the income. Stay until you find something else."></textarea>
-          </div>
-          <div class="step">
-            <div class="step-title">🦉 Wise Mind (balanced synthesis)</div>
-            <textarea id="wiseMind" placeholder="You're burned out — take vacation while exploring options."></textarea>
-          </div>
-          <div class="tip">Tip: Wise Mind feels settled in the body — trust that calm knowing.</div>
-          <button class="btn-primary" onclick="if(document.getElementById('decision').value && document.getElementById('wiseMind').value) { addCoins(${coins}); closeModal(); } else alert('Complete all three voices!')">Finish & Claim ${coins} Gems</button>
-        `,
-
-        'wise-breathing': () => `
-          <h2>Wise Mind Breathing</h2>
-          <p>Breathe into your center — inhale "Wise", exhale "Mind" — for 10 breaths. Let wisdom arise.</p>
-          <div class="breathing-circle">Wise... Mind...</div>
-          <div class="step">
-            <div class="step-title">Step 1 — Begin</div>
-            <p>10 slow breaths: In "Wise" • Out "Mind". Feel the balance point inside.</p>
-          </div>
-          <div class="step">
-            <div class="step-title">Step 2 — Capture the Wisdom</div>
-            <textarea id="wiseInsight" placeholder="What clarity or peace came up?"></textarea>
-          </div>
-          <div class="tip">Tip: Wise Mind lives in the pause between breath — keep listening there.</div>
-          <button class="btn-primary" onclick="if(document.getElementById('wiseInsight').value) { addCoins(${coins}); closeModal(); } else alert('Share your insight!')">Finish & Claim ${coins} Gems</button>
-        `,
-
-        'decision-balance': () => `
-          <h2>Balanced Decision Making</h2>
-          <p>Weigh emotional needs and practical realities — find the Wise Mind choice.</p>
-          <div class="step">
-            <div class="step-title">Step 1 — The Decision</div>
-            <input type="text" id="decisionTopic" placeholder="Example: Go to the party tonight?">
-          </div>
-          <div class="step">
-            <div class="step-title">Step 2 — Emotional Factors</div>
-            <textarea id="emotionalFactors" placeholder="I'm exhausted and anxious..."></textarea>
-          </div>
-          <div class="step">
-            <div class="step-title">Step 3 — Practical Factors</div>
-            <textarea id="practicalFactors" placeholder="I committed, my friend wants me there..."></textarea>
-          </div>
-          <div class="step">
-            <div class="step-title">Step 4 — Wise Mind Choice</div>
-            <textarea id="wiseDecision" placeholder="The balanced choice is..."></textarea>
-          </div>
-          <div class="step">
-            <div class="step-title">Step 5 — Body Check</div>
-            <textarea id="bodyCheck" placeholder="Does it feel settled and calm in your body?"></textarea>
-          </div>
-          <div class="tip">Tip: Wise decisions feel right in the body — trust that inner yes or no.</div>
-          <button class="btn-primary" onclick="if(document.getElementById('decisionTopic').value && document.getElementById('wiseDecision').value) { addCoins(${coins}); closeModal(); } else alert('Complete your Wise Mind decision!')">Finish & Claim ${coins} Gems</button>
-        `
-      };
-
-      content.innerHTML = exercises[practiceId] ? exercises[practiceId]() : '<p style="text-align:center; padding:40px;">Exercise coming soon!</p>';
-      modal.classList.add('active');
-    }
-
-    function closeModal() {
-      document.getElementById('activityModal').classList.remove('active');
-      document.getElementById('modalContent').innerHTML = '';
-    }
-
-    function startDailyChallenge() {
-      startPractice('onemind', 'focused-breathing', 25);
-    }
-
-    function updateChallengeTimer() {
-      const now = new Date();
-      const tomorrow = new Date(now);
-      tomorrow.setDate(tomorrow.getDate() + 1);
-      tomorrow.setHours(0,0,0,0);
-      const diff = tomorrow - now;
-      const h = Math.floor(diff / 3600000);
-      const m = Math.floor((diff % 3600000) / 60000);
-      const s = Math.floor((diff % 60000) / 1000);
-      document.getElementById('challengeTimer').textContent = `${h}:${m.toString().padStart(2,'0')}:${s.toString().padStart(2,'0')}`;
-    }
-
-    loadState();
-    setInterval(updateChallengeTimer, 1000);
-    updateChallengeTimer();
-
-    document.querySelectorAll('.nav-tab, .bottom-nav-item').forEach(el => {
-      el.addEventListener('click', () => {
-        const tab = el.dataset.tab;
-        document.querySelectorAll('.content-section').forEach(s => s.classList.remove('active'));
-        document.getElementById(tab).classList.add('active');
-        document.querySelectorAll('.nav-tab, .bottom-nav-item').forEach(t => t.classList.remove('active'));
-        document.querySelectorAll(`[data-tab="${tab}"]`).forEach(t => t.classList.add('active'));
-      });
-    });
-  </script>
+// Make functions globally available
+window.updateState = updateState;
+window.startSkill = startSkill;
+window.completeStep = completeStep;
+window.updateWorksheetData = updateWorksheetData;
+window.buyItem = buyItem;
+window.loadState = loadState;
+window.saveState = saveState;
+window.toggleDark = toggleDark;
+</script>
 </body>
 </html>
