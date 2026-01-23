@@ -12,32 +12,30 @@
 
   <style>
     :root {
-      --bg:        #0b0f19;
-      --bg-card:   #141b2b;
-      --bg-light:  #1e293b;
-      --surface:   #253549;
-      --primary:   #6d5dfc;
+      --bg: #0b0f19;
+      --bg-card: #141b2b;
+      --bg-light: #1e293b;
+      --surface: #253549;
+      --primary: #6d5dfc;
       --primary-soft: #a099ff;
-      --accent:    #ff6bcb;
-      --success:   #34d399;
-      --gold:      #facc15;
-      --text:      #e2e8f0;
+      --accent: #ff6bcb;
+      --success: #34d399;
+      --gold: #facc15;
+      --text: #e2e8f0;
       --text-soft: #94a3b8;
-      --border:    #334155;
+      --border: #334155;
       --shadow-sm: 0 4px 12px rgba(0,0,0,0.3);
       --shadow-md: 0 12px 32px rgba(109,93,252,0.18);
-      --glow:      0 0 20px rgba(109,93,252,0.35);
+      --glow: 0 0 20px rgba(109,93,252,0.35);
     }
 
     * { margin:0; padding:0; box-sizing:border-box; }
 
     body {
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-family: system-ui, sans-serif;
       background: var(--bg);
       color: var(--text);
       min-height: 100vh;
-      overflow-x: hidden;
-      -webkit-font-smoothing: antialiased;
       -webkit-tap-highlight-color: transparent;
     }
 
@@ -136,18 +134,18 @@
       font-size: 1.05rem;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.3s;
-      box-shadow: var(--glow);
       width: 100%;
       max-width: 360px;
       margin: 20px auto;
       display: block;
+      box-shadow: var(--glow);
+      transition: all 0.3s;
     }
 
     .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 16px 40px rgba(109,93,252,0.4); }
 
     .timer-display {
-      font-size: 4.2rem;
+      font-size: 4rem;
       font-weight: 800;
       text-align: center;
       color: var(--primary);
@@ -174,19 +172,12 @@
 
     input, textarea, select {
       width: 100%;
-      padding: 14px 16px;
+      padding: 14px;
       margin: 10px 0 20px;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 12px;
       color: var(--text);
-      font-size: 1rem;
-    }
-
-    input:focus, textarea:focus, select:focus {
-      border-color: var(--primary);
-      outline: none;
-      box-shadow: 0 0 0 3px rgba(109,93,252,0.2);
     }
 
     .reward-flash {
@@ -206,7 +197,7 @@
 
     .reward-content {
       background: linear-gradient(135deg, var(--success), #059669);
-      padding: 40px 60px;
+      padding: 40px;
       border-radius: 24px;
       text-align: center;
       box-shadow: 0 20px 60px rgba(0,0,0,0.6);
@@ -256,39 +247,43 @@
       background: var(--bg-card);
       border-radius: 24px;
       padding: 24px;
-      width: 100%;
+      width: 90%;
       max-width: 600px;
       max-height: 90vh;
       overflow-y: auto;
       position: relative;
-      box-shadow: var(--shadow-md);
     }
 
     .close-modal {
       position: absolute;
       top: 16px;
       right: 16px;
-      font-size: 1.8rem;
+      font-size: 2rem;
       color: var(--text-soft);
       cursor: pointer;
     }
 
-    .close-modal:hover { color: var(--accent); }
+    .locked { opacity: 0.5; pointer-events: none; filter: grayscale(80%); }
 
-    .step {
+    .unlock-notice {
+      text-align: center;
+      color: var(--gold);
+      font-weight: 600;
       margin: 16px 0;
-      padding: 16px;
-      background: var(--surface);
-      border-radius: 12px;
-      border-left: 4px solid var(--primary);
     }
 
-    .step-title {
-      font-size: 1.2rem;
-      font-weight: 700;
-      color: var(--primary);
-      margin-bottom: 8px;
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
     }
+
+    .skill-card {
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .skill-icon { font-size: 3.5rem; margin-bottom: 12px; }
 
     .tip {
       margin-top: 16px;
@@ -298,166 +293,791 @@
       color: var(--success);
       font-style: italic;
     }
-
-    @media (min-width: 768px) { .bottom-nav { display: none; } }
   </style>
 </head>
 <body>
 
-<header>
-  <div class="header-inner">
-    <div class="logo">🧘 Mindfulness Mastery</div>
-    <div class="coin-badge">
-      <i class="fas fa-gem coin-icon"></i>
-      <span id="coinCount">0</span>
-      <span style="color:var(--text-soft);">Lv <span id="userLevel">1</span></span>
+  <header>
+    <div class="header-inner">
+      <div class="logo">🧘 Mindfulness Mastery</div>
+      <div class="coin-badge">
+        <i class="fas fa-gem coin-icon"></i>
+        <span id="coinCount">0</span>
+        <span>Lv <span id="userLevel">1</span></span>
+      </div>
     </div>
-  </div>
-</header>
+  </header>
 
-<main class="container">
+  <main class="container">
 
-  <nav class="nav-tabs">
-    <div class="nav-tab active" data-tab="home" role="tab" aria-selected="true">Home</div>
-    <div class="nav-tab" data-tab="learn" role="tab">Learn</div>
-    <div class="nav-tab" data-tab="practice" role="tab">Practice</div>
-    <div class="nav-tab" data-tab="store" role="tab">Store</div>
-    <div class="nav-tab" data-tab="progress" role="tab">Progress</div>
+    <nav class="nav-tabs">
+      <div class="nav-tab active" data-tab="home">Home</div>
+      <div class="nav-tab" data-tab="practice">Practice</div>
+      <div class="nav-tab" data-tab="progress">Progress</div>
+    </nav>
+
+    <div id="home" class="content-section active">
+      <div class="card" style="text-align:center; padding:40px 24px;">
+        <h1 style="font-size:2.4rem; background:linear-gradient(90deg,var(--primary),var(--accent)); -webkit-background-clip:text; -webkit-text-fill-color:transparent;">
+          Welcome Home 🌿
+        </h1>
+        <p style="color:var(--text-soft); margin:16px 0;">Your peaceful space to grow calmer every day. Start with Observe — new skills unlock as you practice.</p>
+      </div>
+
+      <div class="card">
+        <h3 style="color:var(--accent);">Today's Adventure</h3>
+        <p>Dive into a 5-min breathing boost.</p>
+        <div id="challengeTimer">--:--:--</div>
+        <button class="btn-primary" onclick="startDailyChallenge()">Start Now</button>
+      </div>
+
+      <div class="card" style="text-align:center;">
+        <div style="font-size:3.5rem; color:var(--gold);" id="streakCount">0</div>
+        <p>Day Streak 🔥</p>
+      </div>
+
+      <h2 style="text-align:center; color:var(--primary); margin:32px 0 16px;">Your Skills Journey</h2>
+      <div id="skillsList" class="skills-grid"></div>
+    </div>
+
+    <div id="practice" class="content-section">
+      <h2 style="text-align:center; color:var(--primary);">Practice Area</h2>
+      <div id="practiceContent"></div>
+    </div>
+
+    <div id="progress" class="content-section">
+      <h2 style="text-align:center; color:var(--primary);">Your Progress</h2>
+      <div class="card">
+        <div style="font-size:2.5rem; color:var(--primary);" id="totalPractices">0</div>
+        <p>Practices Completed</p>
+      </div>
+      <div class="card">
+        <div style="font-size:2.5rem; color:var(--primary);" id="skillsMastered">0/7</div>
+        <p>Skills Unlocked</p>
+      </div>
+    </div>
+
+  </main>
+
+  <nav class="bottom-nav">
+    <div class="bottom-nav-item active" data-tab="home"><i class="fas fa-home"></i><span>Home</span></div>
+    <div class="bottom-nav-item" data-tab="practice"><i class="fas fa-dumbbell"></i><span>Practice</span></div>
+    <div class="bottom-nav-item" data-tab="progress"><i class="fas fa-chart-line"></i><span>Progress</span></div>
   </nav>
 
-  <div id="home" class="content-section active" role="tabpanel">
-    <div class="card" style="text-align:center; padding:40px 24px;">
-      <h1 style="font-size:2.4rem; background:linear-gradient(90deg,var(--primary),var(--accent)); -webkit-background-clip:text; -webkit-text-fill-color:transparent;">
-        Welcome Home 🌿
-      </h1>
-      <p style="color:var(--text-soft); margin:16px 0;">Your peaceful space to grow calmer every day.</p>
-    </div>
-
-    <div class="card">
-      <h3 style="color:var(--accent);">Today's Adventure</h3>
-      <p>Dive into a 5-min breathing boost.</p>
-      <div style="color:var(--warning); margin:12px 0;">Resets in: <span id="challengeTimer">--:--:--</span></div>
-      <button class="btn-primary" onclick="startDailyChallenge()">Start Now</button>
-    </div>
-
-    <div class="card" style="text-align:center;">
-      <div style="font-size:3.5rem; color:var(--gold);" id="streakCount">0</div>
-      <p style="color:var(--text-soft);">Day Streak 🔥</p>
-    </div>
-
-    <h2 style="text-align:center; color:var(--primary); margin:32px 0 16px;">Your 7 Super Skills</h2>
-    <div class="skills-grid">
-      <div class="card skill-card" onclick="openSkill('observe')" role="button" tabindex="0">
-        <span style="font-size:3.5rem;">📷</span>
-        <h3>Observe</h3>
-        <p style="color:var(--text-soft);">Notice without changing</p>
-      </div>
-      <!-- Add the other 6 skill cards similarly -->
+  <div class="activity-modal" id="activityModal">
+    <div class="modal-content">
+      <span class="close-modal" onclick="closeModal()">×</span>
+      <div id="modalContent"></div>
     </div>
   </div>
 
-  <!-- Other sections: learn, practice, store, progress -->
-
-</main>
-
-<nav class="bottom-nav">
-  <div class="bottom-nav-item active" data-tab="home" role="tab"><i class="fas fa-home"></i><span>Home</span></div>
-  <div class="bottom-nav-item" data-tab="learn" role="tab"><i class="fas fa-book"></i><span>Learn</span></div>
-  <div class="bottom-nav-item" data-tab="practice" role="tab"><i class="fas fa-dumbbell"></i><span>Practice</span></div>
-  <div class="bottom-nav-item" data-tab="store" role="tab"><i class="fas fa-store"></i><span>Store</span></div>
-  <div class="bottom-nav-item" data-tab="progress" role="tab"><i class="fas fa-chart-line"></i><span>Progress</span></div>
-</nav>
-
-<div class="activity-modal" id="activityModal" role="dialog" aria-modal="true">
-  <div class="modal-content">
-    <span class="close-modal" onclick="closeModal()" aria-label="Close">×</span>
-    <div id="modalContent"></div>
+  <div class="reward-flash" id="rewardPopup">
+    <div class="reward-content">
+      <h2>🎉 Well Done!</h2>
+      <div>+<span id="rewardAmount">0</span> 💎</div>
+      <p>You're growing beautifully.</p>
+    </div>
   </div>
-</div>
 
-<div class="reward-flash" id="rewardPopup">
-  <div class="reward-content">
-    <h2>🎉 Amazing Work!</h2>
-    <div class="reward-amount">+<span id="rewardAmount">0</span> 💎</div>
-    <p>Keep shining!</p>
-  </div>
-</div>
+  <script>
+    // ────────────────────────────────────────────────
+    // STATE & CONFIG
+    // ────────────────────────────────────────────────
 
-<script>
-  // State & core functions (same as before, just condensed)
-  const state = { coins:0, level:1, streak:0, lastVisit:null, stats:{totalPractices:0, skillsMastered:0} };
-  function loadState() { /* ... */ }
-  function saveState() { localStorage.setItem('mindfulnessState', JSON.stringify(state)); }
-  function updateDisplay() { /* update DOM */ }
-  function addCoins(n) { /* add coins, level up, show reward */ }
-  function showReward(n, msg='Amazing Work!') { /* flash popup */ }
+    const state = {
+      coins: 0,
+      level: 1,
+      streak: 0,
+      lastVisit: null,
+      completedPractices: 0,
+      unlockedSkills: ['observe'], // Start with Observe only
+      stats: { totalPractices: 0, skillsMastered: 0 }
+    };
 
-  // Tab switching (works for both top & bottom nav)
-  document.querySelectorAll('.nav-tab, .bottom-nav-item').forEach(el => {
-    el.addEventListener('click', () => {
-      const tab = el.dataset.tab;
+    const skillOrder = ['observe', 'describe', 'participate', 'nonjudgment', 'onemind', 'effectiveness', 'wisemind'];
+
+    const skillsData = {
+      observe: {
+        title: "Observe",
+        icon: "📷",
+        practices: [
+          { id: 'body-scan', name: 'Body Sensation Map', coins: 15 },
+          { id: 'thought-watch', name: 'Thought Observation', coins: 15 },
+          { id: 'sense-notice', name: '5 Senses Practice', coins: 10 }
+        ]
+      },
+      describe: {
+        title: "Describe",
+        icon: "🎤",
+        practices: [
+          { id: 'fact-check', name: 'Fact vs Fiction Log', coins: 15 },
+          { id: 'narrator', name: 'Be The Narrator', coins: 10 },
+          { id: 'emotion-describe', name: 'Emotion Description Practice', coins: 15 }
+        ]
+      },
+      participate: {
+        title: "Participate",
+        icon: "🌊",
+        practices: [
+          { id: 'flow-activity', name: 'Flow State Practice', coins: 20 },
+          { id: 'mindful-movement', name: 'Mindful Movement', coins: 15 },
+          { id: 'present-moment', name: 'Present Moment Immersion', coins: 15 }
+        ]
+      },
+      nonjudgment: {
+        title: "Non-Judgment",
+        icon: "🚫",
+        practices: [
+          { id: 'judgment-reframe', name: 'Judgment Awareness', coins: 15 },
+          { id: 'acceptance-practice', name: 'Acceptance Exercise', coins: 15 },
+          { id: 'neutral-observation', name: 'Neutral Observation', coins: 10 }
+        ]
+      },
+      onemind: {
+        title: "One-Mindfully",
+        icon: "🔦",
+        practices: [
+          { id: 'single-task', name: 'Single-Task Challenge', coins: 15 },
+          { id: 'mindful-eating', name: 'Mindful Eating', coins: 20 },
+          { id: 'focused-breathing', name: 'Focused Breathing', coins: 10 }
+        ]
+      },
+      effectiveness: {
+        title: "Effectiveness",
+        icon: "🔑",
+        practices: [
+          { id: 'goal-mapping', name: 'Goal Effectiveness Map', coins: 20 },
+          { id: 'pause-practice', name: 'The Strategic Pause', coins: 15 },
+          { id: 'wise-action', name: 'Wise Action Planning', coins: 20 }
+        ]
+      },
+      wisemind: {
+        title: "Wise Mind",
+        icon: "🦉",
+        practices: [
+          { id: 'three-voices', name: 'Three Voices Exercise', coins: 20 },
+          { id: 'wise-breathing', name: 'Wise Mind Breathing', coins: 15 },
+          { id: 'decision-balance', name: 'Balanced Decision Making', coins: 20 }
+        ]
+      }
+    };
+
+    // ────────────────────────────────────────────────
+    // CORE FUNCTIONS
+    // ────────────────────────────────────────────────
+
+    function loadState() {
+      const saved = localStorage.getItem('mindfulnessState');
+      if (saved) Object.assign(state, JSON.parse(saved));
+      checkStreak();
+      renderSkills();
+      updateDisplay();
+    }
+
+    function saveState() {
+      localStorage.setItem('mindfulnessState', JSON.stringify(state));
+    }
+
+    function checkStreak() {
+      const today = new Date().toDateString();
+      const yesterday = new Date(Date.now() - 86400000).toDateString();
+
+      if (state.lastVisit === today) return;
+      if (state.lastVisit === yesterday) state.streak++;
+      else state.streak = 1;
+
+      state.lastVisit = today;
+      saveState();
+      updateDisplay();
+    }
+
+    function updateDisplay() {
+      document.getElementById('coinCount').textContent = state.coins;
+      document.getElementById('userLevel').textContent = state.level;
+      document.getElementById('streakCount').textContent = state.streak;
+      document.getElementById('totalPractices').textContent = state.stats.totalPractices;
+      document.getElementById('skillsMastered').textContent = `${state.unlockedSkills.length}/7`;
+    }
+
+    function addCoins(amount) {
+      state.coins += amount;
+      state.stats.totalPractices++;
+      state.completedPractices++;
+
+      // Unlock next skill after every 3 practices
+      if (state.completedPractices % 3 === 0 && state.unlockedSkills.length < skillOrder.length) {
+        const nextSkill = skillOrder[state.unlockedSkills.length];
+        state.unlockedSkills.push(nextSkill);
+        showReward(50, `New Skill Unlocked: ${skillsData[nextSkill].title}! 🌟`);
+      }
+
+      const newLevel = Math.floor(state.coins / 100) + 1;
+      if (newLevel > state.level) {
+        state.level = newLevel;
+        showReward(50, 'Level Up! 🎉');
+      }
+
+      saveState();
+      updateDisplay();
+      renderSkills();
+      showReward(amount);
+    }
+
+    function showReward(amount, msg = 'Great Job!') {
+      const popup = document.getElementById('rewardPopup');
+      document.getElementById('rewardAmount').textContent = amount;
+      popup.querySelector('h2').textContent = `🎉 ${msg}`;
+      popup.classList.add('show');
+      setTimeout(() => popup.classList.remove('show'), 2500);
+    }
+
+    function renderSkills() {
+      const container = document.getElementById('skillsList');
+      container.innerHTML = skillOrder.map(key => {
+        const skill = skillsData[key];
+        const isUnlocked = state.unlockedSkills.includes(key);
+        return `
+          <div class="card skill-card ${!isUnlocked ? 'locked' : ''}" 
+               onclick="${isUnlocked ? `openSkill('${key}')` : ''}"
+               role="button" tabindex="${isUnlocked ? '0' : '-1'}">
+            <span class="skill-icon">${skill.icon}</span>
+            <h3>${skill.title}</h3>
+            ${!isUnlocked ? '<p class="unlock-notice">Complete more practices to unlock</p>' : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openSkill(key) {
+      if (!state.unlockedSkills.includes(key)) return;
       document.querySelectorAll('.content-section').forEach(s => s.classList.remove('active'));
-      document.getElementById(tab).classList.add('active');
+      document.getElementById('practice').classList.add('active');
       document.querySelectorAll('.nav-tab, .bottom-nav-item').forEach(t => t.classList.remove('active'));
-      document.querySelectorAll(`[data-tab="${tab}"]`).forEach(t => t.classList.add('active'));
+      document.querySelectorAll(`[data-tab="practice"]`).forEach(t => t.classList.add('active'));
+
+      const skill = skillsData[key];
+      document.getElementById('practiceContent').innerHTML = `
+        <div class="card">
+          <h2>${skill.icon} ${skill.title}</h2>
+          <div style="display:flex; flex-direction:column; gap:12px; margin-top:20px;">
+            ${skill.practices.map(p => `
+              <button class="btn-primary" onclick="startPractice('${key}', '${p.id}', ${p.coins})">
+                ${p.name} (+${p.coins} 💎)
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function startPractice(skillKey, practiceId, coins) {
+      const modal = document.getElementById('activityModal');
+      const content = document.getElementById('modalContent');
+
+      const exercises = {
+        // ────────────────────────────────────────────────
+        // OBSERVE (3 exercises)
+        // ────────────────────────────────────────────────
+        'body-scan': () => `
+          <h2>Body Sensation Map</h2>
+          <p>Let’s gently explore your body right now — like a curious friend checking in. No need to fix anything, just notice.</p>
+          <div class="step">
+            <div class="step-title">Step 1 — Settle</div>
+            <p>Find a comfortable position. Take 3 slow breaths. Let your attention rest inside your body.</p>
+          </div>
+          <div class="step">
+            <div class="step-title">Step 2 — Scan & Tap</div>
+            <div class="emotion-selector">
+              <div class="emotion-btn" onclick="this.classList.toggle('selected')">Head</div>
+              <div class="emotion-btn" onclick="this.classList.toggle('selected')">Chest</div>
+              <div class="emotion-btn" onclick="this.classList.toggle('selected')">Stomach</div>
+              <div class="emotion-btn" onclick="this.classList.toggle('selected')">Arms</div>
+              <div class="emotion-btn" onclick="this.classList.toggle('selected')">Legs</div>
+              <div class="emotion-btn" onclick="this.classList.toggle('selected')">Shoulders</div>
+              <div class="emotion-btn" onclick="this.classList.toggle('selected')">Throat</div>
+              <div class="emotion-btn" onclick="this.classList.toggle('selected')">Hands</div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-title">Step 3 — Describe</div>
+            <textarea id="bodyScanInput" placeholder="What did you notice? Warmth? Tightness? Tingling? Stillness?"></textarea>
+          </div>
+          <div class="tip">Tip: No need to change anything — just meeting your body with kindness.</div>
+          <button class="btn-primary" onclick="if(document.getElementById('bodyScanInput').value.trim().length > 10) { addCoins(${coins}); closeModal(); } else alert('Share a little about what you noticed!')">Finish & Claim ${coins} Gems</button>
+        `,
+
+        'thought-watch': () => `
+          <h2>Thought Observation</h2>
+          <p>Thoughts are like clouds drifting across the sky — let's watch them for 3 minutes without grabbing any. Tap every time one appears.</p>
+          <div class="step">
+            <div class="step-title">Step 1 — Get Ready</div>
+            <p>Sit comfortably. Soften your gaze or close your eyes. Let your mind be open sky.</p>
+          </div>
+          <div class="step">
+            <div class="step-title">Step 2 — Watch & Tap</div>
+            <div style="text-align:center; margin:24px 0;">
+              <button class="btn-primary" id="thoughtBtn">I noticed a thought</button>
+              <div style="margin-top:16px; font-size:1.3rem;">Thoughts spotted: <span id="thoughtCount">0</span></div>
+            </div>
+          </div>
+          <div class="timer-display" id="thoughtTimer">3:00</div>
+          <div class="tip">Tip: Every time you notice you've wandered, that's a moment of mindfulness — celebrate it!</div>
+          <script>
+            let thoughtSecs = 180, thoughtCount = 0;
+            document.getElementById('thoughtBtn').onclick = () => {
+              thoughtCount++;
+              document.getElementById('thoughtCount').textContent = thoughtCount;
+            };
+            const thoughtTimer = setInterval(() => {
+              thoughtSecs--;
+              let m = Math.floor(thoughtSecs/60), s = thoughtSecs%60;
+              document.getElementById('thoughtTimer').textContent = m + ':' + (s<10?'0':'') + s;
+              if (thoughtSecs <= 0) {
+                clearInterval(thoughtTimer);
+                document.getElementById('thoughtBtn').disabled = true;
+              }
+            }, 1000);
+          <\/script>
+          <button class="btn-primary" onclick="addCoins(${coins}); closeModal();">Done — Claim ${coins} Gems</button>
+        `,
+
+        'sense-notice': () => `
+          <h2>5 Senses Grounding</h2>
+          <p>Let's anchor right here, right now using your five senses — a quick way to return to the present moment.</p>
+          <div class="step">
+            <div class="step-title">1. Sight 👁️ — 5 things you can see</div>
+            <textarea placeholder="A blue wall, my hand, a window..."></textarea>
+          </div>
+          <div class="step">
+            <div class="step-title">2. Touch 🖐️ — 4 things you can feel</div>
+            <textarea placeholder="Clothes on skin, chair under me..."></textarea>
+          </div>
+          <div class="step">
+            <div class="step-title">3. Sound 👂 — 3 things you can hear</div>
+            <textarea placeholder="My breath, distant cars..."></textarea>
+          </div>
+          <div class="step">
+            <div class="step-title">4. Smell 👃 — 2 things you can smell</div>
+            <textarea placeholder="Coffee, fresh air..."></textarea>
+          </div>
+          <div class="step">
+            <div class="step-title">5. Taste 👅 — 1 thing you can taste</div>
+            <textarea placeholder="Mint from gum, nothing right now..."></textarea>
+          </div>
+          <div class="tip">Tip: Use this anytime anxiety or overwhelm shows up — it brings you back fast.</div>
+          <button class="btn-primary" onclick="addCoins(${coins}); closeModal();">Complete & Claim ${coins} Gems</button>
+        `,
+
+        // ────────────────────────────────────────────────
+        // DESCRIBE (3 exercises)
+        // ────────────────────────────────────────────────
+        'fact-check': () => `
+          <h2>Fact vs Fiction Log</h2>
+          <p>Let's gently turn a judgmental story into simple facts — this is where clarity begins.</p>
+          <div class="step">
+            <div class="step-title">Step 1 — Catch the Judgment</div>
+            <textarea id="judgment" placeholder="Example: 'I'm such a failure for missing that deadline...'"></textarea>
+          </div>
+          <div class="step">
+            <div class="step-title">Step 2 — Facts Only</div>
+            <textarea id="facts" placeholder="Example: 'I missed the deadline by 2 days...'"></textarea>
+          </div>
+          <div class="step">
+            <div class="step-title">Step 3 — Notice the Shift</div>
+            <textarea id="reflection" placeholder="How does your body/mind feel after dropping the judgment?"></textarea>
+          </div>
+          <div class="tip">Tip: Facts don't hurt the way stories do — you're learning to protect your peace.</div>
+          <button class="btn-primary" onclick="if(document.getElementById('judgment').value && document.getElementById('facts').value) { addCoins(${coins}); closeModal(); } else alert('Fill in the steps to complete!')">Finish & Claim ${coins} Gems</button>
+        `,
+
+        'narrator': () => `
+          <h2>Be The Narrator</h2>
+          <p>For 2 minutes, narrate everything you do out loud as if you're a sports commentator — facts only, no judgments!</p>
+          <div class="step">
+            <div class="step-title">Step 1 — Prepare</div>
+            <p>Pick a simple activity (walking, drinking water, stretching). Speak aloud what you're doing.</p>
+          </div>
+          <div class="step">
+            <div class="step-title">Step 2 — Narrate Factually</div>
+            <p>Example: "My hand is reaching for the glass. Water is touching my lips." Avoid "This is boring."</p>
+          </div>
+          <div class="timer-display" id="narratorTimer">2:00</div>
+          <button class="btn-primary" onclick="startNarratorTimer(${coins})">Start Narration</button>
+          <div class="tip">Tip: This helps you stay present and separate from inner criticism.</div>
+          <script>
+            let narratorSecs = 120;
+            const narratorTimer = setInterval(() => {
+              narratorSecs--;
+              let m = Math.floor(narratorSecs/60), s = narratorSecs%60;
+              document.getElementById('narratorTimer').textContent = m + ':' + (s<10?'0':'') + s;
+              if (narratorSecs <= 0) {
+                clearInterval(narratorTimer);
+                document.getElementById('narratorTimer').innerHTML = '<button class="btn-primary" onclick="addCoins(' + coins + '); closeModal();">Done — Claim ' + coins + ' Gems</button>';
+              }
+            }, 1000);
+          <\/script>
+        `,
+
+        'emotion-describe': () => `
+          <h2>Emotion Description Practice</h2>
+          <p>Let's name and describe an emotion using only observable facts — body, thoughts, urges. This brings understanding without overwhelm.</p>
+          <div class="step">
+            <div class="step-title">Step 1 — Name the Emotion</div>
+            <input type="text" id="emotionName" placeholder="Anxiety, Anger, Sadness...">
+          </div>
+          <div class="step">
+            <div class="step-title">Step 2 — Body Sensations</div>
+            <textarea placeholder="Heart racing, tight chest, cold hands..."></textarea>
+          </div>
+          <div class="step">
+            <div class="step-title">Step 3 — Thoughts & Urges</div>
+            <textarea placeholder="Thoughts: 'What if I fail?' Urges: 'I want to hide...'"></textarea>
+          </div>
+          <div class="tip">Tip: Naming emotions reduces their intensity — you're becoming the wise observer.</div>
+          <button class="btn-primary" onclick="if(document.getElementById('emotionName').value) { addCoins(${coins}); closeModal(); } else alert('Name the emotion to complete!')">Finish & Claim ${coins} Gems</button>
+        `,
+
+        // ────────────────────────────────────────────────
+        // PARTICIPATE (3 exercises)
+        // ────────────────────────────────────────────────
+        'flow-activity': () => `
+          <h2>Flow State Practice</h2>
+          <p>Choose something enjoyable and lose yourself in it for 10 minutes — no phone, no multitasking, just pure flow.</p>
+          <div class="step">
+            <div class="step-title">Step 1 — Choose Your Activity</div>
+            <select id="flowActivity">
+              <option>Drawing or coloring</option>
+              <option>Playing music</option>
+              <option>Dancing</option>
+              <option>Cooking</option>
+              <option>Writing</option>
+              <option>Other creative flow</option>
+            </select>
+          </div>
+          <div class="timer-display" id="flowTimer">10:00</div>
+          <button class="btn-primary" onclick="startFlowTimer(${coins})">Dive In</button>
+          <div class="tip">Tip: When you're fully absorbed, time vanishes — that's the gift of presence.</div>
+        `,
+
+        'mindful-movement': () => `
+          <h2>Mindful Movement</h2>
+          <p>Move your body with full awareness for 5 minutes — stretching, walking, gentle dance. Feel every sensation.</p>
+          <div class="step">
+            <div class="step-title">Step 1 — Begin Slowly</div>
+            <p>Start with small movements. Notice how muscles respond, how breath changes.</p>
+          </div>
+          <div class="timer-display" id="movementTimer">5:00</div>
+          <button class="btn-primary" onclick="startMovementTimer(${coins})">Start Moving</button>
+          <div class="tip">Tip: No goal, no performance — just being with the movement as it is.</div>
+        `,
+
+        'present-moment': () => `
+          <h2>Present Moment Immersion</h2>
+          <p>Spend 3 minutes fully here, now — whatever is happening in your body, breath, surroundings.</p>
+          <div class="breathing-circle">Here & Now</div>
+          <div class="timer-display" id="presentTimer">3:00</div>
+          <button class="btn-primary" onclick="startPresentTimer(${coins})">Begin</button>
+          <div class="step" id="presentReflection" style="display:none;">
+            <textarea placeholder="What did you notice? How did it feel to just be?"></textarea>
+            <button class="btn-primary" onclick="addCoins(${coins}); closeModal();">Finish & Claim ${coins} Gems</button>
+          </div>
+          <div class="tip">Tip: The present is the only place life actually happens — welcome home.</div>
+        `,
+
+        // ────────────────────────────────────────────────
+        // NON-JUDGMENT (3 exercises)
+        // ────────────────────────────────────────────────
+        'judgment-reframe': () => `
+          <h2>Judgment Awareness</h2>
+          <p>Catch a judgment today and gently reframe it into neutral facts — watch how the heaviness lifts.</p>
+          <div class="step">
+            <div class="step-title">Step 1 — Name the Judgment</div>
+            <textarea id="judgmentText" placeholder="Example: 'I'm so lazy for sleeping in...'"></textarea>
+          </div>
+          <div class="step">
+            <div class="step-title">Step 2 — Rewrite Neutrally</div>
+            <textarea id="noJudgment" placeholder="Example: 'I slept until 9am instead of 7am...'"></textarea>
+          </div>
+          <div class="step">
+            <div class="step-title">Step 3 — Notice the Difference</div>
+            <textarea id="reflection" placeholder="How does your body feel now? Lighter?"></textarea>
+          </div>
+          <div class="tip">Tip: Dropping judgment frees up so much energy for what really matters.</div>
+          <button class="btn-primary" onclick="if(document.getElementById('judgmentText').value && document.getElementById('noJudgment').value) { addCoins(${coins}); closeModal(); } else alert('Complete both reframes!')">Finish & Claim ${coins} Gems</button>
+        `,
+
+        'acceptance-practice': () => `
+          <h2>Acceptance Exercise</h2>
+          <p>Instead of fighting something difficult, try welcoming it — acceptance creates space for peace.</p>
+          <div class="step">
+            <div class="step-title">Step 1 — Name What's Hard</div>
+            <textarea id="resisting" placeholder="Example: My anxiety about tomorrow's meeting..."></textarea>
+          </div>
+          <div class="step">
+            <div class="step-title">Step 2 — Practice Acceptance</div>
+            <textarea id="acceptance" placeholder="Complete: 'I accept that... it's okay to feel this way...'"></textarea>
+          </div>
+          <div class="step">
+            <div class="step-title">Step 3 — Notice What Changes</div>
+            <textarea id="changeNoticed" placeholder="Does the intensity shift? Does space open up?"></textarea>
+          </div>
+          <div class="tip">Tip: Acceptance isn't agreement — it's allowing reality to be as it is, so you can respond wisely.</div>
+          <button class="btn-primary" onclick="if(document.getElementById('resisting').value && document.getElementById('acceptance').value) { addCoins(${coins}); closeModal(); } else alert('Complete the steps!')">Finish & Claim ${coins} Gems</button>
+        `,
+
+        'neutral-observation': () => `
+          <h2>Neutral Observation</h2>
+          <p>Pick an object and describe it without any good/bad/pretty/ugly labels — just the facts.</p>
+          <div class="step">
+            <div class="step-title">Step 1 — Choose an Object</div>
+            <input type="text" id="object" placeholder="A plant, a mug, a chair...">
+          </div>
+          <div class="step">
+            <div class="step-title">Step 2 — Neutral Description</div>
+            <textarea id="description" placeholder="Color, shape, texture, size... no opinions"></textarea>
+          </div>
+          <div class="step">
+            <div class="step-title">Step 3 — Notice Judgments That Arise</div>
+            <textarea id="judgments" placeholder="What labels tried to sneak in?"></textarea>
+          </div>
+          <div class="tip">Tip: Seeing neutrally helps quiet the inner critic and opens clear seeing.</div>
+          <button class="btn-primary" onclick="if(document.getElementById('object').value && document.getElementById('description').value) { addCoins(${coins}); closeModal(); } else alert('Complete the observation!')">Finish & Claim ${coins} Gems</button>
+        `,
+
+        // ────────────────────────────────────────────────
+        // ONE-MINDFULLY (3 exercises)
+        // ────────────────────────────────────────────────
+        'single-task': () => `
+          <h2>Single-Task Challenge</h2>
+          <p>Choose one simple task and do only that for 3 minutes — no phone, no multitasking, full attention.</p>
+          <div class="step">
+            <div class="step-title">Step 1 — Pick Your Task</div>
+            <select id="task">
+              <option>Brushing teeth</option>
+              <option>Washing dishes</option>
+              <option>Folding laundry</option>
+              <option>Drinking water slowly</option>
+              <option>Stretching</option>
+            </select>
+          </div>
+          <div class="timer-display" id="singleTaskTimer">3:00</div>
+          <button class="btn-primary" onclick="startSingleTaskTimer(${coins})">Begin Single Focus</button>
+          <div id="reflectionSection" style="display:none;">
+            <textarea placeholder="How many times did your mind wander? What did you notice?"></textarea>
+            <button class="btn-primary" onclick="addCoins(${coins}); closeModal();">Finish & Claim ${coins} Gems</button>
+          </div>
+          <div class="tip">Tip: Single-tasking trains the mind to stay present — small moments become powerful.</div>
+        `,
+
+        'mindful-eating': () => `
+          <h2>Mindful Eating</h2>
+          <p>Eat one small bite with complete attention — no distractions, just you and the food.</p>
+          <div class="step">
+            <div class="step-title">Step 1 — Choose & Observe</div>
+            <input type="text" id="foodChoice" placeholder="What food? (e.g., a raisin, a piece of chocolate)">
+          </div>
+          <div class="step">
+            <div class="step-title">Step 2 — Engage All Senses</div>
+            <textarea id="eatingExperience" placeholder="Look, smell, touch, taste slowly... what do you notice?"></textarea>
+          </div>
+          <div class="tip">Tip: Eating mindfully turns ordinary moments into deep pleasure and presence.</div>
+          <button class="btn-primary" onclick="if(document.getElementById('foodChoice').value && document.getElementById('eatingExperience').value) { addCoins(${coins}); closeModal(); } else alert('Describe your experience!')">Finish & Claim ${coins} Gems</button>
+        `,
+
+        'focused-breathing': () => `
+          <h2>Focused Breathing</h2>
+          <p>Just 2 minutes to anchor in your breath. When your mind wanders, gently return — that's the whole practice.</p>
+          <div class="breathing-circle">Breathe</div>
+          <div class="timer-display" id="breathTimer">2:00</div>
+          <button class="btn-primary" onclick="startBreathTimer(${coins})">Begin Breathing</button>
+          <div class="tip">Tip: Each gentle return is a victory — you're strengthening the muscle of presence.</div>
+        `,
+
+        // ────────────────────────────────────────────────
+        // EFFECTIVENESS (3 exercises)
+        // ────────────────────────────────────────────────
+        'goal-mapping': () => `
+          <h2>Goal Effectiveness Map</h2>
+          <p>Check if your action is actually moving you toward what you want — let's get strategic.</p>
+          <div class="step">
+            <div class="step-title">Step 1 — Name Your Goal</div>
+            <input type="text" id="goal" placeholder="Example: Feel calm tonight">
+          </div>
+          <div class="step">
+            <div class="step-title">Step 2 — Current Action</div>
+            <textarea id="action" placeholder="Example: Scrolling social media for hours..."></textarea>
+          </div>
+          <div class="step">
+            <div class="step-title">Step 3 — Does it help?</div>
+            <select id="effectiveness">
+              <option>Yes — moves me closer</option>
+              <option>No — moves me away</option>
+              <option>Unclear</option>
+            </select>
+          </div>
+          <div class="step">
+            <div class="step-title">Step 4 — More Effective Option?</div>
+            <textarea id="alternative" placeholder="A better action would be..."></textarea>
+          </div>
+          <div class="tip">Tip: Effectiveness isn't about being right — it's about creating the life you want.</div>
+          <button class="btn-primary" onclick="if(document.getElementById('goal').value && document.getElementById('effectiveness').value) { addCoins(${coins}); closeModal(); } else alert('Complete the map!')">Finish & Claim ${coins} Gems</button>
+        `,
+
+        'pause-practice': () => `
+          <h2>The Strategic Pause</h2>
+          <p>When emotion is strong, pause before acting — create space for what really works.</p>
+          <div class="step">
+            <div class="step-title">Step 1 — Name the Trigger</div>
+            <textarea id="situation" placeholder="Example: Coworker took credit for my idea..."></textarea>
+          </div>
+          <div class="step">
+            <div class="step-title">Step 2 — Notice the Urge</div>
+            <textarea id="urge" placeholder="Example: Send an angry email..."></textarea>
+          </div>
+          <div class="step">
+            <div class="step-title">Step 3 — Take a 2-Minute Pause</div>
+            <div class="timer-display" id="pauseTimer">2:00</div>
+            <button class="btn-primary" onclick="startPauseTimer(${coins})">Pause Now</button>
+          </div>
+          <div id="afterPause" style="display:none;">
+            <textarea placeholder="After pausing, what would be more effective?"></textarea>
+            <button class="btn-primary" onclick="addCoins(${coins}); closeModal();">Finish & Claim ${coins} Gems</button>
+          </div>
+          <div class="tip">Tip: The pause is power — it lets wisdom choose instead of impulse.</div>
+        `,
+
+        'wise-action': () => `
+          <h2>Wise Action Planning</h2>
+          <p>Blend what feels right with what actually works — plan your next move from both heart and head.</p>
+          <div class="step">
+            <div class="step-title">Step 1 — The Challenge</div>
+            <textarea id="challenge" placeholder="Example: Asking for a raise..."></textarea>
+          </div>
+          <div class="step">
+            <div class="step-title">Step 2 — What Feels Fair/Right</div>
+            <textarea id="right" placeholder="I feel I deserve..."></textarea>
+          </div>
+          <div class="step">
+            <div class="step-title">Step 3 — What Actually Works</div>
+            <textarea id="works" placeholder="The most effective way is..."></textarea>
+          </div>
+          <div class="step">
+            <div class="step-title">Step 4 — Your Wise Plan</div>
+            <textarea id="wisePlan" placeholder="Combining both, I will..."></textarea>
+          </div>
+          <div class="tip">Tip: Wise action honors your values and gets results — that's real power.</div>
+          <button class="btn-primary" onclick="if(document.getElementById('challenge').value && document.getElementById('wisePlan').value) { addCoins(${coins}); closeModal(); } else alert('Complete your wise plan!')">Finish & Claim ${coins} Gems</button>
+        `,
+
+        // ────────────────────────────────────────────────
+        // WISE MIND (3 exercises)
+        // ────────────────────────────────────────────────
+        'three-voices': () => `
+          <h2>Three Voices Exercise</h2>
+          <p>Listen to your Emotion Mind, Reasonable Mind, and Wise Mind — find the balanced path.</p>
+          <div class="step">
+            <div class="step-title">Step 1 — The Situation</div>
+            <textarea id="decision" placeholder="Example: Should I quit my job?"></textarea>
+          </div>
+          <div class="step">
+            <div class="step-title">❤️ Emotion Mind (pure feeling)</div>
+            <textarea id="emotionMind" placeholder="I hate it here! Quit now!"></textarea>
+          </div>
+          <div class="step">
+            <div class="step-title">🧠 Reasonable Mind (pure logic)</div>
+            <textarea id="reasonableMind" placeholder="You need the income. Stay until you find something else."></textarea>
+          </div>
+          <div class="step">
+            <div class="step-title">🦉 Wise Mind (balanced synthesis)</div>
+            <textarea id="wiseMind" placeholder="You're burned out — take vacation while exploring options."></textarea>
+          </div>
+          <div class="tip">Tip: Wise Mind feels settled in the body — trust that calm knowing.</div>
+          <button class="btn-primary" onclick="if(document.getElementById('decision').value && document.getElementById('wiseMind').value) { addCoins(${coins}); closeModal(); } else alert('Complete all three voices!')">Finish & Claim ${coins} Gems</button>
+        `,
+
+        'wise-breathing': () => `
+          <h2>Wise Mind Breathing</h2>
+          <p>Breathe into your center — inhale "Wise", exhale "Mind" — for 10 breaths. Let wisdom arise.</p>
+          <div class="breathing-circle">Wise... Mind...</div>
+          <div class="step">
+            <div class="step-title">Step 1 — Begin</div>
+            <p>10 slow breaths: In "Wise" • Out "Mind". Feel the balance point inside.</p>
+          </div>
+          <div class="step">
+            <div class="step-title">Step 2 — Capture the Wisdom</div>
+            <textarea id="wiseInsight" placeholder="What clarity or peace came up?"></textarea>
+          </div>
+          <div class="tip">Tip: Wise Mind lives in the pause between breath — keep listening there.</div>
+          <button class="btn-primary" onclick="if(document.getElementById('wiseInsight').value) { addCoins(${coins}); closeModal(); } else alert('Share your insight!')">Finish & Claim ${coins} Gems</button>
+        `,
+
+        'decision-balance': () => `
+          <h2>Balanced Decision Making</h2>
+          <p>Weigh emotional needs and practical realities — find the Wise Mind choice.</p>
+          <div class="step">
+            <div class="step-title">Step 1 — The Decision</div>
+            <input type="text" id="decisionTopic" placeholder="Example: Go to the party tonight?">
+          </div>
+          <div class="step">
+            <div class="step-title">Step 2 — Emotional Factors</div>
+            <textarea id="emotionalFactors" placeholder="I'm exhausted and anxious..."></textarea>
+          </div>
+          <div class="step">
+            <div class="step-title">Step 3 — Practical Factors</div>
+            <textarea id="practicalFactors" placeholder="I committed, my friend wants me there..."></textarea>
+          </div>
+          <div class="step">
+            <div class="step-title">Step 4 — Wise Mind Choice</div>
+            <textarea id="wiseDecision" placeholder="The balanced choice is..."></textarea>
+          </div>
+          <div class="step">
+            <div class="step-title">Step 5 — Body Check</div>
+            <textarea id="bodyCheck" placeholder="Does it feel settled and calm in your body?"></textarea>
+          </div>
+          <div class="tip">Tip: Wise decisions feel right in the body — trust that inner yes or no.</div>
+          <button class="btn-primary" onclick="if(document.getElementById('decisionTopic').value && document.getElementById('wiseDecision').value) { addCoins(${coins}); closeModal(); } else alert('Complete your Wise Mind decision!')">Finish & Claim ${coins} Gems</button>
+        `
+      };
+
+      content.innerHTML = exercises[practiceId] ? exercises[practiceId]() : '<p style="text-align:center; padding:40px;">Exercise coming soon!</p>';
+      modal.classList.add('active');
+    }
+
+    function closeModal() {
+      document.getElementById('activityModal').classList.remove('active');
+      document.getElementById('modalContent').innerHTML = '';
+    }
+
+    function startDailyChallenge() {
+      startPractice('onemind', 'focused-breathing', 25);
+    }
+
+    function updateChallengeTimer() {
+      const now = new Date();
+      const tomorrow = new Date(now);
+      tomorrow.setDate(tomorrow.getDate() + 1);
+      tomorrow.setHours(0,0,0,0);
+      const diff = tomorrow - now;
+      const h = Math.floor(diff / 3600000);
+      const m = Math.floor((diff % 3600000) / 60000);
+      const s = Math.floor((diff % 60000) / 1000);
+      document.getElementById('challengeTimer').textContent = `${h}:${m.toString().padStart(2,'0')}:${s.toString().padStart(2,'0')}`;
+    }
+
+    loadState();
+    setInterval(updateChallengeTimer, 1000);
+    updateChallengeTimer();
+
+    document.querySelectorAll('.nav-tab, .bottom-nav-item').forEach(el => {
+      el.addEventListener('click', () => {
+        const tab = el.dataset.tab;
+        document.querySelectorAll('.content-section').forEach(s => s.classList.remove('active'));
+        document.getElementById(tab).classList.add('active');
+        document.querySelectorAll('.nav-tab, .bottom-nav-item').forEach(t => t.classList.remove('active'));
+        document.querySelectorAll(`[data-tab="${tab}"]`).forEach(t => t.classList.add('active'));
+      });
     });
-  });
-
-  // Modal control
-  function closeModal() {
-    document.getElementById('activityModal').classList.remove('active');
-    document.getElementById('modalContent').innerHTML = '';
-  }
-
-  // Example: Focused Breathing (all 21 would be here with new wording)
-  function generateFocusedBreathing(coins) {
-    return `
-      <h2 style="color:var(--primary);">🔦 Focused Breathing Reset</h2>
-      <p style="color:var(--text-soft);">Just 2 minutes to anchor yourself. When your mind wanders, gently return. You've got this.</p>
-
-      <div class="step">
-        <div class="step-title">Step 1 — Settle In</div>
-        <p>Sit or lie comfortably. Hand on belly. Close eyes if it feels right.</p>
-      </div>
-
-      <div class="step">
-        <div class="step-title">Step 2 — Breathe with the Circle</div>
-        <div class="breathing-circle">In... Out...</div>
-      </div>
-
-      <div class="timer-display" id="breathTimer">2:00</div>
-
-      <button class="btn-primary" id="startBreath">Begin Now</button>
-
-      <div id="completeSection" style="display:none; text-align:center; margin-top:24px;">
-        <p style="color:var(--success); font-size:1.2rem;">Beautiful 🌿 You just created calm.</p>
-        <button class="btn-primary" onclick="addCoins(${coins}); closeModal();">Claim ${coins} Gems</button>
-      </div>
-
-      <div class="tip">Pro Tip: Return gently — each return strengthens your mind like a muscle.</div>
-
-      <script>
-        let sec = 120;
-        document.getElementById('startBreath').onclick = () => {
-          this.style.display = 'none';
-          const t = setInterval(() => {
-            sec--;
-            let m = Math.floor(sec/60), s = sec%60;
-            document.getElementById('breathTimer').textContent = m+':'+(s<10?'0':'')+s;
-            if (sec <= 0) {
-              clearInterval(t);
-              document.getElementById('completeSection').style.display = 'block';
-            }
-          }, 1000);
-        };
-      <\/script>
-    `;
-  }
-
-  // ... Add all other 20 generate functions here with similar structure & new wording
-
-  loadState();
-  // Add challenge timer interval as before
-</script>
+  </script>
 </body>
 </html>
