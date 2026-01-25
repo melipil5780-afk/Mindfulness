@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Audio Test</title>
+</head>
+<body>
+    <h1>Click to Test Audio</h1>
+    
+    <button onclick="playSound()" style="padding: 20px; font-size: 24px;">
+        🔈 TEST SOUND
+    </button>
+    
+    <button onclick="toggleSound()" style="padding: 20px; font-size: 24px;">
+        🔊 TOGGLE SOUND
+    </button>
+    
+    <script>
+        let audioContext = null;
+        let soundOn = true;
+        
+        function initAudio() {
+            if (!audioContext) {
+                audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                console.log("Audio initialized!");
+            }
+        }
+        
+        function playSound() {
+            initAudio(); // Initialize on first click
+            
+            if (!soundOn || !audioContext) return;
+            
+            const osc = audioContext.createOscillator();
+            const gain = audioContext.createGain();
+            
+            osc.connect(gain);
+            gain.connect(audioContext.destination);
+            
+            osc.frequency.value = 800;
+            osc.type = 'sine';
+            
+            gain.gain.setValueAtTime(0.3, audioContext.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.001, audioContext.currentTime + 0.3);
+            
+            osc.start();
+            osc.stop(audioContext.currentTime + 0.3);
+            
+            console.log("Sound played!");
+        }
+        
+        function toggleSound() {
+            soundOn = !soundOn;
+            console.log("Sound " + (soundOn ? "ON" : "OFF"));
+        }
+    </script>
+</body>
+</html>
