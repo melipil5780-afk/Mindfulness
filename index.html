@@ -1,2009 +1,809 @@
-<!DOCTYPE html>
+this is it <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MindPath - Complete Mindfulness Training</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    <title>MPHaven - Mental Health & Personal Growth</title>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
-       
         * {
-            font-family: 'Inter', sans-serif;
-            -webkit-tap-highlight-color: transparent;
-        }
-       
-        body {
-            overflow-x: hidden;
-            -webkit-text-size-adjust: 100%;
-        }
-       
-        /* Improved contrast */
-        .skill-card h4 {
-            color: #1f2937 !important;
-        }
-       
-        .action-button {
-            color: white !important;
-            font-weight: 700 !important;
-        }
-       
-        /* ANTI-FREEZE FIX: Textarea optimization */
-        textarea.no-freeze {
-            will-change: contents;
-            transform: translateZ(0);
-            -webkit-transform: translateZ(0);
-            font-size: 16px !important;
-            background: white !important;
-            color: #1f2937 !important;
-            border: 2px solid #d1d5db !important;
-        }
-       
-        textarea.no-freeze:focus {
-            border-color: #7c3aed !important;
-            outline: none !important;
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
         }
         
-        input[type="text"], input[type="range"] {
-            background: white !important;
-            color: #1f2937 !important;
-            border: 2px solid #d1d5db !important;
-            font-size: 16px !important;
+        @keyframes pulse-glow {
+            0%, 100% { opacity: 0.2; }
+            50% { opacity: 0.4; }
         }
-       
-        input[type="text"]:focus, input[type="range"]:focus {
-            border-color: #7c3aed !important;
-            outline: none !important;
+        
+        .animate-pulse-custom {
+            animation: pulse-glow 3s ease-in-out infinite;
         }
-       
-        .bottom-nav {
-            padding-bottom: env(safe-area-inset-bottom);
-            background: #ffffff;
-            box-shadow: 0 -4px 20px rgba(0,0,0,0.08);
-            border-top: 1px solid #e5e7eb;
-        }
-       
-        .nav-badge {
-            position: absolute;
-            top: 0px;
-            right: 12px;
-            background: #dc2626;
-            color: white;
-            font-size: 11px;
-            font-weight: bold;
-            padding: 3px 8px;
-            border-radius: 12px;
-            min-width: 20px;
-            height: 20px;
-            text-align: center;
-            line-height: 1;
-            border: 2px solid white;
-        }
-       
-        .transition-smooth {
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-       
-        .glow {
-            box-shadow: 0 4px 25px rgba(139, 92, 246, 0.2);
-        }
-       
-        .glow:hover {
-            box-shadow: 0 8px 35px rgba(139, 92, 246, 0.3);
-        }
-       
-        @keyframes float {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-8px); }
-        }
-       
-        .animate-float {
-            animation: float 3s ease-in-out infinite;
-        }
-       
-        @keyframes coin-pop {
-            0% { transform: scale(0); opacity: 0; }
-            50% { transform: scale(1.3); opacity: 1; }
-            100% { transform: scale(1); opacity: 1; }
-        }
-       
-        .animate-coin-pop {
-            animation: coin-pop 0.8s ease-out;
-        }
-
-        /* Theme backgrounds */
-        .theme-gradient {
-            background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 50%, #db2777 100%);
-        }
-       
-        .theme-ocean {
-            background: linear-gradient(135deg, #1e40af 0%, #0ea5e9 50%, #22d3ee 100%);
-        }
-       
-        .theme-sunset {
-            background: linear-gradient(135deg, #dc2626 0%, #ea580c 50%, #f59e0b 100%);
-        }
-       
-        .theme-forest {
-            background: linear-gradient(135deg, #065f46 0%, #10b981 50%, #34d399 100%);
-        }
-       
-        .theme-midnight {
-            background: linear-gradient(135deg, #1e1b4b 0%, #3730a3 50%, #6366f1 100%);
-        }
-       
-        .theme-rose {
-            background: linear-gradient(135deg, #be185d 0%, #db2777 50%, #f472b6 100%);
-        }
-       
-        /* Glass effects */
-        .glass {
-            background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-        }
-       
-        .glass-dark {
-            background: rgba(15, 23, 42, 0.92);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-        }
-       
-        /* Mobile-friendly touch targets */
-        button, .clickable {
-            min-height: 44px;
-            min-width: 44px;
-        }
-       
-        /* Purchase confirmation animation */
-        @keyframes purchase-confirm {
-            0% { transform: scale(0.8); opacity: 0; }
-            100% { transform: scale(1); opacity: 1; }
-        }
-       
-        .purchase-confirm {
-            animation: purchase-confirm 0.5s ease-out;
-        }
-       
-        /* Improved slider styling */
-        input[type="range"] {
-            -webkit-appearance: none;
-            height: 10px;
-            border-radius: 5px;
-            background: #e5e7eb;
-        }
-       
-        input[type="range"]::-webkit-slider-thumb {
-            -webkit-appearance: none;
-            width: 24px;
-            height: 24px;
-            border-radius: 50%;
-            background: #7c3aed;
-            cursor: pointer;
-            border: 3px solid white;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
-        }
-       
-        /* Safe area for notches */
-        .safe-top {
-            padding-top: env(safe-area-inset-top);
-        }
-       
-        .safe-bottom {
-            padding-bottom: env(safe-area-inset-bottom);
-        }
-       
-        /* Prevent horizontal scroll */
-        .no-horizontal-scroll {
-            max-width: 100%;
-            overflow-x: hidden;
-        }
-       
-        /* Responsive text sizes */
-        @media (max-width: 380px) {
-            .text-responsive {
-                font-size: 0.9rem;
-            }
-           
-            .text-responsive-lg {
-                font-size: 1.1rem;
-            }
-           
-            .text-responsive-xl {
-                font-size: 1.3rem;
-            }
-        }
-
-        /* NEW: Checkbox styling */
-        .practice-checkbox {
-            width: 40px;
-            height: 40px;
-            border-radius: 10px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 20px;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            border: 2px dashed #d1d5db;
-            background: #f3f4f6;
-        }
-       
-        .practice-checkbox.checked {
-            background: linear-gradient(135deg, #10b981, #34d399);
-            color: white;
-            border: 2px solid #10b981;
-        }
-       
-        /* NEW: Locked skill styling */
-        .skill-locked {
-            opacity: 0.6;
-            filter: grayscale(30%);
-            position: relative;
-        }
-       
-        .skill-locked::after {
-            content: '🔒';
-            position: absolute;
-            top: 10px;
-            right: 10px;
-            font-size: 20px;
-        }
-
-        /* NEW: Streak animation */
-        .streak-flame {
-            animation: pulse 2s infinite;
-        }
-
-        @keyframes pulse {
-            0%, 100% { transform: scale(1); opacity: 1; }
-            50% { transform: scale(1.1); opacity: 0.8; }
-        }
-
-        /* NEW: Achievement glow */
-        .achievement-glow {
-            animation: glow 2s infinite;
-        }
-
-        @keyframes glow {
-            0%, 100% { box-shadow: 0 0 10px rgba(255, 215, 0, 0.5); }
-            50% { box-shadow: 0 0 20px rgba(255, 215, 0, 0.8); }
-        }
-
-        /* ====== NEW: AUDIO CONTROL STYLES ====== */
-        .audio-controls-wrapper {
-            position: relative;
-        }
-
-        .audio-controls-sticky {
-            position: sticky;
-            top: 0;
-            z-index: 30;
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-            border-bottom: 1px solid rgba(255,255,255,0.1);
-        }
-
-        .audio-toggle-btn {
-            transition: all 0.3s ease;
-            border: 2px solid;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            font-weight: bold;
-            padding: 0.75rem 1.5rem;
-            border-radius: 50px;
-            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            font-size: 0.95rem;
-        }
-
-        .audio-toggle-btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
-        }
-
-        .audio-toggle-btn.active {
-            background: linear-gradient(135deg, #48c6ef 0%, #6f86d6 100%);
-            border-color: #48c6ef;
-        }
-
-        .audio-toggle-btn.muted {
-            background: linear-gradient(135deg, #666 0%, #999 100%);
-            border-color: #999;
-        }
-
-        .audio-test-btn {
-            background: linear-gradient(135deg, #10b981 0%, #34d399 100%);
-            color: white;
-            padding: 0.5rem 1rem;
-            border-radius: 25px;
-            font-weight: bold;
-            font-size: 0.85rem;
-            border: none;
-            box-shadow: 0 3px 10px rgba(16, 185, 129, 0.3);
-        }
-
-        .audio-test-btn:hover {
-            transform: translateY(-1px);
-            box-shadow: 0 4px 15px rgba(16, 185, 129, 0.4);
-        }
-
-        .audio-visualizer {
-            width: 60px;
-            height: 20px;
-            display: flex;
-            align-items: flex-end;
-            gap: 2px;
-        }
-
-        .audio-bar {
-            width: 4px;
-            background: linear-gradient(to top, #667eea, #764ba2);
-            border-radius: 2px;
-            animation: audioPulse 1.5s ease-in-out infinite;
-        }
-
-        .audio-bar:nth-child(2) { animation-delay: 0.2s; }
-        .audio-bar:nth-child(3) { animation-delay: 0.4s; }
-        .audio-bar:nth-child(4) { animation-delay: 0.6s; }
-        .audio-bar:nth-child(5) { animation-delay: 0.8s; }
-
-        @keyframes audioPulse {
-            0%, 100% { height: 4px; }
-            50% { height: 18px; }
-        }
-
-        .breath-audio-indicator {
-            position: absolute;
-            top: 10px;
-            right: 10px;
-            width: 20px;
-            height: 20px;
-            border-radius: 50%;
-            background: rgba(102, 126, 234, 0.2);
-            border: 2px solid #667eea;
-            animation: breathPulse 4s ease-in-out infinite;
-        }
-
-        @keyframes breathPulse {
-            0%, 100% { transform: scale(1); opacity: 0.5; }
-            50% { transform: scale(1.3); opacity: 1; }
-        }
-
-        .audio-tutorial-overlay {
-            position: fixed;
-            inset: 0;
-            background: rgba(0, 0, 0, 0.85);
-            backdrop-filter: blur(10px);
-            z-index: 9999;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 1rem;
-        }
-
-        .audio-tutorial-card {
-            background: linear-gradient(135deg, #1e1b4b 0%, #3730a3 50%, #6366f1 100%);
-            border-radius: 20px;
-            padding: 2rem;
-            max-width: 400px;
+        
+        html, body {
             width: 100%;
-            color: white;
-            text-align: center;
-            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
-            animation: slideInUp 0.5s ease-out;
+            height: 100%;
+            overflow: hidden;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
         }
-
-        @keyframes slideInUp {
-            from {
-                opacity: 0;
-                transform: translateY(30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
+        
+        body {
+            background: linear-gradient(to bottom, #020617, #0f172a, #020617);
         }
-
-        .audio-tutorial-step {
-            display: flex;
-            align-items: center;
-            gap: 1rem;
-            margin: 1.5rem 0;
-            padding: 1rem;
-            background: rgba(255,255,255,0.1);
-            border-radius: 12px;
-            text-align: left;
+        
+        .scroll-container::-webkit-scrollbar {
+            display: none;
         }
-
-        .audio-tutorial-step-number {
-            width: 36px;
-            height: 36px;
-            background: rgba(255,255,255,0.2);
-            border-radius: 50%;
+        
+        .scroll-container {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+            scroll-behavior: smooth;
+            -webkit-overflow-scrolling: touch;
+        }
+        
+        .container {
+            min-height: 100vh;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-weight: bold;
-            flex-shrink: 0;
+            padding: 0;
         }
-
-        .audio-feedback-popup {
-            position: fixed;
-            bottom: 100px;
+        
+        .app-wrapper {
+            width: 100%;
+            max-width: 28rem;
+            height: 100vh;
+            background: rgba(15, 23, 42, 0.5);
+            backdrop-filter: blur(40px);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            position: relative;
+            border: 1px solid rgba(30, 41, 59, 0.5);
+        }
+        
+        .bg-blur-1 {
+            position: absolute;
+            top: 0;
             left: 50%;
             transform: translateX(-50%);
-            background: rgba(0,0,0,0.8);
-            color: white;
-            padding: 1rem 1.5rem;
-            border-radius: 12px;
-            backdrop-filter: blur(10px);
-            z-index: 1000;
-            animation: fadeInUp 0.3s ease-out;
+            width: 24rem;
+            height: 24rem;
+            background: rgba(147, 51, 234, 0.1);
+            border-radius: 50%;
+            filter: blur(120px);
+            pointer-events: none;
+        }
+        
+        .bg-blur-2 {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 20rem;
+            height: 20rem;
+            background: rgba(6, 182, 212, 0.1);
+            border-radius: 50%;
+            filter: blur(100px);
+            pointer-events: none;
+        }
+        
+        .main-content {
+            flex: 1;
+            overflow-y: auto;
+        }
+        
+        .nav-bar {
+            position: relative;
+            border-top: 1px solid rgba(30, 41, 59, 0.5);
+            background: rgba(15, 23, 42, 0.9);
+            backdrop-filter: blur(24px);
+            box-shadow: 0 -20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+        
+        .nav-container {
             display: flex;
             align-items: center;
-            gap: 0.75rem;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            justify-content: space-around;
+            padding: 0.5rem;
         }
-
-        @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateX(-50%) translateY(20px);
+        
+        .nav-btn {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            background: none;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .nav-indicator {
+            position: absolute;
+            top: -0.25rem;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 3rem;
+            height: 0.25rem;
+            background: linear-gradient(to right, rgb(168, 85, 247), rgb(6, 182, 212));
+            border-radius: 9999px;
+        }
+        
+        .nav-indicator.hidden {
+            display: none;
+        }
+        
+        .nav-icon {
+            width: 1.5rem;
+            height: 1.5rem;
+            transition: all 0.3s;
+        }
+        
+        .nav-icon.active {
+            color: white;
+            transform: scale(1.1);
+        }
+        
+        .nav-icon.inactive {
+            color: rgb(100, 116, 139);
+        }
+        
+        .nav-label {
+            font-size: 0.75rem;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .nav-label.active {
+            color: white;
+        }
+        
+        .nav-label.inactive {
+            color: rgb(100, 116, 139);
+        }
+        
+        /* Content Styles */
+        .px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
+        .pb-28 { padding-bottom: 7rem; }
+        .pb-8 { padding-bottom: 2rem; }
+        .pt-8 { padding-top: 2rem; }
+        .pt-16 { padding-top: 4rem; }
+        .pb-10 { padding-bottom: 2.5rem; }
+        .mb-2 { margin-bottom: 0.5rem; }
+        .mb-4 { margin-bottom: 1rem; }
+        .mb-5 { margin-bottom: 1.25rem; }
+        .mb-6 { margin-bottom: 1.5rem; }
+        .mb-8 { margin-bottom: 2rem; }
+        .mb-10 { margin-bottom: 2.5rem; }
+        .mb-12 { margin-bottom: 3rem; }
+        .mt-2 { margin-top: 0.5rem; }
+        .mt-6 { margin-top: 1.5rem; }
+        .gap-2 { gap: 0.5rem; }
+        .gap-3 { gap: 0.75rem; }
+        .gap-4 { gap: 1rem; }
+        .gap-5 { gap: 1.25rem; }
+        
+        .text-white { color: white; }
+        .text-slate-300 { color: rgb(203, 213, 225); }
+        .text-slate-400 { color: rgb(148, 163, 184); }
+        .text-slate-500 { color: rgb(100, 116, 139); }
+        .text-slate-600 { color: rgb(71, 85, 105); }
+        .text-orange-300 { color: rgb(253, 186, 116); }
+        .text-orange-400 { color: rgb(251, 146, 60); }
+        .text-emerald-300 { color: rgb(110, 231, 183); }
+        .text-purple-400 { color: rgb(192, 132, 252); }
+        
+        .text-xs { font-size: 0.75rem; line-height: 1rem; }
+        .text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+        .text-base { font-size: 1rem; line-height: 1.5rem; }
+        .text-lg { font-size: 1.125rem; line-height: 1.75rem; }
+        .text-xl { font-size: 1.25rem; line-height: 1.75rem; }
+        .text-2xl { font-size: 1.5rem; line-height: 2rem; }
+        .text-3xl { font-size: 1.875rem; line-height: 2.25rem; }
+        .text-4xl { font-size: 2.25rem; line-height: 2.5rem; }
+        .text-5xl { font-size: 3rem; line-height: 1; }
+        
+        .font-semibold { font-weight: 600; }
+        .font-bold { font-weight: 700; }
+        
+        .uppercase { text-transform: uppercase; }
+        .italic { font-style: italic; }
+        .tracking-tight { letter-spacing: -0.025em; }
+        .tracking-wider { letter-spacing: 0.05em; }
+        .tracking-widest { letter-spacing: 0.1em; }
+        .leading-tight { line-height: 1.25; }
+        .leading-relaxed { line-height: 1.625; }
+        
+        .relative { position: relative; }
+        .absolute { position: absolute; }
+        .z-10 { z-index: 10; }
+        
+        .flex { display: flex; }
+        .flex-1 { flex: 1; }
+        .items-center { align-items: center; }
+        .items-start { align-items: flex-start; }
+        .justify-between { justify-between: space-between; }
+        .justify-center { justify-content: center; }
+        .flex-col { flex-direction: column; }
+        
+        .grid { display: grid; }
+        .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        
+        .space-y-2 > * + * { margin-top: 0.5rem; }
+        .space-y-3 > * + * { margin-top: 0.75rem; }
+        .space-y-4 > * + * { margin-top: 1rem; }
+        
+        .inline-flex { display: inline-flex; }
+        
+        .w-full { width: 100%; }
+        .w-3 { width: 0.75rem; }
+        .w-5 { width: 1.25rem; }
+        .w-6 { width: 1.5rem; }
+        .w-7 { width: 1.75rem; }
+        .w-8 { width: 2rem; }
+        .w-11 { width: 2.75rem; }
+        .w-12 { width: 3rem; }
+        .w-14 { width: 3.5rem; }
+        .w-16 { width: 4rem; }
+        .w-28 { width: 7rem; }
+        .w-32 { width: 8rem; }
+        .w-48 { width: 12rem; }
+        .w-64 { width: 16rem; }
+        
+        .h-1 { height: 0.25rem; }
+        .h-2 { height: 0.5rem; }
+        .h-3 { height: 0.75rem; }
+        .h-11 { height: 2.75rem; }
+        .h-12 { height: 3rem; }
+        .h-14 { height: 3.5rem; }
+        .h-16 { height: 4rem; }
+        .h-28 { height: 7rem; }
+        .h-32 { height: 8rem; }
+        .h-48 { height: 12rem; }
+        .h-64 { height: 16rem; }
+        .h-full { height: 100%; }
+        
+        .rounded-full { border-radius: 9999px; }
+        .rounded-xl { border-radius: 0.75rem; }
+        .rounded-2xl { border-radius: 1rem; }
+        .rounded-3xl { border-radius: 1.5rem; }
+        
+        .border { border-width: 1px; }
+        .border-2 { border-width: 2px; }
+        .border-4 { border-width: 4px; }
+        .border-t { border-top-width: 1px; }
+        
+        .shadow-lg { box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05); }
+        .shadow-xl { box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04); }
+        .shadow-2xl { box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25); }
+        
+        .overflow-hidden { overflow: hidden; }
+        
+        .text-left { text-align: left; }
+        .text-center { text-align: center; }
+        .text-right { text-align: right; }
+        
+        .mx-auto { margin-left: auto; margin-right: auto; }
+        
+        button {
+            cursor: pointer;
+            border: none;
+            background: none;
+            padding: 0;
+        }
+        
+        .card {
+            position: relative;
+            overflow: hidden;
+            border-radius: 1.5rem;
+            padding: 1.5rem;
+            transition: all 0.5s;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+        
+        .card:hover {
+            transform: scale(1.05);
+        }
+        
+        .card:active {
+            transform: scale(0.95);
+        }
+        
+        .icon-container {
+            border-radius: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            transition: all 0.5s;
+        }
+        
+        .card:hover .icon-container {
+            transform: scale(1.1) rotate(6deg);
+        }
+        
+        .progress-bar-bg {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 9999px;
+            overflow: hidden;
+        }
+        
+        .progress-bar {
+            height: 100%;
+            border-radius: 9999px;
+            transition: all 1s;
+        }
+        
+        .blur-circle {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(48px);
+        }
+        
+        @media (min-width: 640px) {
+            .container {
+                padding: 2rem;
             }
-            to {
-                opacity: 1;
-                transform: translateX(-50%) translateY(0);
+            .app-wrapper {
+                height: 844px;
+                border-radius: 2.5rem;
             }
         }
     </style>
 </head>
-<body class="bg-gray-50">
-    <div id="app" class="min-h-screen no-horizontal-scroll"></div>
+<body>
     
-    <!-- Purchase Notification Modal -->
-    <div id="purchaseModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4" style="z-index: 9999;">
-        <div class="absolute inset-0 bg-black/50 backdrop-blur-sm"></div>
-        <div class="relative bg-white rounded-3xl p-6 max-w-sm w-full shadow-2xl purchase-confirm">
-            <div class="text-center">
-                <div class="text-6xl mb-4">🎉</div>
-                <h3 class="text-xl font-bold text-gray-800 mb-3" id="purchaseTitle"></h3>
-                <p class="text-gray-600 mb-6 text-sm" id="purchaseMessage"></p>
-                <button onclick="closePurchaseModal()" class="w-full bg-gradient-to-r from-purple-600 to-pink-600 text-white py-3 rounded-2xl font-bold text-lg shadow-lg">
-                    Awesome!
-                </button>
+    <div class="container">
+        <div class="app-wrapper">
+            
+            <div class="bg-blur-1"></div>
+            <div class="bg-blur-2"></div>
+
+            <div id="mainContent" class="main-content scroll-container">
+                <!-- Content will be inserted here -->
             </div>
+
+            <div class="nav-bar">
+                <div class="nav-container">
+                    <button onclick="switchTab('home')" class="nav-btn" data-tab="home">
+                        <div class="nav-indicator"></div>
+                        <svg class="nav-icon active" stroke-width="2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+                        </svg>
+                        <span class="nav-label active">Home</span>
+                    </button>
+                    
+                    <button onclick="switchTab('courses')" class="nav-btn" data-tab="courses">
+                        <div class="nav-indicator hidden"></div>
+                        <svg class="nav-icon inactive" stroke-width="2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+                        </svg>
+                        <span class="nav-label inactive">Courses</span>
+                    </button>
+                    
+                    <button onclick="switchTab('progress')" class="nav-btn" data-tab="progress">
+                        <div class="nav-indicator hidden"></div>
+                        <svg class="nav-icon inactive" stroke-width="2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+                        </svg>
+                        <span class="nav-label inactive">Progress</span>
+                    </button>
+                    
+                    <button onclick="switchTab('profile')" class="nav-btn" data-tab="profile">
+                        <div class="nav-indicator hidden"></div>
+                        <svg class="nav-icon inactive" stroke-width="2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+                        </svg>
+                        <span class="nav-label inactive">Profile</span>
+                    </button>
+                </div>
+            </div>
+
         </div>
     </div>
 
-    <!-- Audio Tutorial Overlay (shown on first visit) -->
-    <div id="audioTutorial" class="hidden audio-tutorial-overlay">
-        <div class="audio-tutorial-card">
-            <div class="text-6xl mb-4">🎧</div>
-            <h2 class="text-2xl font-black mb-2">Welcome to MindPath Audio!</h2>
-            <p class="text-white/80 mb-6">Enhance your mindfulness practice with calming sounds</p>
-            
-            <div class="audio-tutorial-step">
-                <div class="audio-tutorial-step-number">1</div>
-                <div>
-                    <p class="font-bold">Look for the sound button</p>
-                    <p class="text-white/70 text-sm">It has a 🔊 or 🔇 icon</p>
-                </div>
-            </div>
-            
-            <div class="audio-tutorial-step">
-                <div class="audio-tutorial-step-number">2</div>
-                <div>
-                    <p class="font-bold">Tap to enable sound</p>
-                    <p class="text-white/70 text-sm">You may need to allow audio in your browser</p>
-                </div>
-            </div>
-            
-            <div class="audio-tutorial-step">
-                <div class="audio-tutorial-step-number">3</div>
-                <div>
-                    <p class="font-bold">Experience guided audio</p>
-                    <p class="text-white/70 text-sm">During breathing exercises, sound will guide your rhythm</p>
-                </div>
-            </div>
-            
-            <div class="mt-8">
-                <button onclick="closeAudioTutorial()" class="w-full bg-white text-gray-900 py-3 rounded-2xl font-bold text-lg mb-3">
-                    Got it! Let's begin
-                </button>
-                <button onclick="enableAudioAndClose()" class="w-full bg-gradient-to-r from-purple-600 to-pink-600 text-white py-3 rounded-2xl font-bold text-lg">
-                    🔊 Enable Audio Now
-                </button>
-            </div>
-        </div>
-    </div>
-    
     <script>
-        // ====== AUDIO SYSTEM ======
-        class MindPathAudio {
-            constructor() {
-                this.audioContext = null;
-                this.ambientGain = null;
-                this.breathGain = null;
-                this.oscillator = null;
-                this.isEnabled = false;
-                this.isInitialized = false;
-                this.ambientSource = null;
-                this.isPlaying = false;
-                this.breathPhase = 'inhale';
-                this.breathTimer = null;
-                this.userHasInteracted = false;
-                this.hasShownTutorial = localStorage.getItem('audioTutorialShown') === 'true';
-                
-                // Sound URLs (using public domain/CC0 sounds)
-                this.SOUND_URLS = {
-                    ambient: 'https://assets.mixkit.co/music/preview/mixkit-meditation-ambience-309.mp3',
-                    startChime: 'https://assets.mixkit.co/sfx/preview/mixkit-musical-chime-3104.mp3',
-                    completeChime: 'https://assets.mixkit.co/sfx/preview/mixkit-winning-chimes-2015.mp3',
-                    breathIn: 'https://assets.mixkit.co/sfx/preview/mixkit-wind-chimes-in-the-breeze-444.mp3',
-                    breathOut: 'https://assets.mixkit.co/sfx/preview/mixkit-bamboo-wind-chimes-2397.mp3'
-                };
-
-                this.init();
-            }
-
-            async init() {
-                // Check if audio was previously enabled
-                this.isEnabled = localStorage.getItem('audioEnabled') === 'true';
-                
-                // Create UI elements
-                this.createAudioControls();
-                
-                // Show tutorial on first visit
-                if (!this.hasShownTutorial) {
-                    setTimeout(() => {
-                        this.showTutorial();
-                    }, 1000);
-                }
-                
-                console.log("Audio system ready. Enabled:", this.isEnabled);
-            }
-
-            createAudioControls() {
-                // Audio controls will be injected into the DOM when needed
-            }
-
-            showTutorial() {
-                document.getElementById('audioTutorial').classList.remove('hidden');
-            }
-
-            closeTutorial() {
-                document.getElementById('audioTutorial').classList.add('hidden');
-                localStorage.setItem('audioTutorialShown', 'true');
-                this.hasShownTutorial = true;
-            }
-
-            enableAudioAndClose() {
-                this.closeTutorial();
-                setTimeout(() => {
-                    this.enable();
-                }, 300);
-            }
-
-            async enable() {
-                if (!this.userHasInteracted) {
-                    // Create and click a silent button to unlock audio on iOS
-                    const unlockButton = document.createElement('button');
-                    unlockButton.style.display = 'none';
-                    unlockButton.textContent = 'Unlock Audio';
-                    document.body.appendChild(unlockButton);
-                    unlockButton.click();
-                    document.body.removeChild(unlockButton);
-                    this.userHasInteracted = true;
-                }
-
-                try {
-                    if (!this.isInitialized) {
-                        this.audioContext = new (window.AudioContext || window.webkitAudioContext)();
-                        
-                        // Create audio nodes
-                        this.ambientGain = this.audioContext.createGain();
-                        this.breathGain = this.audioContext.createGain();
-                        this.ambientGain.connect(this.audioContext.destination);
-                        this.breathGain.connect(this.audioContext.destination);
-                        
-                        // Start with zero volume
-                        this.ambientGain.gain.setValueAtTime(0, this.audioContext.currentTime);
-                        this.breathGain.gain.setValueAtTime(0, this.audioContext.currentTime);
-                        
-                        this.isInitialized = true;
-                    }
-
-                    if (this.audioContext.state === 'suspended') {
-                        await this.audioContext.resume();
-                    }
-
-                    this.isEnabled = true;
-                    localStorage.setItem('audioEnabled', 'true');
-                    this.updateAudioUI();
-                    this.showAudioFeedback('Audio enabled! 🔊');
-                    
-                    // Start ambient sound if in Observe skill
-                    if (state.activeSkill?.id === 'observe' && state.screen === 'skill') {
-                        this.startAmbientSound();
-                    }
-                    
-                } catch (error) {
-                    console.error('Error enabling audio:', error);
-                    this.showAudioFeedback('Please allow audio in your browser settings');
-                }
-            }
-
-            disable() {
-                this.isEnabled = false;
-                localStorage.setItem('audioEnabled', 'false');
-                this.stopAllAudio();
-                this.updateAudioUI();
-                this.showAudioFeedback('Audio muted 🔇');
-            }
-
-            toggle() {
-                if (this.isEnabled) {
-                    this.disable();
-                } else {
-                    this.enable();
-                }
-            }
-
-            updateAudioUI() {
-                // This will be called from render function
-            }
-
-            showAudioFeedback(message) {
-                const existing = document.getElementById('audioFeedback');
-                if (existing) existing.remove();
-                
-                const feedback = document.createElement('div');
-                feedback.id = 'audioFeedback';
-                feedback.className = 'audio-feedback-popup';
-                feedback.innerHTML = `
-                    <span class="text-2xl">${this.isEnabled ? '🔊' : '🔇'}</span>
-                    <span>${message}</span>
-                `;
-                document.body.appendChild(feedback);
-                
-                setTimeout(() => {
-                    if (feedback.parentNode) {
-                        feedback.remove();
-                    }
-                }, 3000);
-            }
-
-            async startAmbientSound() {
-                if (!this.isEnabled || !this.audioContext) return;
-                
-                try {
-                    // Stop existing sound
-                    this.stopAmbientSound();
-                    
-                    // Fetch and play ambient sound
-                    const response = await fetch(this.SOUND_URLS.ambient);
-                    const arrayBuffer = await response.arrayBuffer();
-                    const audioBuffer = await this.audioContext.decodeAudioData(arrayBuffer);
-                    
-                    this.ambientSource = this.audioContext.createBufferSource();
-                    this.ambientSource.buffer = audioBuffer;
-                    this.ambientSource.loop = true;
-                    
-                    // Fade in
-                    this.ambientGain.gain.setValueAtTime(0, this.audioContext.currentTime);
-                    this.ambientSource.connect(this.ambientGain);
-                    this.ambientSource.start();
-                    
-                    this.ambientGain.gain.linearRampToValueAtTime(0.3, this.audioContext.currentTime + 2);
-                    this.isPlaying = true;
-                    
-                } catch (error) {
-                    console.warn('Could not load ambient sound:', error);
-                }
-            }
-
-            stopAmbientSound() {
-                if (this.ambientSource) {
-                    // Fade out
-                    this.ambientGain.gain.setValueAtTime(this.ambientGain.gain.value, this.audioContext.currentTime);
-                    this.ambientGain.gain.linearRampToValueAtTime(0, this.audioContext.currentTime + 1);
-                    setTimeout(() => {
-                        if (this.ambientSource) {
-                            this.ambientSource.stop();
-                            this.ambientSource = null;
-                        }
-                    }, 1100);
-                    this.isPlaying = false;
-                }
-            }
-
-            startBreathGuidedAudio(phase, duration) {
-                if (!this.isEnabled || !this.audioContext) return;
-                
-                const now = this.audioContext.currentTime;
-                const baseFreq = 220; // Calming frequency
-                
-                // Clear previous timer
-                if (this.breathTimer) clearTimeout(this.breathTimer);
-                
-                switch (phase) {
-                    case 'inhale':
-                        // Create rising tone
-                        if (this.oscillator) this.oscillator.stop();
-                        this.oscillator = this.audioContext.createOscillator();
-                        this.oscillator.type = 'sine';
-                        this.oscillator.frequency.setValueAtTime(baseFreq, now);
-                        this.oscillator.frequency.linearRampToValueAtTime(baseFreq * 1.2, now + duration);
-                        
-                        // Volume swells
-                        this.breathGain.gain.setValueAtTime(0.05, now);
-                        this.breathGain.gain.linearRampToValueAtTime(0.2, now + duration);
-                        
-                        this.oscillator.connect(this.breathGain);
-                        this.oscillator.start();
-                        
-                        // Play breath in chime
-                        this.playSound(this.SOUND_URLS.breathIn, 0.3);
-                        break;
-                        
-                    case 'exhale':
-                        // Create falling tone
-                        if (this.oscillator) {
-                            this.oscillator.frequency.setValueAtTime(baseFreq * 1.2, now);
-                            this.oscillator.frequency.linearRampToValueAtTime(baseFreq, now + duration);
-                            
-                            this.breathGain.gain.setValueAtTime(0.2, now);
-                            this.breathGain.gain.linearRampToValueAtTime(0.05, now + duration);
-                        }
-                        
-                        // Play breath out chime
-                        this.playSound(this.SOUND_URLS.breathOut, 0.3);
-                        break;
-                        
-                    case 'hold':
-                        // Maintain gentle tone
-                        if (this.oscillator) {
-                            this.breathGain.gain.setValueAtTime(0.1, now);
-                            this.breathGain.gain.linearRampToValueAtTime(0.1, now + duration);
-                        }
-                        break;
-                }
-                
-                // Schedule next phase
-                this.breathTimer = setTimeout(() => {
-                    if (phase === 'inhale') {
-                        this.startBreathGuidedAudio('exhale', 6);
-                    } else if (phase === 'exhale') {
-                        this.startBreathGuidedAudio('inhale', 4);
-                    }
-                }, duration * 1000);
-            }
-
-            stopBreathGuidedAudio() {
-                if (this.breathTimer) {
-                    clearTimeout(this.breathTimer);
-                    this.breathTimer = null;
-                }
-                
-                if (this.oscillator) {
-                    this.oscillator.stop();
-                    this.oscillator = null;
-                }
-            }
-
-            async playSound(url, volume = 0.5) {
-                if (!this.isEnabled || !this.audioContext) return;
-                
-                try {
-                    const response = await fetch(url);
-                    const arrayBuffer = await response.arrayBuffer();
-                    const audioBuffer = await this.audioContext.decodeAudioData(arrayBuffer);
-                    
-                    const source = this.audioContext.createBufferSource();
-                    const gainNode = this.audioContext.createGain();
-                    
-                    source.buffer = audioBuffer;
-                    source.connect(gainNode);
-                    gainNode.connect(this.audioContext.destination);
-                    
-                    // Smooth fade in/out
-                    gainNode.gain.setValueAtTime(0, this.audioContext.currentTime);
-                    gainNode.gain.linearRampToValueAtTime(volume, this.audioContext.currentTime + 0.05);
-                    gainNode.gain.exponentialRampToValueAtTime(0.01, this.audioContext.currentTime + 2);
-                    
-                    source.start();
-                    setTimeout(() => {
-                        source.stop();
-                    }, 3000);
-                    
-                } catch (error) {
-                    console.warn('Could not play sound:', error);
-                }
-            }
-
-            stopAllAudio() {
-                this.stopAmbientSound();
-                this.stopBreathGuidedAudio();
-            }
-
-            // Test audio with a pleasant chime
-            testAudio() {
-                if (this.isEnabled && this.audioContext) {
-                    this.playSound(this.SOUND_URLS.startChime, 0.3);
-                    this.showAudioFeedback('Audio is working! 🎵');
-                } else {
-                    this.enable();
-                }
-            }
-        }
-
-        // ====== ANTI-FREEZE SOLUTION ======
-        let textareaCache = {};
-        let renderTimeout = null;
-        
-        // ====== PERSISTENT STORAGE ======
-        function saveState() {
-            localStorage.setItem('mindpath_state', JSON.stringify(state));
-            localStorage.setItem('mindpath_journal', JSON.stringify(journalEntries));
-            localStorage.setItem('mindpath_practice_tracker', JSON.stringify(practiceTracker));
-            localStorage.setItem('mindpath_daily_checkin', JSON.stringify(dailyCheckin));
-            localStorage.setItem('mindpath_achievements', JSON.stringify(achievements));
-        }
-
-        function loadState() {
-            const savedState = localStorage.getItem('mindpath_state');
-            const savedJournal = localStorage.getItem('mindpath_journal');
-            const savedPractice = localStorage.getItem('mindpath_practice_tracker');
-            const savedCheckin = localStorage.getItem('mindpath_daily_checkin');
-            const savedAchievements = localStorage.getItem('mindpath_achievements');
-            
-            if (savedState) {
-                const parsed = JSON.parse(savedState);
-                // Merge with defaults to ensure new properties exist
-                state = { ...state, ...parsed };
-                updateDailyStreak(); // Check streak when loading
-            }
-            
-            if (savedJournal) journalEntries = JSON.parse(savedJournal);
-            if (savedPractice) practiceTracker = JSON.parse(savedPractice);
-            if (savedCheckin) dailyCheckin = JSON.parse(savedCheckin);
-            if (savedAchievements) achievements = JSON.parse(savedAchievements);
-        }
-
-        // ====== ENHANCED STATE ======
-        let state = {
-            coins: 250,
-            user: {
-                avatar: '😊',
-                theme: 'gradient',
-                level: 1,
-                xp: 0,
-                streak: 0,
-                totalPractices: 0,
-                name: 'Mindful Explorer',
-                lastPracticeDate: null,
-                consecutiveDays: 0,
-                comboMultiplier: 1
-            },
-            activeSkill: null,
-            currentStep: 'intro',
-            worksheetData: {},
-            showCoinAnimation: false,
-            coinAmount: 0,
-            screen: 'home',
-            completedSkills: [],
-            inventory: {
-                themes: ['gradient'],
-                avatars: ['😊'],
-                badges: []
-            },
-            unreadShopItems: 3,
-            purchaseHistory: [],
-            lastPurchase: null
-        };
-
-        // ====== NEW FEATURES DATA ======
-        let journalEntries = [];
-        let practiceTracker = {};
-        let dailyCheckin = {
-            lastCheckin: null,
-            streak: 0
-        };
-        let achievements = {
-            firstBadge: false,
-            fiveSkills: false,
-            tenDays: false,
-            masterCombo: false
-        };
-
-        // ====== INITIALIZE AUDIO SYSTEM ======
-        let mindPathAudio;
-        document.addEventListener('DOMContentLoaded', () => {
-            mindPathAudio = new MindPathAudio();
-        });
-
-        // ====== ANIMATION FUNCTIONS ======
-        function triggerConfetti() {
-            confetti({
-                particleCount: 100,
-                spread: 70,
-                origin: { y: 0.6 }
-            });
-        }
-
-        function triggerAchievementConfetti() {
-            confetti({
-                particleCount: 150,
-                spread: 100,
-                origin: { y: 0.6 }
-            });
-        }
-
-        // ====== DAILY STREAK SYSTEM ======
-        function updateDailyStreak() {
-            const today = new Date().toDateString();
-            const lastDate = state.user.lastPracticeDate ? new Date(state.user.lastPracticeDate).toDateString() : null;
-            
-            if (lastDate === today) return; // Already checked today
-            
-            const yesterday = new Date();
-            yesterday.setDate(yesterday.getDate() - 1);
-            const yesterdayStr = yesterday.toDateString();
-            
-            if (lastDate === yesterdayStr) {
-                // Consecutive day
-                state.user.consecutiveDays++;
-                if (state.user.consecutiveDays % 3 === 0) {
-                    state.user.comboMultiplier = Math.min(3, Math.floor(state.user.consecutiveDays / 3));
-                    showAchievement(`🔥 ${state.user.consecutiveDays}-Day Combo! ${state.user.comboMultiplier}x Coins!`);
-                }
-            } else if (lastDate && lastDate !== today) {
-                // Broken streak
-                state.user.consecutiveDays = 1;
-                state.user.comboMultiplier = 1;
-            }
-            
-            state.user.lastPracticeDate = new Date().toISOString();
-            saveState();
-        }
-
-        function checkDailyCheckin() {
-            const today = new Date().toDateString();
-            if (dailyCheckin.lastCheckin !== today) {
-                // Award bonus for daily checkin
-                earnCoins(50 * state.user.comboMultiplier);
-                dailyCheckin.streak++;
-                dailyCheckin.lastCheckin = today;
-                showPurchaseModal('Daily Check-in!', `🎯 +${50 * state.user.comboMultiplier} coins! Streak: ${dailyCheckin.streak} days`);
-                saveState();
-                return true;
-            }
-            return false;
-        }
-
-        // ====== ACHIEVEMENT SYSTEM ======
-        function checkAchievements() {
-            const completedCount = state.completedSkills.length;
-            
-            // First badge achievement
-            if (completedCount >= 1 && !achievements.firstBadge) {
-                achievements.firstBadge = true;
-                showAchievement('🏆 First Badge Unlocked!');
-            }
-            
-            // Five skills achievement
-            if (completedCount >= 5 && !achievements.fiveSkills) {
-                achievements.fiveSkills = true;
-                earnCoins(500);
-                showAchievement('🌟 5 Skills Mastered! +500 coins!');
-            }
-            
-            // Ten days streak
-            if (dailyCheckin.streak >= 10 && !achievements.tenDays) {
-                achievements.tenDays = true;
-                earnCoins(1000);
-                showAchievement('🔥 10-Day Streak! +1000 coins!');
-            }
-            
-            saveState();
-        }
-
-        function showAchievement(message) {
-            triggerAchievementConfetti();
-            setTimeout(() => {
-                showPurchaseModal('Achievement Unlocked!', message);
-            }, 500);
-        }
-
-        // ====== FULL DETAILED SKILLS (with prerequisites) ======
-        const skills = [
+        const paths = [
             {
-                id: 'observe',
-                name: 'Observe',
-                icon: '👁️',
-                color: 'from-purple-600 to-pink-600',
-                tagline: 'Watch thoughts like clouds drifting by',
-                simpleExplain: 'Notice thoughts, feelings, and sensations without trying to change or fight them',
-                experienceFirst: {
-                    title: '🧪 Try This Quick Experiment',
-                    subtitle: '30 seconds of honest effort',
-                    instructions: [
-                        'Close your eyes gently',
-                        'Try as hard as you can to stop ALL thoughts',
-                        'Force your mind to stay completely blank',
-                        'Push away every single thought that appears',
-                        'Keep trying for 30 seconds...'
-                    ],
-                    prompt: 'What actually happened? Were you able to stop thinking completely?'
-                },
-                revelation: {
-                    title: '💡 The Powerful Insight',
-                    insight: 'You just proved something profound: the harder you fight thoughts, the stronger they become.\n\nIt\'s like quicksand — struggling only pulls you deeper.\n\nThis isn\'t because your mind is broken. It happens to everyone. The brain is designed to think, just like the heart is designed to beat.\n\nThe skill isn\'t suppression — it\'s gentle observation.',
-                    analogy: {
-                        title: '🎬 Movie Theater Mind',
-                        text: 'Picture yourself in a cinema. Thoughts are scenes playing on the screen.\nYou don\'t jump up to wrestle the characters or rewrite the script.\nYou simply watch, curious and calm.\nThat\'s observing.'
-                    },
-                    skillExplained: 'Observe means becoming a neutral witness to your inner world — noticing thoughts, emotions, and body sensations as they arise and pass, without judgment or interference.'
-                },
-                modeA: {
-                    title: '❌ Fighter Mode',
-                    emoji: '🥊',
-                    steps: [
-                        'Spot a thought you don\'t like',
-                        'Immediately try to push it away',
-                        'Tell yourself "Stop thinking that!"',
-                        'Feel tension and frustration rise',
-                        'Thoughts multiply and intensify',
-                        'End up exhausted and overwhelmed'
-                    ],
-                    feeling: '😫 Draining, frustrating, endless battle'
-                },
-                modeB: {
-                    title: '✅ Observer Mode',
-                    emoji: '👁️',
-                    steps: [
-                        'Notice a thought arising',
-                        'Silently label it: "thinking" or "planning"',
-                        'Watch it like a cloud floating across the sky',
-                        'Let it drift and dissolve on its own',
-                        'Return gently to the present moment',
-                        'Feel spaciousness return'
-                    ],
-                    feeling: '😌 Light, peaceful, spacious'
-                },
-                worksheet: [
-                    { q: 'Describe what happened when you tried to force thoughts away', type: 'textarea' },
-                    { q: 'How stressful did Fighter Mode feel? (1–10)', type: 'slider', min: 1, max: 10 },
-                    { q: 'Now try Observer Mode for 1 minute — just watch thoughts pass. What was different?', type: 'textarea' },
-                    { q: 'How calm did Observer Mode feel? (1–10)', type: 'slider', min: 1, max: 10 }
-                ],
-                realWorld: {
-                    mission: 'For the next few hours, every time you notice an emotion, silently say: "I\'m noticing [emotion]"',
-                    examples: [
-                        '😤 Irritated → "Noticing irritation"',
-                        '😟 Anxious → "Noticing anxiety"',
-                        '😊 Content → "Noticing contentment"'
-                    ],
-                    trackerHint: 'Notice 5+ times today to really feel the shift'
-                },
-                badge: { emoji: '👁️', name: 'Quiet Observer', color: 'purple' },
-                prerequisite: null // First skill, no prerequisite
+                id: 'emotional',
+                title: "Emotional Regulation",
+                tagline: "Navigate what you feel",
+                icon: 'brain',
+                color: "#9333EA",
+                lessons: 12,
+                duration: "3 weeks",
+                progress: 25
             },
-            // ... [rest of the skills remain the same, truncated for brevity]
+            {
+                id: 'mindfulness',
+                title: "Mindfulness",
+                tagline: "Find presence in the now",
+                icon: 'sparkles',
+                color: "#059669",
+                lessons: 10,
+                duration: "2 weeks",
+                progress: 0
+            },
+            {
+                id: 'connection',
+                title: "Authentic Connection",
+                tagline: "Build bonds that matter",
+                icon: 'heart',
+                color: "#DC2626",
+                lessons: 14,
+                duration: "4 weeks",
+                progress: 0
+            },
+            {
+                id: 'purpose',
+                title: "Finding Fulfillment",
+                tagline: "Discover what lights you up",
+                icon: 'compass',
+                color: "#0891B2",
+                lessons: 16,
+                duration: "4 weeks",
+                progress: 0
+            }
         ];
 
-        const shopItems = [
-            { id: 'theme_ocean', name: '🌊 Ocean Calm', cost: 150, type: 'theme', value: 'ocean' },
-            { id: 'theme_sunset', name: '🌅 Sunset Glow', cost: 150, type: 'theme', value: 'sunset' },
-            { id: 'theme_forest', name: '🌲 Forest Peace', cost: 150, type: 'theme', value: 'forest' },
-            { id: 'theme_midnight', name: '🌙 Midnight Depth', cost: 200, type: 'theme', value: 'midnight' },
-            { id: 'theme_rose', name: '🌹 Rose Warmth', cost: 200, type: 'theme', value: 'rose' },
-            { id: 'avatar_zen', name: '🧘 Zen Master', cost: 75, type: 'avatar', value: '🧘' },
-            { id: 'avatar_star', name: '⭐ Shining Star', cost: 75, type: 'avatar', value: '⭐' },
-            { id: 'avatar_fire', name: '🔥 Inner Fire', cost: 100, type: 'avatar', value: '🔥' },
-            { id: 'avatar_brain', name: '🧠 Wise Mind', cost: 100, type: 'avatar', value: '🧠' },
-            { id: 'avatar_heart', name: '💖 Open Heart', cost: 100, type: 'avatar', value: '💖' },
-            { id: 'avatar_lightning', name: '⚡ Clear Focus', cost: 125, type: 'avatar', value: '⚡' },
-            { id: 'avatar_crown', name: '👑 Mastery', cost: 150, type: 'avatar', value: '👑' }
-        ];
+        const icons = {
+            brain: '<path stroke-linecap="round" stroke-linejoin="round" d="M9.75 3.104v5.714a2.25 2.25 0 01-.659 1.591L5 14.5M9.75 3.104c-.251.023-.501.05-.75.082m.75-.082a24.301 24.301 0 014.5 0m0 0v5.714c0 .597.237 1.17.659 1.591L19.8 15.3M14.25 3.104c.251.023.501.05.75.082M19.8 15.3l-1.57.393A9.065 9.065 0 0112 15a9.065 9.065 0 00-6.23-.693L5 14.5m14.8.8l1.402 1.402c1.232 1.232.65 3.318-1.067 3.611A48.309 48.309 0 0112 21c-2.773 0-5.491-.235-8.135-.687-1.718-.293-2.3-2.379-1.067-3.61L5 14.5"/>',
+            sparkles: '<path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 00-2.456 2.456zM16.894 20.567L16.5 21.75l-.394-1.183a2.25 2.25 0 00-1.423-1.423L13.5 18.75l1.183-.394a2.25 2.25 0 001.423-1.423l.394-1.183.394 1.183a2.25 2.25 0 001.423 1.423l1.183.394-1.183.394a2.25 2.25 0 00-1.423 1.423z"/>',
+            heart: '<path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z"/>',
+            compass: '<path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"/>',
+            flame: '<path stroke-linecap="round" stroke-linejoin="round" d="M15.362 5.214A8.252 8.252 0 0112 21 8.25 8.25 0 016.038 7.048 8.287 8.287 0 009 9.6a8.983 8.983 0 013.361-6.867 8.21 8.21 0 003 2.48z"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 18a3.75 3.75 0 00.495-7.467 5.99 5.99 0 00-1.925 3.546 5.974 5.974 0 01-2.133-1A3.75 3.75 0 0012 18z"/>',
+            star: '<path stroke-linecap="round" stroke-linejoin="round" d="M11.48 3.499a.562.562 0 011.04 0l2.125 5.111a.563.563 0 00.475.345l5.518.442c.499.04.701.663.321.988l-4.204 3.602a.563.563 0 00-.182.557l1.285 5.385a.562.562 0 01-.84.61l-4.725-2.885a.563.563 0 00-.586 0L6.982 20.54a.562.562 0 01-.84-.61l1.285-5.386a.562.562 0 00-.182-.557l-4.204-3.602a.563.563 0 01.321-.988l5.518-.442a.563.563 0 00.475-.345L11.48 3.5z"/>',
+            bookopen: '<path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>',
+            arrowright: '<path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/>'
+        };
 
-        // ====== OPTIMIZED FUNCTIONS ======
-        function updateState(newState) {
-            state = { ...state, ...newState };
-            if (renderTimeout) clearTimeout(renderTimeout);
-            renderTimeout = setTimeout(() => {
-                render();
-                saveState();
-            }, 16);
+        function getIcon(iconName, extraClass = '', strokeWidth = '2') {
+            return `<svg class="w-full h-full ${extraClass}" stroke-width="${strokeWidth}" fill="none" stroke="currentColor" viewBox="0 0 24 24">${icons[iconName]}</svg>`;
         }
 
-        // OPTIMIZED: Local cache only - NO RE-RENDER on typing
-        function updateWorksheetData(key, value) {
-            textareaCache[key] = value;
-        }
-
-        // NEW: Sync cached data to state
-        function syncWorksheetData() {
-            if (Object.keys(textareaCache).length > 0) {
-                updateState({ 
-                    worksheetData: { ...state.worksheetData, ...textareaCache } 
-                });
-            }
-        }
-
-        // NEW: Get current value
-        function getWorksheetValue(key) {
-            return textareaCache[key] || state.worksheetData[key] || '';
-        }
-
-        function earnCoins(amount) {
-            const bonusAmount = amount * state.user.comboMultiplier;
-            updateState({
-                coinAmount: bonusAmount,
-                showCoinAnimation: true,
-                coins: state.coins + bonusAmount,
-                user: { ...state.user, xp: state.user.xp + bonusAmount * 2 }
-            });
-            setTimeout(() => updateState({ showCoinAnimation: false }), 1500);
-        }
-
-        function showPurchaseModal(title, message) {
-            document.getElementById('purchaseTitle').textContent = title;
-            document.getElementById('purchaseMessage').textContent = message;
-            document.getElementById('purchaseModal').classList.remove('hidden');
-        }
-
-        function closePurchaseModal() {
-            document.getElementById('purchaseModal').classList.add('hidden');
-        }
-
-        function closeAudioTutorial() {
-            if (mindPathAudio) {
-                mindPathAudio.closeTutorial();
-            }
-        }
-
-        function enableAudioAndClose() {
-            if (mindPathAudio) {
-                mindPathAudio.enableAudioAndClose();
-            }
-        }
-
-        function buyItem(item) {
-            if (isOwned(item)) {
-                if (item.type === 'theme') {
-                    updateState({ user: { ...state.user, theme: item.value } });
-                    showPurchaseModal('Theme Equipped!', `You're now using the ${item.name} theme.`);
-                }
-                if (item.type === 'avatar') {
-                    updateState({ user: { ...state.user, avatar: item.value } });
-                    showPurchaseModal('Avatar Equipped!', `You're now using the ${item.name} avatar.`);
-                }
-                return true;
-            }
-
-            if (state.coins >= item.cost) {
-                updateState({ 
-                    coins: state.coins - item.cost,
-                    lastPurchase: item,
-                    purchaseHistory: [...state.purchaseHistory, {
-                        ...item,
-                        date: new Date().toISOString()
-                    }]
-                });
-                
-                if (item.type === 'theme') {
-                    updateState({
-                        inventory: { ...state.inventory, themes: [...state.inventory.themes, item.value] },
-                        user: { ...state.user, theme: item.value }
-                    });
-                } else if (item.type === 'avatar') {
-                    updateState({
-                        inventory: { ...state.inventory, avatars: [...state.inventory.avatars, item.value] },
-                        user: { ...state.user, avatar: item.value }
-                    });
-                }
-                
-                if (state.unreadShopItems > 0) {
-                    updateState({ unreadShopItems: state.unreadShopItems - 1 });
-                }
-                
-                showPurchaseModal('Purchase Successful!', `You bought ${item.name} for ${item.cost} coins. Enjoy your new item!`);
-                return true;
-            } else {
-                const needed = item.cost - state.coins;
-                showPurchaseModal('Not Enough Coins', `You need ${needed} more coins to purchase ${item.name}. Complete more mindfulness practices to earn coins!`);
-                return false;
-            }
-        }
-
-        function isOwned(item) {
-            return item.type === 'theme' ? state.inventory.themes.includes(item.value) : state.inventory.avatars.includes(item.value);
-        }
-
-        // ====== FIXED: Scroll before state update ======
-        function startSkill(id) {
-            // FIX: Scroll to top immediately BEFORE state update
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-            
-            const skill = skills.find(s => s.id === id);
-            if (skill) {
-                // Check if skill is locked
-                if (skill.prerequisite && !state.completedSkills.includes(skill.prerequisite)) {
-                    showPurchaseModal('Skill Locked', `Complete "${skills.find(s => s.id === skill.prerequisite)?.name}" first to unlock this skill!`);
-                    return;
-                }
-                
-                // Clear cache when starting new skill
-                textareaCache = {};
-                
-                updateState({
-                    activeSkill: skill,
-                    currentStep: 'intro',
-                    worksheetData: {},
-                    screen: 'skill'
-                });
-            }
-        }
-
-        function handleShopItem(id) {
-            const item = shopItems.find(i => i.id === id);
-            if (item) {
-                buyItem(item);
-            }
-        }
-
-        // ====== FIXED: Scroll to top on step change ======
-        function completeStep() {
-            const steps = ['intro', 'experience', 'revelation', 'modeA', 'modeB', 'worksheet', 'mission', 'complete'];
-            const currentIndex = steps.indexOf(state.currentStep);
-
-            // Sync any unsaved worksheet data before moving steps
-            syncWorksheetData();
-
-            const rewards = { intro: 10, experience: 15, revelation: 20, modeA: 10, modeB: 25, worksheet: 40, mission: 100 };
-            if (rewards[state.currentStep]) {
-                const baseReward = rewards[state.currentStep];
-                const comboReward = baseReward * state.user.comboMultiplier;
-                earnCoins(comboReward);
-            }
-
-            if (state.currentStep === 'mission' && state.activeSkill && !state.completedSkills.includes(state.activeSkill.id)) {
-                const badge = state.activeSkill.badge;
-                updateState({
-                    completedSkills: [...state.completedSkills, state.activeSkill.id],
-                    inventory: { ...state.inventory, badges: [...state.inventory.badges, badge] },
-                    user: { ...state.user, totalPractices: state.user.totalPractices + 1, level: Math.floor((state.user.totalPractices + 1) / 3) + 1 }
-                });
-                
-                // Save journal entry
-                journalEntries.push({
-                    skill: state.activeSkill.name,
-                    date: new Date().toISOString(),
-                    responses: state.worksheetData
-                });
-                
-                // Trigger celebration
-                triggerConfetti();
-                
-                // Check achievements
-                checkAchievements();
-            }
-
-            if (currentIndex < steps.length - 1) {
-                updateState({ currentStep: steps[currentIndex + 1] });
-                // FIX: Scroll to top when changing steps
-                setTimeout(() => {
-                    window.scrollTo({ top: 0, behavior: 'smooth' });
-                }, 50);
-            }
-        }
-
-        // ====== NEW: Practice tracker functions ======
-        function togglePracticeCheck(skillId, index) {
-            if (!practiceTracker[skillId]) practiceTracker[skillId] = [];
-            if (practiceTracker[killId][index]) {
-                practiceTracker[skillId][index] = false;
-            } else {
-                practiceTracker[skillId][index] = true;
-                // Award small bonus for each practice
-                earnCoins(5 * state.user.comboMultiplier);
-            }
-            saveState();
-            render();
-        }
-
-        function getPracticeChecks(skillId) {
-            return practiceTracker[skillId] || Array(12).fill(false);
-        }
-
-        // ====== NEW: Quick practice mode ======
-        function getRandomPractice() {
-            if (state.completedSkills.length === 0) return null;
-            const randomSkillId = state.completedSkills[Math.floor(Math.random() * state.completedSkills.length)];
-            return skills.find(s => s.id === randomSkillId);
-        }
-
-        // ====== NEW: Share progress ======
-        function shareProgress() {
-            const progress = {
-                skills: state.completedSkills.length,
-                total: skills.length,
-                level: state.user.level,
-                streak: dailyCheckin.streak,
-                coins: state.coins
-            };
-            
-            const shareText = `🎯 I've mastered ${progress.skills}/7 mindfulness skills on MindPath! Level ${progress.level}, ${progress.streak}-day streak, ${progress.coins} coins earned. Try it yourself!`;
-            
-            if (navigator.share) {
-                navigator.share({
-                    title: 'My Mindfulness Progress',
-                    text: shareText,
-                    url: window.location.href
-                });
-            } else {
-                navigator.clipboard.writeText(shareText);
-                showPurchaseModal('Copied to Clipboard!', 'Share your progress with friends!');
-            }
-        }
-
-        // ====== FIXED: Scroll to top on navigation ======
-        function navigateTo(screen) {
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-            updateState({ screen });
-        }
-
-        // ====== AUDIO CONTROL FUNCTIONS ======
-        function toggleAudio() {
-            if (mindPathAudio) {
-                mindPathAudio.toggle();
-                render(); // Update UI
-            }
-        }
-
-        function testAudio() {
-            if (mindPathAudio) {
-                mindPathAudio.testAudio();
-            }
-        }
-
-        // Start guided breathing audio for Observe skill
-        function startGuidedBreathing() {
-            if (mindPathAudio && mindPathAudio.isEnabled) {
-                mindPathAudio.startBreathGuidedAudio('inhale', 4);
-                showPurchaseModal('Guided Breathing Started', 'Follow the sound waves: rising for inhale, falling for exhale.');
-            } else {
-                showPurchaseModal('Enable Audio First', 'Tap the 🔊 button to enable audio for guided breathing.');
-            }
-        }
-
-        function stopGuidedBreathing() {
-            if (mindPathAudio) {
-                mindPathAudio.stopBreathGuidedAudio();
-            }
-        }
-
-        // ====== ENHANCED RENDER FUNCTIONS WITH AUDIO ======
-        function renderAudioControls() {
-            const isAudioEnabled = mindPathAudio?.isEnabled || false;
-            const isAudioPlaying = mindPathAudio?.isPlaying || false;
+        function renderHome() {
+            const firstPath = paths[0];
+            const otherPaths = paths.slice(1);
             
             return `
-                <div class="audio-controls-sticky bg-white/90 rounded-b-2xl p-4 mb-4">
-                    <div class="flex items-center justify-between">
-                        <div class="flex items-center gap-3">
-                            <button onclick="toggleAudio()" 
-                                    class="audio-toggle-btn ${isAudioEnabled ? 'active' : 'muted'}">
-                                <span class="text-xl">${isAudioEnabled ? '🔊' : '🔇'}</span>
-                                <span class="hidden sm:inline">${isAudioEnabled ? 'Sound On' : 'Sound Off'}</span>
-                            </button>
-                            ${isAudioEnabled ? `
-                                <button onclick="testAudio()" class="audio-test-btn">
-                                    Test Sound
-                                </button>
-                            ` : ''}
-                        </div>
-                        ${isAudioEnabled ? `
-                            <div class="flex items-center gap-2">
-                                <div class="audio-visualizer">
-                                    <div class="audio-bar"></div>
-                                    <div class="audio-bar"></div>
-                                    <div class="audio-bar"></div>
-                                    <div class="audio-bar"></div>
-                                    <div class="audio-bar"></div>
-                                </div>
-                                <span class="text-sm text-green-600 font-bold">Audio Active</span>
+                <div class="relative px-6 pt-16 pb-10">
+                    <div class="absolute" style="top: 0; right: 0; width: 16rem; height: 16rem; background: rgba(168, 85, 247, 0.2); border-radius: 50%; filter: blur(48px); animation: pulse-glow 3s ease-in-out infinite;"></div>
+                    <div class="absolute" style="bottom: 0; left: 0; width: 12rem; height: 12rem; background: rgba(6, 182, 212, 0.2); border-radius: 50%; filter: blur(48px);"></div>
+                    
+                    <div class="relative z-10">
+                        <div class="inline-flex items-center gap-3" style="padding: 0.75rem 1.25rem; border-radius: 1rem; margin-bottom: 2rem; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25); background: linear-gradient(to right, rgba(249, 115, 22, 0.15), rgba(239, 68, 68, 0.1)); border: 1px solid rgba(249, 115, 22, 0.3);">
+                            <div class="w-11 h-11 rounded-xl flex items-center justify-center shadow-lg" style="background: linear-gradient(to bottom right, rgb(249, 115, 22), rgb(239, 68, 68));">
+                                <div style="width: 1.5rem; height: 1.5rem; color: white;">${getIcon('flame', '', '2.5')}</div>
                             </div>
-                        ` : `
-                            <span class="text-sm text-gray-600">Tap 🔊 to enable</span>
-                        `}
-                    </div>
-                    ${state.activeSkill?.id === 'observe' && state.screen === 'skill' ? `
-                        <div class="mt-3 pt-3 border-t border-gray-200">
-                            <div class="flex items-center justify-between">
-                                <div>
-                                    <p class="text-sm font-bold text-gray-700">🎧 Guided Breathing</p>
-                                    <p class="text-xs text-gray-600">Sound-enhanced mindfulness</p>
-                                </div>
-                                <button onclick="startGuidedBreathing()" 
-                                        class="px-4 py-2 bg-gradient-to-r from-purple-500 to-pink-500 text-white rounded-xl font-bold text-sm">
-                                    Start Guide
-                                </button>
+                            <div>
+                                <div class="text-orange-400 text-xs font-semibold uppercase tracking-wider">Streak</div>
+                                <div class="text-white text-xl font-bold">7 days strong</div>
                             </div>
                         </div>
-                    ` : ''}
-                </div>
-            `;
-        }
-
-        function renderBottomNav() {
-            const isSkill = state.screen === 'skill';
-            return `
-                <div class="bottom-nav fixed bottom-0 left-0 right-0 z-40">
-                    <div class="max-w-md mx-auto flex items-center justify-around py-3">
-                        <button onclick="navigateTo('home')" class="flex flex-col items-center gap-1 px-6 py-2 transition-smooth">
-                            <div class="text-2xl">🏠</div>
-                            <span class="text-xs font-medium ${state.screen === 'home' ? 'text-purple-600 font-bold' : 'text-gray-600'}">Home</span>
-                        </button>
-                        <button onclick="navigateTo('home')" class="flex flex-col items-center gap-1 px-6 py-2 transition-smooth">
-                            <div class="text-2xl">${isSkill ? '🎯' : '🧠'}</div>
-                            <span class="text-xs font-bold text-purple-600">Skills</span>
-                        </button>
-                        <button onclick="navigateTo('shop')" class="flex flex-col items-center gap-1 px-6 py-2 relative transition-smooth">
-                            ${state.unreadShopItems > 0 ? `<span class="nav-badge">${state.unreadShopItems}</span>` : ''}
-                            <div class="text-2xl">🛍️</div>
-                            <span class="text-xs font-medium ${state.screen === 'shop' ? 'text-purple-600 font-bold' : 'text-gray-600'}">Shop</span>
-                        </button>
-                        <button onclick="navigateTo('profile')" class="flex flex-col items-center gap-1 px-6 py-2 relative transition-smooth">
-                            ${state.inventory.badges.length > 0 ? `<span class="nav-badge">${state.inventory.badges.length}</span>` : ''}
-                            <div class="text-2xl">👤</div>
-                            <span class="text-xs font-medium ${state.screen === 'profile' ? 'text-purple-600 font-bold' : 'text-gray-600'}">Profile</span>
-                        </button>
-                    </div>
-                </div>
-            `;
-        }
-
-        // ====== ENHANCED RENDER FUNCTIONS ======
-        function renderHomeScreen() {
-            const themeClass = `theme-${state.user.theme}`;
-            const completed = state.completedSkills.length;
-            const progress = Math.round((completed / skills.length) * 100);
-            const randomPractice = getRandomPractice();
-            const today = new Date().toDateString();
-            const showDailyCheckin = dailyCheckin.lastCheckin !== today;
-            const isAudioEnabled = mindPathAudio?.isEnabled || false;
-
-            return `
-                <div class="min-h-screen ${themeClass} safe-top pb-20">
-                    <div class="max-w-md mx-auto p-5">
-                        <!-- Audio Controls at Top -->
-                        ${renderAudioControls()}
                         
-                        <div class="flex justify-between items-center mb-6">
-                            <div class="flex items-center gap-4">
-                                <div class="w-14 h-14 rounded-full bg-white/20 flex items-center justify-center text-3xl animate-float">
-                                    ${state.user.avatar}
+                        <h1 class="text-white text-5xl font-bold mb-4 leading-tight tracking-tight">
+                            Welcome<br/>back
+                        </h1>
+                        <p class="text-slate-300 text-lg leading-relaxed">
+                            A journey back to who<br/>you truly are.
+                        </p>
+                    </div>
+                </div>
+
+                ${firstPath.progress > 0 ? `
+                <div class="px-6 pb-8">
+                    <h2 class="text-slate-400 text-xs font-bold mb-5 uppercase tracking-widest">
+                        Continue Learning
+                    </h2>
+                    
+                    <button class="w-full text-left card" style="padding: 1.75rem; background: linear-gradient(135deg, ${firstPath.color}25 0%, ${firstPath.color}15 100%); border: 2px solid ${firstPath.color}50;">
+                        <div class="relative z-10">
+                            <div class="flex items-start justify-between mb-6">
+                                <div class="flex items-start gap-5 flex-1">
+                                    <div class="icon-container" style="width: 4rem; height: 4rem; background: ${firstPath.color}; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);">
+                                        <div style="width: 2rem; height: 2rem; color: white;">${getIcon(firstPath.icon, '', '2')}</div>
+                                    </div>
+                                    
+                                    <div class="flex-1">
+                                        <h3 class="text-white text-xl font-bold mb-2">
+                                            ${firstPath.title}
+                                        </h3>
+                                        <p class="text-slate-300 text-sm leading-relaxed mb-4">
+                                            Lesson 3 of ${firstPath.lessons}
+                                        </p>
+                                    </div>
                                 </div>
-                                <div>
-                                    <p class="text-white/90 text-sm">Welcome back,</p>
-                                    <h2 class="text-white font-bold text-lg">${state.user.name}</h2>
-                                    <p class="text-white/80 text-xs">Level ${state.user.level} • ${state.user.xp} XP</p>
+                                
+                                <div class="w-12 h-12 rounded-full flex items-center justify-center" style="background: rgba(168, 85, 247, 0.3);">
+                                    <div style="width: 1.5rem; height: 1.5rem; color: rgb(192, 132, 252);">${getIcon('arrowright', '', '2.5')}</div>
                                 </div>
                             </div>
-                            <div class="bg-white/20 px-4 py-2 rounded-full flex items-center gap-2">
-                                <span class="text-xl">🪙</span>
-                                <span class="text-white font-bold text-lg">${state.coins}</span>
-                                ${state.user.comboMultiplier > 1 ? `<span class="text-xs bg-yellow-500 text-white px-2 py-1 rounded-full">${state.user.comboMultiplier}x</span>` : ''}
+                            
+                            <div class="space-y-3">
+                                <div class="flex items-center justify-between text-sm">
+                                    <span class="font-semibold text-purple-400">
+                                        ${firstPath.progress}% Complete
+                                    </span>
+                                    <span class="text-slate-400">
+                                        ${Math.round(firstPath.lessons * firstPath.progress / 100)} / ${firstPath.lessons} done
+                                    </span>
+                                </div>
+                                <div class="progress-bar-bg" style="height: 0.75rem;">
+                                    <div class="progress-bar" style="width: ${firstPath.progress}%; background: ${firstPath.color}"></div>
+                                </div>
                             </div>
                         </div>
+                    </button>
+                </div>
+                ` : ''}
 
-                        ${showDailyCheckin ? `
-                            <div class="mb-6">
-                                <button onclick="checkDailyCheckin()" class="w-full bg-gradient-to-r from-yellow-500 to-orange-500 text-white rounded-2xl p-4 flex items-center justify-between">
-                                    <div class="flex items-center gap-3">
-                                        <div class="text-3xl">🔥</div>
-                                        <div>
-                                            <p class="font-bold text-lg">Daily Check-in</p>
-                                            <p class="text-white/80 text-sm">Tap for bonus coins!</p>
+                <div class="px-6 pb-8">
+                    <h2 class="text-slate-400 text-xs font-bold mb-5 uppercase tracking-widest">
+                        Explore Paths
+                    </h2>
+                    
+                    <div class="space-y-4">
+                        ${otherPaths.slice(0, 2).map(path => `
+                            <button class="w-full text-left card" style="background: linear-gradient(135deg, ${path.color}15 0%, ${path.color}08 100%); border: 1px solid ${path.color}30;">
+                                <div class="flex items-center gap-4">
+                                    <div class="icon-container" style="width: 3.5rem; height: 3.5rem; background: ${path.color};">
+                                        <div style="width: 1.75rem; height: 1.75rem; color: white;">${getIcon(path.icon, '', '2')}</div>
+                                    </div>
+                                    
+                                    <div class="flex-1">
+                                        <h3 class="text-white text-lg font-bold mb-1">
+                                            ${path.title}
+                                        </h3>
+                                        <p class="text-slate-400 text-sm">
+                                            ${path.lessons} lessons • ${path.duration}
+                                        </p>
+                                    </div>
+                                    
+                                    <div style="width: 1.25rem; height: 1.25rem; color: rgb(71, 85, 105);">${getIcon('arrowright', '', '2')}</div>
+                                </div>
+                            </button>
+                        `).join('')}
+                    </div>
+
+                    <button onclick="switchTab('courses')" class="w-full mt-6 rounded-2xl text-center" style="padding: 1.25rem; transition: all 0.3s; background: rgba(30, 41, 59, 0.5); border: 1px solid rgba(51, 65, 85, 0.5);">
+                        <div class="flex items-center justify-center gap-3">
+                            <span class="text-white font-bold text-base">View All Courses</span>
+                            <div style="width: 1.25rem; height: 1.25rem; color: rgb(148, 163, 184);">${getIcon('arrowright', '', '2')}</div>
+                        </div>
+                        <p class="text-slate-500 text-sm mt-2">${paths.length} paths available</p>
+                    </button>
+                </div>
+
+                <div class="px-6 pb-28">
+                    <div class="relative overflow-hidden rounded-3xl shadow-2xl" style="padding: 1.75rem; background: linear-gradient(to bottom right, rgba(51, 65, 85, 0.15), rgba(30, 41, 59, 0.1)); border: 1px solid rgba(71, 85, 105, 0.2);">
+                        <div class="absolute" style="top: 0; right: 0; width: 8rem; height: 8rem; background: rgba(59, 130, 246, 0.1); border-radius: 50%; filter: blur(48px);"></div>
+                        <h3 class="text-slate-400 text-xs font-bold mb-5 uppercase tracking-widest">
+                            Our Philosophy
+                        </h3>
+                        
+                        <p class="text-slate-300 text-base leading-relaxed mb-6">
+                            True wellbeing comes from living authentically—being who you really are, 
+                            connecting deeply with others, and having the inner resources to navigate life challenges.
+                        </p>
+                        
+                        <div class="pt-5" style="border-top: 1px solid rgba(51, 65, 85, 0.5);">
+                            <p class="text-slate-500 text-sm leading-relaxed italic">
+                                This is deep work. Take your time.<br/>You are exactly where you need to be.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderCourses() {
+            return `
+                <div class="px-6 pb-28 pt-8">
+                    <div class="mb-8">
+                        <h2 class="text-white text-4xl font-bold mb-2 tracking-tight">
+                            All Courses
+                        </h2>
+                        <p class="text-slate-400 text-base">
+                            Choose your path to growth
+                        </p>
+                    </div>
+                    
+                    <div class="grid grid-cols-2 gap-4">
+                        ${paths.map(path => `
+                            <button class="text-left card h-full" style="background: linear-gradient(135deg, ${path.color}20 0%, ${path.color}10 100%); border: 1px solid ${path.color}40;">
+                                <div class="relative z-10">
+                                    <div class="icon-container mb-5" style="width: 3.5rem; height: 3.5rem; background: ${path.color};">
+                                        <div style="width: 1.75rem; height: 1.75rem; color: white;">${getIcon(path.icon, '', '2')}</div>
+                                    </div>
+                                    
+                                    <h3 class="text-white text-lg font-bold mb-2 leading-tight">
+                                        ${path.title}
+                                    </h3>
+                                    
+                                    <div class="flex items-center gap-2 text-xs text-slate-400 mb-4">
+                                        <div style="width: 0.75rem; height: 0.75rem;">${getIcon('bookopen')}</div>
+                                        <span>${path.lessons} lessons</span>
+                                    </div>
+                                    
+                                    ${path.progress > 0 ? `
+                                        <div class="space-y-2">
+                                            <div class="flex items-center justify-between">
+                                                <span class="text-xs font-semibold text-purple-400">
+                                                    ${path.progress}% done
+                                                </span>
+                                            </div>
+                                            <div class="progress-bar-bg" style="height: 0.5rem;">
+                                                <div class="progress-bar" style="width: ${path.progress}%; background: ${path.color}"></div>
+                                            </div>
                                         </div>
+                                    ` : `
+                                        <div class="text-xs font-semibold text-center text-white" style="padding: 0.5rem 0.75rem; border-radius: 0.75rem; background: ${path.color}40;">
+                                            Start Now
+                                        </div>
+                                    `}
+                                </div>
+                            </button>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderProgress() {
+            return `
+                <div class="px-6 pb-28 pt-8">
+                    <div class="mb-8">
+                        <h2 class="text-white text-4xl font-bold mb-2 tracking-tight">
+                            Your Progress
+                        </h2>
+                        <p class="text-slate-400 text-base">
+                            Track your journey
+                        </p>
+                    </div>
+                    
+                    <div class="grid grid-cols-2 gap-4 mb-10">
+                        <div class="relative overflow-hidden rounded-3xl text-center shadow-2xl" style="padding: 1.5rem; background: linear-gradient(to bottom right, rgba(249, 115, 22, 0.2), rgba(239, 68, 68, 0.1)); border: 1px solid rgba(249, 115, 22, 0.3);">
+                            <div class="w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-xl" style="background: linear-gradient(to bottom right, rgb(249, 115, 22), rgb(239, 68, 68));">
+                                <div style="width: 2rem; height: 2rem; color: white;">${getIcon('flame', '', '2.5')}</div>
+                            </div>
+                            <div class="text-white text-5xl font-bold mb-2">7</div>
+                            <div class="text-orange-300 text-sm font-semibold">Day Streak</div>
+                        </div>
+                        
+                        <div class="relative overflow-hidden rounded-3xl text-center shadow-2xl" style="padding: 1.5rem; background: linear-gradient(to bottom right, rgba(16, 185, 129, 0.2), rgba(20, 184, 166, 0.1)); border: 1px solid rgba(16, 185, 129, 0.3);">
+                            <div class="w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-xl" style="background: linear-gradient(to bottom right, rgb(16, 185, 129), rgb(20, 184, 166));">
+                                <svg style="width: 2rem; height: 2rem; color: white;" stroke-width="2.5" fill="white" stroke="currentColor" viewBox="0 0 24 24">
+                                    ${icons.star}
+                                </svg>
+                            </div>
+                            <div class="text-white text-5xl font-bold mb-2">3</div>
+                            <div class="text-emerald-300 text-sm font-semibold">Lessons Done</div>
+                        </div>
+                    </div>
+
+                    <h3 class="text-slate-400 text-xs font-bold mb-5 uppercase tracking-widest">
+                        Course Progress
+                    </h3>
+                    
+                    <div class="space-y-4">
+                        ${paths.map(path => `
+                            <div class="relative overflow-hidden rounded-3xl shadow-xl" style="padding: 1.5rem; background: linear-gradient(135deg, ${path.color}15 0%, ${path.color}08 100%); border: 1px solid ${path.color}30;">
+                                <div class="flex items-center gap-4 mb-5">
+                                    <div class="w-14 h-14 rounded-2xl flex items-center justify-center shadow-lg" style="background: ${path.color};">
+                                        <div style="width: 1.75rem; height: 1.75rem; color: white;">${getIcon(path.icon, '', '2')}</div>
+                                    </div>
+                                    <div class="flex-1">
+                                        <div class="text-white text-base font-bold mb-1">${path.title}</div>
+                                        <div class="text-slate-400 text-sm">${path.lessons} lessons total</div>
                                     </div>
                                     <div class="text-right">
-                                        <p class="font-black text-xl">+${50 * state.user.comboMultiplier} 🪙</p>
-                                        <p class="text-xs opacity-80">${dailyCheckin.streak} day streak</p>
-                                    </div>
-                                </button>
-                            </div>
-                        ` : ''}
-
-                        <div class="grid grid-cols-2 gap-3 mb-6">
-                            <div class="bg-white/20 rounded-2xl p-4 text-center">
-                                <p class="text-3xl font-bold text-white">${completed}/${skills.length}</p>
-                                <p class="text-white/80 text-xs mt-1">Skills Mastered</p>
-                            </div>
-                            <div class="bg-white/20 rounded-2xl p-4 text-center">
-                                <div class="flex items-center justify-center gap-2">
-                                    <p class="text-3xl font-bold text-white ${state.user.consecutiveDays >= 3 ? 'streak-flame' : ''}">${state.user.consecutiveDays}</p>
-                                    ${state.user.consecutiveDays >= 3 ? `<span class="text-2xl">🔥</span>` : ''}
-                                </div>
-                                <p class="text-white/80 text-xs mt-1">Day Streak</p>
-                            </div>
-                        </div>
-
-                        ${!isAudioEnabled ? `
-                            <div class="mb-6 bg-gradient-to-r from-purple-500/20 to-pink-500/20 rounded-2xl p-4 border-2 border-purple-300/30">
-                                <div class="flex items-center gap-3">
-                                    <div class="text-3xl">🎧</div>
-                                    <div>
-                                        <p class="text-white font-bold">Try Audio-Enhanced Practice!</p>
-                                        <p class="text-white/80 text-sm">Tap the 🔊 button above to enable calming sounds</p>
-                                    </div>
-                                    <button onclick="toggleAudio()" class="ml-auto bg-white/20 px-4 py-2 rounded-xl text-white font-bold text-sm">
-                                        Enable
-                                    </button>
-                                </div>
-                            </div>
-                        ` : ''}
-
-                        <div class="bg-white/20 rounded-2xl p-5 mb-6">
-                            <div class="flex justify-between text-white mb-2">
-                                <p class="font-bold text-sm">Journey Progress</p>
-                                <p class="font-bold text-sm">${progress}%</p>
-                            </div>
-                            <div class="h-3 bg-white/30 rounded-full overflow-hidden">
-                                <div class="h-full bg-gradient-to-r from-emerald-400 to-teal-500 rounded-full transition-all duration-1000" style="width: ${progress}%"></div>
-                            </div>
-                        </div>
-
-                        ${randomPractice ? `
-                            <div class="mb-6">
-                                <div class="bg-white/20 rounded-2xl p-4">
-                                    <div class="flex justify-between items-center mb-3">
-                                        <h3 class="text-white font-bold text-lg">📝 Today's Practice</h3>
-                                        <span class="text-xs bg-purple-500 text-white px-2 py-1 rounded-full">Quick Review</span>
-                                    </div>
-                                    <div class="bg-white/30 rounded-xl p-3 mb-3">
-                                        <p class="text-white font-bold mb-1">${randomPractice.name}</p>
-                                        <p class="text-white/80 text-sm">${randomPractice.realWorld.mission}</p>
-                                    </div>
-                                    <button onclick="startSkill('${randomPractice.id}')" class="w-full bg-white/30 text-white py-2 rounded-xl text-sm font-bold">
-                                        Practice Again
-                                    </button>
-                                </div>
-                            </div>
-                        ` : ''}
-
-                        <div class="flex justify-between items-center mb-4">
-                            <h3 class="text-white font-bold text-xl">7 Core Mindfulness Skills</h3>
-                            <button onclick="shareProgress()" class="text-white/80 text-sm bg-white/20 px-3 py-1 rounded-full">
-                                Share Progress
-                            </button>
-                        </div>
-                        <div class="space-y-3">
-                            ${skills.map(skill => {
-                                const done = state.completedSkills.includes(skill.id);
-                                const locked = skill.prerequisite && !state.completedSkills.includes(skill.prerequisite);
-                                const canAccess = !locked || done;
-                                const hasAudio = skill.id === 'observe' && isAudioEnabled;
-                                
-                                return `
-                                    <button onclick="${canAccess ? `startSkill('${skill.id}')` : ''}" 
-                                            class="w-full bg-white rounded-2xl p-4 text-left hover:shadow-lg transition-smooth ${done ? 'border-2 border-green-400' : ''} ${!canAccess ? 'skill-locked' : ''}">
-                                        <div class="flex gap-3">
-                                            <div class="w-14 h-14 bg-gradient-to-br ${skill.color} rounded-xl flex items-center justify-center text-2xl flex-shrink-0 relative">
-                                                ${skill.icon}
-                                                ${hasAudio ? '<div class="breath-audio-indicator"></div>' : ''}
-                                            </div>
-                                            <div class="flex-1">
-                                                <div class="flex items-center gap-2 mb-1">
-                                                    <h4 class="text-base font-bold text-gray-800">${skill.name}</h4>
-                                                    ${done ? '<span class="bg-green-100 text-green-700 px-2 py-1 rounded-full text-xs font-bold">✓</span>' : ''}
-                                                    ${locked && !done ? '<span class="bg-gray-100 text-gray-700 px-2 py-1 rounded-full text-xs font-bold">🔒</span>' : ''}
-                                                    ${skill.id === 'observe' && isAudioEnabled ? '<span class="bg-blue-100 text-blue-700 px-2 py-1 rounded-full text-xs font-bold">🎧</span>' : ''}
-                                                </div>
-                                                <p class="text-gray-700 text-sm font-medium mb-1">${skill.tagline}</p>
-                                                <p class="text-gray-600 text-xs">${skill.simpleExplain}</p>
-                                                ${skill.id === 'observe' && isAudioEnabled ? '<p class="text-blue-600 text-xs mt-1 font-bold">Audio-enhanced available!</p>' : ''}
-                                                ${locked && !done ? `
-                                                    <p class="text-xs text-red-500 mt-1">
-                                                        Complete "${skills.find(s => s.id === skill.prerequisite)?.name}" first
-                                                    </p>
-                                                ` : ''}
-                                            </div>
-                                            <div class="self-center text-xl text-gray-400">${done ? '🎉' : (locked ? '🔒' : '▶️')}</div>
+                                        <div class="text-2xl font-bold text-purple-400">
+                                            ${path.progress}%
                                         </div>
-                                    </button>
-                                `;
-                            }).join('')}
-                        </div>
+                                    </div>
+                                </div>
+                                <div class="progress-bar-bg" style="height: 0.75rem;">
+                                    <div class="progress-bar" style="width: ${path.progress}%; background: ${path.color}"></div>
+                                </div>
+                            </div>
+                        `).join('')}
                     </div>
-                    ${renderBottomNav()}
                 </div>
             `;
         }
 
-        function renderSkillScreen() {
-            if (!state.activeSkill) return renderHomeScreen();
-            const skill = state.activeSkill;
-            const themeClass = `theme-${state.user.theme}`;
-            const steps = ['intro', 'experience', 'revelation', 'modeA', 'modeB', 'worksheet', 'mission', 'complete'];
-            const idx = steps.indexOf(state.currentStep);
-            const isAudioEnabled = mindPathAudio?.isEnabled || false;
-            const isObserveSkill = skill.id === 'observe';
+        function renderProfile() {
+            const profileItems = [
+                { title: 'Account Settings', desc: 'Manage your preferences', color: '#9333EA' },
+                { title: 'Notifications', desc: 'Control your alerts', color: '#059669' },
+                { title: 'Privacy & Data', desc: 'Manage your information', color: '#DC2626' },
+                { title: 'Help & Support', desc: 'Get assistance', color: '#0891B2' }
+            ];
 
-            let content = '';
-
-            if (state.currentStep === 'intro') {
-                content = `
-                    <div class="space-y-6">
-                        <div class="bg-gradient-to-r ${skill.color} rounded-2xl p-6 text-white text-center relative">
-                            ${isObserveSkill && isAudioEnabled ? '<div class="breath-audio-indicator"></div>' : ''}
-                            <div class="text-5xl mb-4">${skill.icon}</div>
-                            <h2 class="text-2xl font-black mb-2">${skill.name}</h2>
-                            <p class="text-lg opacity-90 mb-4">${skill.tagline}</p>
-                            <div class="bg-white/20 rounded-xl p-4">
-                                <p class="text-base leading-relaxed">${skill.simpleExplain}</p>
+            return `
+                <div class="px-6 pb-28 pt-8">
+                    <div class="text-center mb-12">
+                        <div class="relative w-28 h-28 mx-auto mb-6">
+                            <div class="absolute" style="inset: 0; background: linear-gradient(to bottom right, rgb(168, 85, 247), rgb(236, 72, 153)); border-radius: 50%; filter: blur(16px); opacity: 0.5;"></div>
+                            <div class="relative w-28 h-28 rounded-full flex items-center justify-center shadow-2xl border-4" style="background: linear-gradient(to bottom right, rgb(168, 85, 247), rgb(236, 72, 153)); border-color: rgb(15, 23, 42);">
+                                <svg style="width: 3.5rem; height: 3.5rem; color: white;" stroke-width="2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+                                </svg>
                             </div>
-                            ${isObserveSkill && isAudioEnabled ? `
-                                <div class="mt-4 p-3 bg-white/30 rounded-lg">
-                                    <p class="text-sm flex items-center justify-center gap-2">
-                                        <span class="text-xl">🎧</span>
-                                        Audio-enhanced experience available
-                                    </p>
-                                </div>
-                            ` : ''}
                         </div>
-                        ${isObserveSkill ? `
-                            <div class="bg-gradient-to-r from-blue-500 to-purple-500 rounded-2xl p-5 text-white">
-                                <div class="flex items-center gap-3 mb-3">
-                                    <div class="text-3xl">🎧</div>
+                        <h2 class="text-white text-3xl font-bold mb-2">Your Profile</h2>
+                        <p class="text-slate-400 text-sm">Member since January 2025</p>
+                    </div>
+
+                    <div class="space-y-3">
+                        ${profileItems.map(item => `
+                            <button class="w-full rounded-3xl text-left shadow-xl" style="padding: 1.5rem; background: linear-gradient(135deg, ${item.color}15 0%, ${item.color}05 100%); border: 1px solid ${item.color}30; transition: all 0.3s;">
+                                <div class="flex items-center justify-between">
                                     <div>
-                                        <h3 class="font-bold text-lg">Guided Audio Breathing</h3>
-                                        <p class="text-white/80 text-sm">Enhance this exercise with calming sounds</p>
+                                        <div class="text-white text-base font-bold mb-1">${item.title}</div>
+                                        <div class="text-slate-400 text-sm">${item.desc}</div>
                                     </div>
+                                    <div style="width: 1.25rem; height: 1.25rem; color: rgb(71, 85, 105);">${getIcon('arrowright', '', '2')}</div>
                                 </div>
-                                ${isAudioEnabled ? `
-                                    <button onclick="startGuidedBreathing()" 
-                                            class="w-full bg-white text-purple-700 py-3 rounded-xl font-bold text-lg mb-2 flex items-center justify-center gap-2">
-                                        <span class="text-2xl">🔊</span>
-                                        Start Guided Breathing
-                                    </button>
-                                    <p class="text-white/70 text-xs text-center">Follow the rising and falling tones</p>
-                                ` : `
-                                    <button onclick="toggleAudio()" 
-                                            class="w-full bg-white/30 text-white py-3 rounded-xl font-bold text-lg mb-2 flex items-center justify-center gap-2">
-                                        <span class="text-2xl">🔇</span>
-                                        Enable Audio First
-                                    </button>
-                                    <p class="text-white/70 text-xs text-center">Tap the 🔊 button above to enable sound</p>
-                                `}
-                            </div>
-                        ` : ''}
-                        <div class="bg-white rounded-2xl p-6">
-                            <div class="flex items-start gap-4">
-                                <div class="text-3xl">💡</div>
-                                <div>
-                                    <h3 class="font-bold text-lg mb-2">How This Training Works</h3>
-                                    <p class="text-gray-700 leading-relaxed">You'll first <strong>experience</strong> the old habitual way vs the new skillful way. Then we'll reveal the insight and science behind it. Deep reflection and real-world practice lock it in.</p>
-                                </div>
-                            </div>
-                        </div>
-                        <button onclick="completeStep()" class="w-full bg-gradient-to-r from-purple-600 to-pink-600 text-white py-4 rounded-2xl font-bold text-lg shadow-lg transition-smooth">
-                            Begin Experience → Earn ${10 * state.user.comboMultiplier} Coins
-                        </button>
+                            </button>
+                        `).join('')}
                     </div>
-                `;
-            } else if (state.currentStep === 'experience') {
-                content = `
-                    <div class="space-y-6">
-                        <div class="bg-gradient-to-r ${skill.color} rounded-2xl p-6 text-white">
-                            <div class="text-5xl mb-3">🧪</div>
-                            <h2 class="text-xl font-bold mb-2">${skill.experienceFirst.title}</h2>
-                            <p class="opacity-90">${skill.experienceFirst.subtitle}</p>
-                        </div>
-                        ${isObserveSkill && isAudioEnabled ? `
-                            <div class="bg-gradient-to-r from-blue-400 to-purple-400 rounded-2xl p-4 text-white">
-                                <div class="flex items-center gap-3">
-                                    <div class="text-3xl">🎧</div>
-                                    <div>
-                                        <p class="font-bold">Audio Tip</p>
-                                        <p class="text-white/80 text-sm">For best experience, enable sound before starting</p>
-                                    </div>
-                                </div>
-                            </div>
-                        ` : ''}
-                        <div class="bg-white rounded-2xl p-6 space-y-4">
-                            ${skill.experienceFirst.instructions.map((inst, i) => `
-                                <div class="flex gap-4">
-                                    <div class="w-10 h-10 bg-gradient-to-br from-purple-500 to-pink-500 rounded-xl flex items-center justify-center text-white font-bold text-lg flex-shrink-0">
-                                        ${i + 1}
-                                    </div>
-                                    <p class="text-gray-700 pt-2 leading-relaxed">${inst}</p>
-                                </div>
-                            `).join('')}
-                        </div>
-                        <div class="bg-white rounded-2xl p-6">
-                            <p class="text-lg font-bold text-gray-800 mb-4">${skill.experienceFirst.prompt}</p>
-                            <textarea 
-                                class="w-full p-4 rounded-xl border-2 border-amber-300 focus:border-amber-500 no-freeze" 
-                                rows="4" 
-                                placeholder="Be completely honest — what did you notice?"
-                                oninput="updateWorksheetData('exp', this.value)"
-                                onblur="syncWorksheetData()"
-                            >${getWorksheetValue('exp')}</textarea>
-                        </div>
-                        <button onclick="completeStep()" class="w-full bg-gradient-to-r from-purple-600 to-pink-600 text-white py-4 rounded-2xl font-bold text-lg shadow-lg transition-smooth">
-                            Continue → Earn ${15 * state.user.comboMultiplier} Coins
-                        </button>
-                    </div>
-                `;
-            } 
-            // ... [rest of the skill screen rendering remains the same, truncated for brevity]
-            
-            // Render the skill screen with audio controls
-            return `
-                <div class="min-h-screen ${themeClass} pb-32 safe-top">
-                    <div class="max-w-md mx-auto p-4">
-                        <!-- Audio Controls at Top -->
-                        ${renderAudioControls()}
-                        
-                        <div class="bg-white/90 rounded-2xl p-4 sticky top-0 z-10 mb-3">
-                            <div class="flex items-center justify-between mb-4">
-                                <button onclick="navigateTo('home')" class="text-2xl">←</button>
-                                <h1 class="text-lg font-bold text-gray-800">${skill.name}</h1>
-                                <div class="bg-white/20 px-3 py-2 rounded-full flex items-center gap-2">
-                                    <span class="text-xl">🪙</span>
-                                    <span class="text-gray-800 font-bold">${state.coins}</span>
-                                </div>
-                            </div>
-                            <div class="flex gap-1 mb-2">
-                                ${steps.map((_, i) => `
-                                    <div class="flex-1 h-2 rounded-full ${i <= idx ? 'bg-gradient-to-r from-purple-500 to-pink-500' : 'bg-gray-300'}"></div>
-                                `).join('')}
-                            </div>
-                            <p class="text-gray-600 text-xs text-center">Step ${idx + 1} of ${steps.length}</p>
-                        </div>
-                        <div class="bg-white rounded-2xl p-6">
-                            ${content}
-                        </div>
-                    </div>
-                    ${state.showCoinAnimation ? `
-                        <div class="fixed inset-0 pointer-events-none flex items-center justify-center z-50">
-                            <div class="animate-coin-pop text-center">
-                                <div class="text-7xl mb-3">🪙</div>
-                                <div class="text-4xl font-black text-yellow-400">+${state.coinAmount}</div>
-                                <p class="text-xl text-white mt-3 font-bold">Coins Earned!</p>
-                            </div>
-                        </div>
-                    ` : ''}
-                    ${renderBottomNav()}
                 </div>
             `;
         }
 
-        function renderShopScreen() {
-            const themeClass = `theme-${state.user.theme}`;
-            const ownedThemes = state.inventory.themes.length;
-            const ownedAvatars = state.inventory.avatars.length;
+        function switchTab(tabName) {
+            const mainContent = document.getElementById('mainContent');
+            mainContent.scrollTop = 0;
             
-            return `
-                <div class="min-h-screen ${themeClass} pb-20 safe-top">
-                    <div class="max-w-md mx-auto p-4">
-                        <!-- Audio Controls at Top -->
-                        ${renderAudioControls()}
-                        
-                        <div class="bg-black/20 rounded-2xl p-6 mb-4">
-                            <div class="flex items-center justify-between mb-4">
-                                <button onclick="navigateTo('home')" class="text-2xl text-white">←</button>
-                                <div>
-                                    <h1 class="text-xl font-black text-white">Reward Shop</h1>
-                                    <p class="text-white/80 text-xs mt-1">${ownedThemes} themes • ${ownedAvatars} avatars owned</p>
-                                </div>
-                                <div class="bg-white/20 px-3 py-2 rounded-full flex items-center gap-2">
-                                    <span class="text-xl">🪙</span>
-                                    <span class="text-white font-bold">${state.coins}</span>
-                                </div>
-                            </div>
-                        </div>
-                        
-                        <div class="bg-black/20 rounded-2xl p-6 space-y-8">
-                            <div>
-                                <div class="flex justify-between items-center mb-4">
-                                    <h2 class="text-lg font-black text-white">🎨 Themes</h2>
-                                    <span class="bg-white/20 px-3 py-1 rounded-full text-white text-xs font-bold">${ownedThemes}/5</span>
-                                </div>
-                                <div class="grid grid-cols-2 gap-4">
-                                    ${shopItems.filter(i => i.type === 'theme').map(item => {
-                                        const owned = isOwned(item);
-                                        const active = state.user.theme === item.value;
-                                        return `
-                                            <button onclick="handleShopItem('${item.id}')" class="rounded-2xl overflow-hidden border-2 transition-all ${active ? 'border-yellow-400 shadow-lg' : owned ? 'border-green-400' : 'border-white/30'}">
-                                                <div class="h-32 theme-${item.value} relative">
-                                                    ${active ? `<div class="absolute top-2 right-2 bg-yellow-400 text-gray-900 px-2 py-1 rounded-full text-xs font-bold">ACTIVE</div>` : ''}
-                                                    ${owned && !active ? `<div class="absolute top-2 right-2 bg-green-500 text-white px-2 py-1 rounded-full text-xs font-bold">OWNED</div>` : ''}
-                                                </div>
-                                                <div class="p-3 bg-black/40">
-                                                    <p class="text-white font-bold text-center text-sm mb-1">${item.name}</p>
-                                                    ${owned ? 
-                                                        `<p class="text-green-300 text-center text-xs font-bold">✓ Equippable</p>` : 
-                                                        `<div class="text-center">
-                                                            <p class="text-yellow-300 font-bold text-sm mb-1">${item.cost} 🪙</p>
-                                                            ${state.coins >= item.cost ? 
-                                                                `<p class="text-green-300 text-xs font-bold">Can afford</p>` : 
-                                                                `<p class="text-red-300 text-xs font-bold">Need ${item.cost - state.coins} more</p>`
-                                                            }
-                                                        </div>`
-                                                    }
-                                                </div>
-                                            </button>
-                                        `;
-                                    }).join('')}
-                                </div>
-                            </div>
-                            
-                            <div>
-                                <div class="flex justify-between items-center mb-4">
-                                    <h2 class="text-lg font-black text-white">👤 Avatars</h2>
-                                    <span class="bg-white/20 px-3 py-1 rounded-full text-white text-xs font-bold">${ownedAvatars}/7</span>
-                                </div>
-                                <div class="grid grid-cols-3 gap-4">
-                                    ${shopItems.filter(i => i.type === 'avatar').map(item => {
-                                        const owned = isOwned(item);
-                                        const active = state.user.avatar === item.value;
-                                        return `
-                                            <button onclick="handleShopItem('${item.id}')" class="p-4 rounded-2xl bg-black/40 border-2 transition-all text-center ${active ? 'border-yellow-400 shadow-lg' : owned ? 'border-green-400' : 'border-white/30'}">
-                                                <div class="text-4xl mb-2">${item.value}</div>
-                                                <p class="text-white font-bold text-xs mb-1">${item.name}</p>
-                                                ${owned ? 
-                                                    `<p class="text-green-300 text-xs font-bold">✓</p>` : 
-                                                    `<div>
-                                                        <p class="text-yellow-300 font-bold text-sm mb-1">${item.cost} 🪙</p>
-                                                        ${state.coins >= item.cost ? 
-                                                            `<p class="text-green-300 text-xs font-bold">✓</p>` : 
-                                                            `<p class="text-red-300 text-xs font-bold">✗</p>`
-                                                        }
-                                                    </div>`
-                                                }
-                                            </button>
-                                        `;
-                                    }).join('')}
-                                </div>
-                            </div>
-                            
-                            <div class="text-center pt-4 border-t border-white/20">
-                                <p class="text-white/70 mb-3 text-sm">Want more coins?</p>
-                                <button onclick="navigateTo('home')" class="px-6 py-3 bg-gradient-to-r from-purple-600 to-pink-600 text-white font-bold rounded-2xl text-sm">
-                                    Practice Mindfulness Skills →
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                    ${renderBottomNav()}
-                </div>
-            `;
+            const navBtns = document.querySelectorAll('.nav-btn');
+            navBtns.forEach(btn => {
+                const indicator = btn.querySelector('.nav-indicator');
+                const icon = btn.querySelector('.nav-icon');
+                const label = btn.querySelector('.nav-label');
+                
+                if (btn.dataset.tab === tabName) {
+                    indicator.classList.remove('hidden');
+                    icon.classList.remove('inactive');
+                    icon.classList.add('active');
+                    icon.setAttribute('stroke-width', '2.5');
+                    label.classList.remove('inactive');
+                    label.classList.add('active');
+                } else {
+                    indicator.classList.add('hidden');
+                    icon.classList.remove('active');
+                    icon.classList.add('inactive');
+                    icon.setAttribute('stroke-width', '2');
+                    label.classList.remove('active');
+                    label.classList.add('inactive');
+                }
+            });
+
+            switch(tabName) {
+                case 'home':
+                    mainContent.innerHTML = renderHome();
+                    break;
+                case 'courses':
+                    mainContent.innerHTML = renderCourses();
+                    break;
+                case 'progress':
+                    mainContent.innerHTML = renderProgress();
+                    break;
+                case 'profile':
+                    mainContent.innerHTML = renderProfile();
+                    break;
+            }
         }
 
-        function renderProfileScreen() {
-            const themeClass = `theme-${state.user.theme}`;
-            const completed = state.completedSkills.length;
-            const showJournal = journalEntries.length > 0;
-            const isAudioEnabled = mindPathAudio?.isEnabled || false;
-            
-            return `
-                <div class="min-h-screen ${themeClass} pb-20 safe-top">
-                    <div class="max-w-md mx-auto p-4">
-                        <!-- Audio Controls at Top -->
-                        ${renderAudioControls()}
-                        
-                        <div class="bg-black/20 rounded-2xl p-6 mb-4">
-                            <div class="flex items-center justify-between">
-                                <button onclick="navigateTo('home')" class="text-2xl text-white">←</button>
-                                <h1 class="text-xl font-black text-white">Your Profile</h1>
-                                <button onclick="shareProgress()" class="text-white text-sm bg-white/20 px-3 py-1 rounded-full">
-                                    Share
-                                </button>
-                            </div>
-                        </div>
-                        <div class="bg-black/20 rounded-2xl p-6 space-y-8">
-                            <div class="text-center">
-                                <div class="w-32 h-32 rounded-full bg-white/20 mx-auto mb-4 flex items-center justify-center text-6xl animate-float">
-                                    ${state.user.avatar}
-                                </div>
-                                <h2 class="text-2xl font-black text-white mb-2">${state.user.name}</h2>
-                                <div class="bg-white/20 px-4 py-2 rounded-full inline-flex items-center gap-2">
-                                    <span class="text-xl text-yellow-400">★</span>
-                                    <span class="text-white font-bold">Level ${state.user.level}</span>
-                                </div>
-                            </div>
-                            <div class="grid grid-cols-2 gap-3">
-                                <div class="bg-white/20 rounded-2xl p-4 text-center">
-                                    <p class="text-3xl font-black text-white">${completed}/7</p>
-                                    <p class="text-white/80 mt-1 text-xs">Skills Mastered</p>
-                                </div>
-                                <div class="bg-white/20 rounded-2xl p-4 text-center">
-                                    <p class="text-3xl font-black text-white">${state.coins}</p>
-                                    <p class="text-white/80 mt-1 text-xs">Total Coins</p>
-                                </div>
-                                <div class="bg-white/20 rounded-2xl p-4 text-center">
-                                    <p class="text-3xl font-black text-white">${state.user.xp}</p>
-                                    <p class="text-white/80 mt-1 text-xs">Lifetime XP</p>
-                                </div>
-                                <div class="bg-white/20 rounded-2xl p-4 text-center">
-                                    <div class="flex items-center justify-center gap-1">
-                                        <p class="text-3xl font-black text-white ${state.user.consecutiveDays >= 3 ? 'streak-flame' : ''}">${state.user.consecutiveDays}</p>
-                                        ${state.user.consecutiveDays >= 3 ? `<span class="text-2xl">🔥</span>` : ''}
-                                    </div>
-                                    <p class="text-white/80 mt-1 text-xs">Day Streak</p>
-                                </div>
-                            </div>
-                            <div>
-                                <h3 class="text-lg font-black text-white mb-4">🏆 Your Badge Collection</h3>
-                                ${state.inventory.badges.length > 0 ? `
-                                    <div class="grid grid-cols-3 gap-3">
-                                        ${state.inventory.badges.map(b => `
-                                            <div class="bg-white/20 rounded-2xl p-4 text-center">
-                                                <div class="text-4xl mb-2">${b.emoji}</div>
-                                                <p class="text-white font-bold text-xs">${b.name}</p>
-                                            </div>
-                                        `).join('')}
-                                    </div>
-                                ` : `
-                                    <div class="text-center py-8">
-                                        <div class="text-6xl mb-4 opacity-50">🏆</div>
-                                        <p class="text-white/80 mb-4">Complete skills to earn your first badge!</p>
-                                        <button onclick="navigateTo('home')" class="px-6 py-3 bg-white/20 rounded-2xl text-white font-bold text-sm">
-                                            Start Training
-                                        </button>
-                                    </div>
-                                `}
-                            </div>
-                            ${showJournal ? `
-                                <div>
-                                    <h3 class="text-lg font-black text-white mb-4">📖 My Journal</h3>
-                                    <div class="space-y-3 max-h-60 overflow-y-auto pr-2">
-                                        ${journalEntries.slice(-5).reverse().map(entry => {
-                                            const date = new Date(entry.date).toLocaleDateString();
-                                            return `
-                                                <div class="bg-white/10 rounded-xl p-4">
-                                                    <div class="flex justify-between items-start mb-2">
-                                                        <h4 class="text-white font-bold">${entry.skill}</h4>
-                                                        <span class="text-white/60 text-xs">${date}</span>
-                                                    </div>
-                                                    <p class="text-white/80 text-sm line-clamp-2">
-                                                        ${Object.values(entry.responses).slice(0, 1).join(' ').substring(0, 80)}...
-                                                    </p>
-                                                </div>
-                                            `;
-                                        }).join('')}
-                                    </div>
-                                    <p class="text-white/60 text-xs mt-2 text-center">${journalEntries.length} total reflections</p>
-                                </div>
-                            ` : ''}
-                        </div>
-                    </div>
-                    ${renderBottomNav()}
-                </div>
-            `;
-        }
-
-        function render() {
-            const app = document.getElementById('app');
-            if (!app) return;
-            if (state.screen === 'skill') app.innerHTML = renderSkillScreen();
-            else if (state.screen === 'shop') app.innerHTML = renderShopScreen();
-            else if (state.screen === 'profile') app.innerHTML = renderProfileScreen();
-            else app.innerHTML = renderHomeScreen();
-        }
-
-        // Initialize
-        loadState();
-        updateDailyStreak();
-        render();
+        switchTab('home');
     </script>
+
 </body>
 </html>
